@@ -140,7 +140,7 @@ a { color: var(--accent); }
   transition: transform .12s, filter .12s; }
 .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 .btn:active { transform: translateY(1px); }
-.btn.yt, .btn.dl { background: var(--grad); box-shadow: 0 8px 18px -6px var(--acc); }
+.btn.yt, .btn.dl, .btn.hd { background: var(--grad); box-shadow: 0 8px 18px -6px var(--acc); }
 .btn.rd { background: linear-gradient(135deg, #00897b, #22bcd2); box-shadow: 0 6px 16px rgba(0, 137, 123, .3); }
 .empty { text-align: center; color: var(--muted); padding: 30px; }
 
