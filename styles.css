@@ -327,3 +327,5 @@ body { overflow-x: clip; }
 .ltaddr { flex-basis: 100%; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .2); }
 .ltaddr b { color: #fde68a; }
 .ltaddr a.z { font-size: .8rem; font-weight: 800; color: #fff; background: #ea4335; padding: 3px 10px; border-radius: 99px; text-decoration: none; }
+.ltmore { gap: 10px; } .lt1 { padding: 7px 14px; border-radius: 99px; background: #fde68a; color: #14532d; font-weight: 800; text-decoration: none; font-size: .92rem; }
+.lt1.fb { background: #1877f2; color: #fff; } .lt1:hover { filter: brightness(1.06); }

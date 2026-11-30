@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pva.edu.vn/sitemap.xml
