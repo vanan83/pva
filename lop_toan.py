@@ -5,7 +5,7 @@ e = html.escape
 SITE = 'https://pva.edu.vn'
 URL = SITE + '/lop-toan/'
 NAME = 'Lớp toán Thầy An'
-ADDR = '71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Đà Nẵng'
+ADDR = '71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Thành phố Đà Nẵng'
 MAPQ = '71 Huỳnh Ngọc Đủ, Hòa Xuân, Đà Nẵng'
 PHONES = [('Thầy An', '0848.355.888', '0848355888'), ('Cô Anh', '0917.800.365', '0917800365')]
 FB = 'https://www.facebook.com/profile.php?id=61582040690280'
