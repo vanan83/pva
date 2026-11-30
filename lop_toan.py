@@ -14,7 +14,7 @@ APPS = [('Luyện Toán THCS', 'Toán 6 → 9 · 101 dạng bài', 'https://vana
 INSTALL = 'Cai_app_len_dien_thoai.pdf'   # trong thư mục huong-dan/ ở gốc trang
 # Cách B: đề mới bỏ vào thư mục Drive công khai → trang tự hiện. DRIVE_FOLDER = ID thư mục (để trống = tắt).
 # Tên tệp: 'De so 4.pdf' + 'De so 4 - dap an.pdf' (tệp có chữ 'dap an'/'đáp án'/'loi giai' là đáp án của đề cùng tên).
-DRIVE_FOLDER = ''
+DRIVE_FOLDER = '1Z7GAVfOYxuGgGVcAsge4-l35sLky0zxy'   # 34. Gia su › Lop Thay An-Co Anh › De thi vao 10 - dang len web
 DRIVE_KEY = 'AIzaSyCNAwXlmapNaATgzTXJzzj0CH9LROHRuKY'   # khoá 'PVA Music' (GCP), phải cho phép https://pva.edu.vn/*
 # Đề thi thử vào 10: (mã, tên, ngày đăng, ghi chú). Tệp đặt ở lop-toan/de-thi-vao-10/<mã>.pdf và <mã>-dap-an.pdf (đáp án có thể bỏ trống).
 DETHI = [
@@ -212,7 +212,7 @@ DRIVE_JS = """
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var isKey = function (n) { return /dap\\s*an|dapan|loi\\s*giai|huong\\s*dan\\s*cham/.test(norm(n)); };
   var base = function (n) { return norm(n).replace(/\\.pdf$/, '').replace(/[-_–(\\[]*\\s*(dap\\s*an|dapan|loi\\s*giai|huong\\s*dan\\s*cham)\\s*[)\\]]*/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
-  var q = encodeURIComponent("'" + DRIVE_FOLDER + "' in parents and trashed=false and mimeType!='application/vnd.google-apps.folder'");
+  var q = encodeURIComponent("'" + DRIVE_FOLDER + "' in parents and trashed=false and mimeType='application/pdf'");
   fetch('https://www.googleapis.com/drive/v3/files?q=' + q + '&orderBy=createdTime desc&pageSize=200&fields=files(id,name,createdTime)&key=' + DRIVE_KEY)
     .then(function (r) { return r.json(); }).then(function (j) {
       ld.style.display = 'none';
