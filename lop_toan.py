@@ -57,7 +57,7 @@ section{padding:14px 0}@media(max-width:700px){section{padding:10px 0}}h2{font-s
 .wrap>h2,.teach>div>h2,.map>div>h2{display:flex;align-items:center;gap:10px}.wrap>h2::before,.teach>div>h2::before,.map>div>h2::before{content:"";flex:none;width:6px;height:1.05em;border-radius:3px;background:linear-gradient(var(--g3),#eab308)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 22px -14px rgba(20,83,45,.35)}
-.card .ic{font-size:1.8rem}.why .card{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start;align-content:start}.why .ic{grid-row:span 2;font-size:1.7rem;line-height:1.2}.why .card h3{margin:0 0 2px}.card h3{margin:6px 0 4px;color:var(--g)}.card p{margin:0;color:var(--mut)}
+.card .ic{font-size:1.8rem}.why .card h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}.why .ic{font-size:1.3rem;line-height:1}.card h3{margin:6px 0 4px;color:var(--g)}.card p{margin:0;color:var(--mut)}
 .card .tag{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;background:#e7f3e8;color:var(--g2);font-weight:800;font-size:.82rem}
 .teach{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}@media(max-width:820px){.teach{grid-template-columns:1fr}}
 .teach ul{margin:0;padding-left:20px}.teach li{margin:6px 0}.quote{background:var(--cr);border-left:6px solid var(--g2);border-radius:14px;padding:16px 18px;font-size:1.05rem;color:var(--g)}
@@ -128,7 +128,7 @@ def make(VER):
 </div></section>
 
 <section><div class="wrap"><h2>Vì sao phụ huynh chọn lớp</h2><p class="sub">Lớp nhỏ, thầy theo sát từng em, có công cụ luyện tập riêng tại nhà.</p>
-  <div class="grid why">{''.join(f'<div class="card"><div class="ic">{i}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in WHY)}</div></div></section>
+  <div class="grid why">{''.join(f'<div class="card"><h3><span class="ic">{i}</span>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in WHY)}</div></div></section>
 
 <section id="lop-hoc"><div class="wrap"><h2>Các lớp đang nhận</h2><p class="sub">Nhóm nhỏ 2 – 3 học sinh hoặc lớp tối đa 6 bạn; có nhận kèm 1 – 1.</p>
   <div class="grid">{''.join(f'<div class="card"><h3>{e(a)}</h3><span class="tag">{e(b)}</span><p style="margin-top:8px">{e(c)}</p></div>' for a, b, c in CLASSES)}</div></div></section>
