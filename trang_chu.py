@@ -6,6 +6,7 @@ SITE = 'https://pva.edu.vn'
 FB = 'https://www.facebook.com/profile.php?id=61582040690280'
 YT = 'https://www.youtube.com/@PVASOFTWARE'
 ICONS = ['pm2', 'pm4', 'pm8', 'pm13', 'pm10', 'f5', 'pm7', 'pm12']   # logo phần mềm hiện trên thẻ
+MATHI = ['toanthcs', 'm-parabol', 'm-pytago', 'm-pi', 'toanthpt', 'm-tron', 'm-sigma', 'm-chop']   # logos/<tên>.svg trên thẻ Toán học
 
 CSS = '''
 :root{--bg:#07142b;--ink:#eaf1ff;--mut:#a9b8d6;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -42,7 +43,7 @@ border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.
 .card:hover .mos{transform:rotate(-5deg) scale(1.1)}
 .mos img{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.92);padding:6px;box-shadow:0 10px 22px -8px rgba(0,0,0,.55)}
 .mos img:nth-child(even){transform:translateY(16px)}
-.c2 .vis{padding:18px 18px 0;height:auto;min-height:210px}
+
 .ban{width:100%;border-radius:16px;box-shadow:0 18px 34px -14px rgba(0,0,0,.7);transition:transform .5s;display:block;height:auto}
 .card:hover .ban{transform:scale(1.025)}
 .sym{position:absolute;font:italic 700 1.5rem Georgia,serif;color:rgba(253,230,138,.35);pointer-events:none}
@@ -64,9 +65,9 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margi
 .hrow{flex-wrap:nowrap;justify-content:space-between;gap:10px}.hrow .eyebrow{display:none}.brand img{width:42px!important;height:42px!important}.brand b{font-size:1.1rem}.brand small{font-size:.68rem;max-width:190px}
 .tel{padding:8px 12px;font-size:.88rem;white-space:nowrap}.tel span{display:none}.tel::after{content:"Gọi"}
 h1{font-size:1.38rem;margin:12px 0 2px}.intro p{font-size:.9rem}
-.cards{gap:12px}.body p,.chips,.lab,.sym{display:none}.card{border-radius:20px}
+.cards{gap:12px}.body p,.chips,.lab{display:none}.card{border-radius:20px}
 .vis{height:116px}.mos{grid-template-columns:repeat(4,42px);gap:9px}.mos img{width:42px;height:42px;border-radius:11px;padding:4px}.mos img:nth-child(even){transform:translateY(10px)}
-.c2 .vis{padding:10px 10px 0;height:116px;min-height:0;overflow:hidden}.ban{border-radius:12px;height:106px;object-fit:cover;object-position:left center}
+
 .body{padding:10px 14px 14px}.body h2{font-size:1.25rem;margin:0 0 10px;text-align:center}.go{padding:11px 14px;font-size:.98rem;border-radius:13px}.go i{width:30px;height:30px}
 footer{padding:8px 0 14px;font-size:.8rem}footer nav{gap:4px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -82,6 +83,7 @@ def make(VER, n_soft=20, n_std=4):
     ld = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'PVA – Phạm Văn An', 'url': SITE + '/', 'logo': SITE + '/favicon.png',
           'telephone': '+84848355888', 'sameAs': [YT, FB]}
     mos = ''.join(f'<img src="logos/{k}.webp?v={VER}" width="64" height="64" alt="" loading="eager" decoding="async">' for k in ICONS)
+    mos2 = ''.join(f'<img src="logos/{k}.svg?v={VER}" width="64" height="64" alt="" decoding="async">' for k in MATHI)
     return f'''<!doctype html>
 <html lang="vi" translate="no" class="notranslate"><head>
 <meta charset="utf-8"><meta name="google" content="notranslate">
@@ -112,8 +114,7 @@ def make(VER, n_soft=20, n_std=4):
         <span class="go">Vào trang phần mềm <i>→</i></span></div>
     </a>
     <a class="card c2" href="lop-toan/">
-      <div class="vis"><span class="sym" style="left:6%;top:8%">∑</span><span class="sym" style="right:7%;bottom:10%">π</span>
-        <img class="ban" src="logos/lop-toan-thay-an.webp?v={VER}" width="1280" height="534" alt="Lớp toán Thầy An – Hòa Xuân, Đà Nẵng" decoding="async"></div>
+      <div class="vis"><span class="sym" style="left:7%;top:12%">√x</span><span class="sym" style="right:7%;bottom:12%">∞</span><div class="mos">{mos2}</div></div>
       <div class="body"><span class="lab">Lớp toán Thầy An</span><h2>Luyện thi Toán học</h2>
         <p>Toán lớp 6 → 12, ôn thi vào lớp 10 và tốt nghiệp THPT tại Hòa Xuân, Đà Nẵng. Nhóm nhỏ, kèm 1 – 1, có app luyện Toán và đề thi thử kèm đáp án.</p>
         <div class="chips"><span>Lớp 6 → 12</span><span>Đề thi thử vào 10</span><span>App luyện Toán THCS · THPT</span></div>
