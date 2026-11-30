@@ -123,8 +123,8 @@ def make(VER, n_soft=20, n_std=4):
   </div>
 </div></main>
 <footer><div class="wrap">
-  <nav><a href="tel:0848355888">Thầy An 0848.355.888</a><a href="tel:0917800365">Cô Anh 0917.800.365</a><i class="br"></i><a href="https://zalo.me/0848355888" target="_blank" rel="noopener">Zalo</a><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a></nav>
-  © PVA · Phạm Văn An · 71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Đà Nẵng
+  <nav><a href="tel:0848355888">Thầy An 0848.355.888</a><a href="tel:0917800365">Cô Anh 0917.800.365</a><i class="br"></i><a href="https://www.google.com/maps/search/?api=1&amp;query=71+Hu%E1%BB%B3nh+Ng%E1%BB%8Dc+%C4%90%E1%BB%A7%2C+H%C3%B2a+Xu%C3%A2n%2C+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener">📍 71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Đà Nẵng</a></nav>
+  © PVA · Phạm Văn An
 </div></footer>
 </body></html>
 '''

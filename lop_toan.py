@@ -12,6 +12,10 @@ FB = 'https://www.facebook.com/profile.php?id=61582040690280'
 APPS = [('Luyện Toán THCS', 'Toán 6 → 9 · 101 dạng bài', 'https://vanan83.github.io/toanthcs/', 'toanthcs', 'Luyen_Toan_THCS.pdf'),
         ('Luyện Toán THPT', 'Toán 10 → 12 · 79 dạng bài', 'https://vanan83.github.io/toanthpt/', 'toanthpt', 'Luyen_Toan_THPT.pdf')]
 INSTALL = 'Cai_app_len_dien_thoai.pdf'   # trong thư mục huong-dan/ ở gốc trang
+# Cách B: đề mới bỏ vào thư mục Drive công khai → trang tự hiện. DRIVE_FOLDER = ID thư mục (để trống = tắt).
+# Tên tệp: 'De so 4.pdf' + 'De so 4 - dap an.pdf' (tệp có chữ 'dap an'/'đáp án'/'loi giai' là đáp án của đề cùng tên).
+DRIVE_FOLDER = ''
+DRIVE_KEY = 'AIzaSyCNAwXlmapNaATgzTXJzzj0CH9LROHRuKY'   # khoá 'PVA Music' (GCP), phải cho phép https://pva.edu.vn/*
 # Đề thi thử vào 10: (mã, tên, ngày đăng, ghi chú). Tệp đặt ở lop-toan/de-thi-vao-10/<mã>.pdf và <mã>-dap-an.pdf (đáp án có thể bỏ trống).
 DETHI = [
  ('de-03', 'Đề thi thử vào lớp 10 – Đề số 3', '30/11/2026', '5 bài tự luận · 120 phút · kèm đáp án và hướng dẫn chấm'),
@@ -43,10 +47,10 @@ a{color:inherit}img{max-width:100%}.wrap{max-width:1120px;margin:0 auto;padding:
 .brand span small{display:block;font-weight:600;font-size:.72rem;opacity:.8}.brand i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--yl);color:var(--g);font-size:1.3rem}
 .nav{display:flex;gap:4px;margin-left:auto}.nav a{padding:6px 12px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.92rem;opacity:.92}.nav a:hover{background:rgba(255,255,255,.14)}
 .call{padding:8px 14px;border-radius:99px;background:var(--yl);color:var(--g);font-weight:900;text-decoration:none;white-space:nowrap}
-@media(max-width:820px){.nav{display:none}.call{margin-left:auto}}
+@media(max-width:820px){.nav{display:none}.call{margin-left:auto}}@media(max-width:520px){.brand{font-size:1rem;white-space:nowrap}.brand i{width:34px;height:34px}.call{padding:8px 12px;font-size:.92rem}}
 .hero{padding:20px 0 10px}.ban{border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}.ban img{display:block;width:100%;height:auto}
 h1{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.25;margin:22px 0 8px;color:var(--g)}.lead{font-size:1.08rem;color:var(--mut);margin:0 0 16px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800}
+.ctas{display:grid;grid-template-columns:repeat(4,max-content);gap:10px}@media(max-width:700px){.ctas{grid-template-columns:1fr 1fr}.ctas .btn{justify-content:center;padding:12px 8px}}.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:8px;padding:12px 18px;border-radius:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800}
 .b1{background:var(--g2);color:#fff}.b2{background:#0068ff;color:#fff}.b3{background:var(--yl);color:var(--g)}.b4{background:#1877f2;color:#fff}.b5{background:#ea4335;color:#fff}
 .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
 section{padding:26px 0}h2{font-size:1.55rem;margin:0 0 6px;color:var(--g)}.sub{color:var(--mut);margin:0 0 18px}
@@ -64,11 +68,11 @@ section{padding:26px 0}h2{font-size:1.55rem;margin:0 0 6px;color:var(--g)}.sub{c
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--g3);box-shadow:0 0 0 3px #d6eedc}
 .note{font-size:.9rem;color:var(--mut)}.ok{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:#e7f3e8;color:var(--g);font-weight:700}
 .map{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}@media(max-width:820px){.map{grid-template-columns:1fr}}
-.map iframe{width:100%;height:320px;border:0;border-radius:18px}.ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.ph b{font-size:1.2rem;color:var(--g)}
+.map iframe{width:100%;height:320px;border:0;border-radius:18px}.ph{display:grid;grid-template-columns:1fr 92px 92px;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:16px}.ph .who{line-height:1.25}.ph .who span{display:block;color:var(--mut);font-size:.88rem}.ph b{font-size:1.2rem;color:var(--g)}.ph .btn{padding:10px 8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}@media(max-width:420px){.ph{grid-template-columns:1fr 1fr}.ph .who{grid-column:1/-1}}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}summary{font-weight:800;cursor:pointer;color:var(--g)}details p{margin:8px 0 2px;color:var(--mut)}
 footer{background:var(--g);color:#e6f2e8;padding:22px 0 90px;margin-top:20px;font-size:.92rem}footer a{color:var(--yl)}
 .promo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,var(--cr),#fff)}
-.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:8px}.fab a{flex:1;justify-content:center}
+.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:8px}.fab a{flex:1;justify-content:center;padding:12px 6px;font-size:.95rem;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
 @media(max-width:700px){.fab{display:flex}}
 '''
 
@@ -88,7 +92,7 @@ document.getElementById('dk').addEventListener('submit', function (ev) {
 
 def make(VER):
     q = MAPQ.replace(' ', '+')
-    tel = ''.join(f'<span class="ph"><span>{n}:</span> <b>{s}</b> <a class="btn b1" href="tel:{d}">📞 Gọi</a> <a class="btn b2" href="https://zalo.me/{d}" target="_blank" rel="noopener">Zalo</a></span>' for n, s, d in PHONES)
+    tel = ''.join(f'<div class="ph"><div class="who"><span>{n}</span><b>{s}</b></div><a class="btn b1" href="tel:{d}">📞 Gọi</a><a class="btn b2" href="https://zalo.me/{d}" target="_blank" rel="noopener">💬 Zalo</a></div>' for n, s, d in PHONES)
     ld = {'@context': 'https://schema.org', '@type': 'EducationalOrganization', 'name': NAME, 'alternateName': 'Lớp toán Thầy An / Cô Anh',
           'description': 'Lớp luyện Toán lớp 6 đến 12 tại Hòa Xuân, Đà Nẵng: ôn thi vào lớp 10, ôn thi tốt nghiệp THPT, kèm 1-1.',
           'url': URL, 'image': SITE + '/logos/lop-toan-thay-an.webp', 'telephone': '+84848355888', 'sameAs': [FB],
@@ -149,13 +153,13 @@ def make(VER):
     <label>Học sinh đang học<select name="lop">{''.join(f'<option>Lớp {k}</option>' for k in range(6, 13))}</select></label>
     <label class="full">Nhu cầu<select name="nc"><option>Ôn thi vào lớp 10</option><option>Ôn thi tốt nghiệp THPT / đại học</option><option>Lấy lại kiến thức cơ bản (mất gốc)</option><option>Nâng cao, học trước chương trình</option><option>Kèm 1 – 1</option></select></label>
     <label class="full">Ghi chú (thời gian rảnh, học lực hiện tại…)<textarea name="gc" rows="3"></textarea></label>
-    <div class="full"><button class="btn b2" type="submit">💬 Gửi đăng ký qua Zalo</button> <a class="btn b1" href="tel:0848355888">📞 Hoặc gọi ngay</a>
+    <div class="full"><div class="two"><button class="btn b2" type="submit">💬 Gửi qua Zalo</button><a class="btn b1" href="tel:0848355888">📞 Gọi ngay</a></div>
       <p class="note">Thông tin chỉ dùng để thầy cô liên hệ tư vấn.</p><div class="ok" id="dkOk">Đã chép nội dung đăng ký. Zalo đang mở – dán (giữ ngón tay › Dán) vào khung chat rồi bấm Gửi.</div></div>
   </form></div></section>
 
 <section id="lien-he"><div class="wrap map">
   <div><h2>Liên hệ</h2><p><b>📍 {e(ADDR)}</b></p>{tel}
-    <p><a class="btn b5" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">🧭 Chỉ đường</a> <a class="btn b4" href="{FB}" target="_blank" rel="noopener">👍 Facebook</a></p></div>
+    <div class="two"><a class="btn b5" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">🧭 Chỉ đường</a><a class="btn b4" href="{FB}" target="_blank" rel="noopener">👍 Facebook</a></div></div>
   <iframe title="Bản đồ Lớp toán Thầy An" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div></section>
 
@@ -183,6 +187,7 @@ DT_CSS = """
 .dts{display:grid;gap:14px}.dt{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.dt .no{flex:none;display:grid;place-items:center;width:56px;height:64px;border-radius:12px;
 background:linear-gradient(160deg,#fff,#fdf6e3);border:1px solid var(--line);box-shadow:inset 0 -6px 0 #b91c1c;font-weight:900;color:var(--g);font-size:1.2rem}
 .dt .inf{flex:1;min-width:220px}.dt h3{margin:0;color:var(--g)}.dt p{margin:2px 0 0;color:var(--mut);font-size:.92rem}.dt .acts{display:flex;flex-wrap:wrap;gap:8px}.dt .btn{padding:9px 13px;font-size:.92rem}
+@media(max-width:700px){.dt .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));width:100%}.dt .btn{padding:10px 4px;font-size:.88rem}}
 .dt.hl{outline:3px solid var(--yl);box-shadow:0 0 0 6px #fef3c7}.howto{background:var(--cr)}.howto ol{margin:6px 0 0;padding-left:20px}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#14532d;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:30;max-width:92vw}
 """
@@ -198,6 +203,35 @@ function mark() { document.querySelectorAll('.dt').forEach(function (c) { c.clas
 window.addEventListener('hashchange', mark); mark();
 """
 
+DRIVE_JS = """
+(function () {
+  if (!DRIVE_FOLDER) return;
+  var box = document.getElementById('dts'), ld = document.getElementById('dload'); ld.style.display = 'block';
+  var norm = function (t) { return t.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); };
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var isKey = function (n) { return /dap\\s*an|dapan|loi\\s*giai|huong\\s*dan\\s*cham/.test(norm(n)); };
+  var base = function (n) { return norm(n).replace(/\\.pdf$/, '').replace(/[-_–(\\[]*\\s*(dap\\s*an|dapan|loi\\s*giai|huong\\s*dan\\s*cham)\\s*[)\\]]*/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
+  var q = encodeURIComponent("'" + DRIVE_FOLDER + "' in parents and trashed=false and mimeType!='application/vnd.google-apps.folder'");
+  fetch('https://www.googleapis.com/drive/v3/files?q=' + q + '&orderBy=createdTime desc&pageSize=200&fields=files(id,name,createdTime)&key=' + DRIVE_KEY)
+    .then(function (r) { return r.json(); }).then(function (j) {
+      ld.style.display = 'none';
+      if (!j.files) return;
+      var de = [], keys = {};
+      j.files.forEach(function (f) { if (isKey(f.name)) keys[base(f.name)] = f; else de.push(f); });
+      var html = '', n = N_STATIC + de.length;
+      de.forEach(function (f, i) {
+        var t = f.name.replace(/\\.pdf$/i, ''), k = keys[base(f.name)], id = 'g-' + f.id.slice(0, 12), d = new Date(f.createdTime);
+        var day = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+        html += '<article class="card dt" id="' + id + '"><div class="no">' + (n - i) + '</div><div class="inf"><h3>' + esc(t) + '</h3><p>Đăng ngày ' + day + '</p></div>' +
+          '<div class="acts"><a class="btn b1" href="https://drive.google.com/file/d/' + f.id + '/view" target="_blank" rel="noopener">📖 Xem đề</a>' +
+          (k ? '<a class="btn b3" href="https://drive.google.com/file/d/' + k.id + '/view" target="_blank" rel="noopener">🔑 Đáp án</a>' : '') +
+          '<button class="btn b2" onclick="share(\\'' + id + '\\', this.closest(\\'.dt\\').querySelector(\\'h3\\').textContent)">🔗 Gửi link</button></div></article>';
+      });
+      ld.insertAdjacentHTML('afterend', html); mark();
+    }).catch(function () { ld.style.display = 'none'; });
+})();
+"""
+
 def make_dethi(VER, exists=lambda f: True):
     head = make(VER).split('<main>')[0]
     head = head.replace('<title>Lớp toán Thầy An – Luyện thi vào 10, THPT Quốc gia tại Hòa Xuân, Đà Nẵng</title>', '<title>Đề thi thử vào lớp 10 môn Toán có đáp án – Lớp toán Thầy An, Đà Nẵng</title>')
@@ -211,7 +245,7 @@ def make_dethi(VER, exists=lambda f: True):
     for i, (k, t, d, note) in enumerate(DETHI):
         key = f'{k}-dap-an.pdf'
         cards += f'''<article class="card dt" id="{k}"><div class="no">{len(DETHI) - i}</div><div class="inf"><h3>{e(t)}</h3><p>Đăng ngày {e(d)} · {e(note)}</p></div>
-  <div class="acts"><a class="btn b1" href="{k}.pdf?v={VER}" target="_blank" rel="noopener">📖 Xem / tải đề</a>{f'<a class="btn b3" href="{key}?v={VER}" target="_blank" rel="noopener">🔑 Đáp án</a>' if exists(key) else ''}
+  <div class="acts"><a class="btn b1" href="{k}.pdf?v={VER}" target="_blank" rel="noopener">📖 Xem đề</a>{f'<a class="btn b3" href="{key}?v={VER}" target="_blank" rel="noopener">🔑 Đáp án</a>' if exists(key) else ''}
   <button class="btn b2" onclick="share('{k}', '{e(t)}')">🔗 Gửi link</button></div></article>'''
     return head + f'''<main>
 <section><div class="wrap">
@@ -221,13 +255,14 @@ def make_dethi(VER, exists=lambda f: True):
     <li>Làm xong mới mở <b>Đáp án</b> để tự chấm theo hướng dẫn chấm.</li><li>Câu sai: xem lời giải, rồi luyện thêm dạng đó trong app <a href="https://vanan83.github.io/toanthcs/" target="_blank" rel="noopener">Luyện Toán THCS</a>.</li>
     <li>Cần thầy chữa bài, nhận xét: chụp bài làm gửi Zalo <b>0848.355.888</b>.</li></ol></div>
 </div></section>
-<section><div class="wrap"><h2>Danh sách đề</h2><p class="sub">Bấm <b>Gửi link</b> để chia sẻ đúng đề đó qua Zalo, Messenger.</p><div class="dts">{cards}</div></div></section>
+<section><div class="wrap"><h2>Danh sách đề</h2><p class="sub">Bấm <b>Gửi link</b> để chia sẻ đúng đề đó qua Zalo, Messenger.</p><div class="dts" id="dts"><p class="note" id="dload" style="display:none">⏳ Đang tải đề mới…</p>{cards}</div></div></section>
 <section><div class="wrap"><div class="card promo"><div><h2>Muốn con được kèm luyện thi vào 10?</h2><p class="sub" style="margin:0">Lớp nhóm nhỏ 2 – 6 học sinh tại 71 Huỳnh Ngọc Đủ, Hoà Xuân. Thầy An 0848.355.888 · Cô Anh 0917.800.365.</p></div>
   <a class="btn b3" href="../#dang-ky">✍️ Đăng ký tư vấn</a></div></div></section>
 </main>
 <footer><div class="wrap"><b>{NAME}</b> · {e(ADDR)}<br>Thầy An: <a href="tel:0848355888">0848.355.888</a> · Cô Anh: <a href="tel:0917800365">0917.800.365</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="../">Trang lớp học</a></div></footer>
 <div class="fab"><a class="btn b1" href="tel:0848355888">📞 Gọi</a><a class="btn b2" href="https://zalo.me/0848355888" target="_blank" rel="noopener">💬 Zalo</a><a class="btn b3" href="../#dang-ky">✍️ Đăng ký</a></div>
 <div class="toast" id="toast"></div>
-<script>{DT_JS}</script>
+<script>var DRIVE_FOLDER = {json.dumps(DRIVE_FOLDER)}, DRIVE_KEY = {json.dumps(DRIVE_KEY)}, N_STATIC = {len(DETHI)};</script>
+<script>{DT_JS}{DRIVE_JS}</script>
 </body></html>
 '''
