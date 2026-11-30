@@ -60,7 +60,15 @@ border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.
 .card:hover .go i{transform:translateX(5px)}
 footer{padding:18px 0 26px;color:var(--mut);font-size:.9rem;text-align:center}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:6px}footer a{text-decoration:none;font-weight:700;color:#cfe3ff}footer a:hover{text-decoration:underline}
-@media(max-width:560px){.hrow .brand{flex-basis:100%;justify-content:center}.vis{height:170px}.mos{grid-template-columns:repeat(4,52px);gap:11px}.mos img{width:52px;height:52px;border-radius:13px}.body{padding:18px 18px 20px}.intro{margin-bottom:22px}}
+@media(max-width:700px){main{padding:12px 0 10px;justify-content:flex-start}.intro{margin-bottom:12px}
+.hrow{flex-wrap:nowrap;justify-content:space-between;gap:10px}.hrow .eyebrow{display:none}.brand img{width:42px!important;height:42px!important}.brand b{font-size:1.1rem}.brand small{font-size:.68rem;max-width:190px}
+.tel{padding:8px 12px;font-size:.88rem;white-space:nowrap}.tel span{display:none}.tel::after{content:"Gọi"}
+h1{font-size:1.38rem;margin:12px 0 2px}.intro p{font-size:.9rem}
+.cards{gap:12px}.body p,.chips,.lab,.sym{display:none}.card{border-radius:20px}
+.vis{height:116px}.mos{grid-template-columns:repeat(4,42px);gap:9px}.mos img{width:42px;height:42px;border-radius:11px;padding:4px}.mos img:nth-child(even){transform:translateY(10px)}
+.c2 .vis{padding:10px 10px 0;height:116px;min-height:0;overflow:hidden}.ban{border-radius:12px;height:106px;object-fit:cover;object-position:left center}
+.body{padding:10px 14px 14px}.body h2{font-size:1.25rem;margin:0 0 10px;text-align:center}.go{padding:11px 14px;font-size:.98rem;border-radius:13px}.go i{width:30px;height:30px}
+footer{padding:8px 0 14px;font-size:.8rem}footer nav{gap:4px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 '''
 
@@ -94,7 +102,7 @@ def make(VER, n_soft=20, n_std=4):
     <span class="eyebrow">Chào mừng đến với PVA</span>
     <a class="tel" href="tel:0848355888">📞 <span>0848.355.888</span></a></div>
     <h1>Bạn muốn tìm <span>điều gì</span> hôm nay?</h1>
-    <p>Chọn một trong hai lĩnh vực bên dưới để vào trang riêng.</p></div>
+    <p>Chọn một lĩnh vực bên dưới để bắt đầu.</p></div>
   <div class="cards">
     <a class="card c1" href="phan-mem/">
       <div class="vis"><div class="mos">{mos}</div></div>
