@@ -317,3 +317,10 @@ body { overflow-x: clip; }
 .hdm-pop a { padding: 10px 12px; border-radius: 10px; color: var(--t1); text-decoration: none; font-weight: 700; font-size: .93rem; }
 .hdm-pop a:hover { background: color-mix(in srgb, var(--acc) 12%, transparent); }
 @media (prefers-color-scheme: dark) { .hdm-pop a { color: #fff; } }
+.ltban { margin: 0 0 12px; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .45); }
+.ltban img { display: block; width: 100%; height: auto; }
+.ltcontact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0 0 22px; padding: 12px 16px; border-radius: 16px;
+  background: linear-gradient(90deg, #14532d, #166534); color: #fff; font-size: 1rem; }
+.ltp { display: inline-flex; align-items: center; gap: 8px; } .ltp i { font-style: normal; opacity: .85; }
+.ltp a { color: #fde68a; font-weight: 800; font-size: 1.12rem; text-decoration: none; letter-spacing: .3px; }
+.ltp a.z { font-size: .8rem; color: #fff; background: #0068ff; padding: 3px 10px; border-radius: 99px; letter-spacing: 0; }

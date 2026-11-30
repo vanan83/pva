@@ -139,7 +139,11 @@ page = f'''<!doctype html>
 </div></section>
 
 <section id="toan-hoc" class="tab"><div class="wrap">
-  <h2 class="sec-h">📐 Toán học</h2><p class="sec-p">App luyện Toán cho học sinh – Lớp toán Thầy An / Cô Anh (0848.355.888 – 0917.800.365). Bấm <b>Vào học</b> để mở app, đăng nhập bằng tài khoản thầy cô cấp.</p>
+  <figure class="ltban"><img src="logos/lop-toan-thay-an.webp?v={VER}" width="1280" height="534" alt="Lớp toán Thầy An – lớp 6 đến 10 và 11 đến Đại học, khu vực Hòa Xuân, SĐT/Zalo 0848 355 888" loading="lazy" decoding="async"></figure>
+  <div class="ltcontact"><b>📞 Liên hệ đăng ký học:</b>
+    <span class="ltp"><i>Thầy An</i> <a href="tel:0848355888">0848.355.888</a> <a class="z" href="https://zalo.me/0848355888" target="_blank" rel="noopener">Zalo</a></span>
+    <span class="ltp"><i>Cô Anh</i> <a href="tel:0917800365">0917.800.365</a> <a class="z" href="https://zalo.me/0917800365" target="_blank" rel="noopener">Zalo</a></span></div>
+  <h2 class="sec-h">📐 Toán học</h2><p class="sec-p">App luyện Toán cho học sinh của lớp. Bấm <b>Vào học</b> để mở app, đăng nhập bằng tài khoản thầy cô cấp.</p>
   <div class="stds">{math}</div>
 </div></section>
 
