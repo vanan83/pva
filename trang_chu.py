@@ -55,9 +55,9 @@ border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .chips span{padding:5px 12px;border-radius:99px;font-size:.86rem;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
 .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:16px;font-weight:900;font-size:1.05rem}
-.c1 .go{background:#fff;color:#0b4f8a}.c2 .go{background:#fde68a;color:#14532d}
+.c1 .go{background:#a5f3fc;color:#0b4f8a}.c2 .go{background:#fde68a;color:#14532d}
 .go i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;transition:transform .3s}
-.c1 .go i{background:#0e7490;color:#fff}.c2 .go i{background:#14532d;color:#fde68a}
+.c1 .go i{background:#0b4f8a;color:#a5f3fc}.c2 .go i{background:#14532d;color:#fde68a}
 .card:hover .go i{transform:translateX(5px)}
 footer{padding:18px 0 26px;color:var(--mut);font-size:.9rem;text-align:center}
 footer nav .br{flex-basis:100%;height:0}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}footer a{text-decoration:none;font-weight:700;color:#cfe3ff}footer a:hover{text-decoration:underline}
