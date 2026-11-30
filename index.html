@@ -24,10 +24,12 @@ a{color:inherit}.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px;p
 .top{padding:18px 0}.top .wrap{display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{width:46px;height:46px;border-radius:12px;box-shadow:0 6px 18px rgba(3,155,229,.35)}
 .brand b{display:block;font-size:1.25rem;letter-spacing:.5px}.brand small{display:block;color:var(--mut);font-size:.8rem;font-weight:600}
-.tel{margin-left:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(255,255,255,.16);border-radius:99px;text-decoration:none;font-weight:800;
+.tel{display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(255,255,255,.16);border-radius:99px;text-decoration:none;font-weight:800;
 background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}.tel:hover{background:rgba(255,255,255,.12)}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0 34px}
-.intro{text-align:center;margin:8px auto 30px;max-width:720px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:34px 0 34px}
+.hrow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 26px}.brand{text-align:left}
+.brand img{width:54px!important;height:54px!important}
+.intro{text-align:center;margin:0 auto 30px;max-width:900px}
 .eyebrow{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:.82rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#cfe3ff}
 h1{margin:14px 0 8px;font-size:clamp(1.75rem,4.4vw,2.9rem);line-height:1.15;letter-spacing:-.5px}
 h1 span{background:linear-gradient(90deg,#67e8f9,#fde68a 55%,#86efac);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -64,20 +66,19 @@ border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.
 .card:hover .go i{transform:translateX(5px)}
 footer{padding:18px 0 26px;color:var(--mut);font-size:.9rem;text-align:center}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:6px}footer a{text-decoration:none;font-weight:700;color:#cfe3ff}footer a:hover{text-decoration:underline}
-@media(max-width:560px){.tel span{display:none}.tel{padding:9px 12px}.vis{height:170px}.mos{grid-template-columns:repeat(4,52px);gap:11px}.mos img{width:52px;height:52px;border-radius:13px}.body{padding:18px 18px 20px}.intro{margin-bottom:22px}}
+@media(max-width:560px){.hrow .brand{flex-basis:100%;justify-content:center}.vis{height:170px}.mos{grid-template-columns:repeat(4,52px);gap:11px}.mos img{width:52px;height:52px;border-radius:13px}.body{padding:18px 18px 20px}.intro{margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="./"><img src="logo.svg" width="46" height="46" alt="PVA"><span><b>PVA</b><small>Phạm Văn An · Kỹ sư kết cấu – Giáo viên Toán</small></span></a>
-  <a class="tel" href="tel:0848355888">📞 <span>0848.355.888</span></a>
-</div></header>
 <main><div class="wrap">
-  <div class="intro"><span class="eyebrow">Chào mừng đến với PVA</span>
+  <div class="intro"><div class="hrow">
+    <a class="brand" href="./"><img src="logo.svg" width="54" height="54" alt="PVA"><span><b>PVA</b><small>Phạm Văn An · Kỹ sư kết cấu – Giáo viên Toán</small></span></a>
+    <span class="eyebrow">Chào mừng đến với PVA</span>
+    <a class="tel" href="tel:0848355888">📞 <span>0848.355.888</span></a></div>
     <h1>Bạn muốn tìm <span>điều gì</span> hôm nay?</h1>
     <p>Chọn một trong hai lĩnh vực bên dưới để vào trang riêng.</p></div>
   <div class="cards">
     <a class="card c1" href="phan-mem/">
-      <div class="vis"><div class="mos"><img src="logos/pm2.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm4.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm8.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm13.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm10.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/f5.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm7.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm12.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"></div></div>
+      <div class="vis"><div class="mos"><img src="logos/pm2.webp?v=2026.11.30-3" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm4.webp?v=2026.11.30-3" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm8.webp?v=2026.11.30-3" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm13.webp?v=2026.11.30-3" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm10.webp?v=2026.11.30-3" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/f5.webp?v=2026.11.30-3" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm7.webp?v=2026.11.30-3" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm12.webp?v=2026.11.30-3" width="64" height="64" alt="" loading="eager" decoding="async"></div></div>
       <div class="body"><span class="lab">PVA Software</span><h2>Phần mềm xây dựng</h2>
         <p>Phần mềm thiết kế kết cấu cho kỹ sư: sàn, dầm, cột, móng, tải trọng gió – tính theo TCVN 5574:2018, TCVN 2737:2023, TCVN 10304:2025.</p>
         <div class="chips"><span>20 phần mềm</span><span>Tiêu chuẩn TCVN</span><span>Video hướng dẫn</span><span>Tải dùng thử</span></div>
@@ -85,7 +86,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margi
     </a>
     <a class="card c2" href="lop-toan/">
       <div class="vis"><span class="sym" style="left:6%;top:8%">∑</span><span class="sym" style="right:7%;bottom:10%">π</span>
-        <img class="ban" src="logos/lop-toan-thay-an.webp?v=2026.11.30-2" width="1280" height="534" alt="Lớp toán Thầy An – Hòa Xuân, Đà Nẵng" decoding="async"></div>
+        <img class="ban" src="logos/lop-toan-thay-an.webp?v=2026.11.30-3" width="1280" height="534" alt="Lớp toán Thầy An – Hòa Xuân, Đà Nẵng" decoding="async"></div>
       <div class="body"><span class="lab">Lớp toán Thầy An</span><h2>Luyện thi Toán học</h2>
         <p>Toán lớp 6 → 12, ôn thi vào lớp 10 và tốt nghiệp THPT tại Hòa Xuân, Đà Nẵng. Nhóm nhỏ, kèm 1 – 1, có app luyện Toán và đề thi thử kèm đáp án.</p>
         <div class="chips"><span>Lớp 6 → 12</span><span>Đề thi thử vào 10</span><span>App luyện Toán THCS · THPT</span></div>
