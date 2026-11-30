@@ -50,7 +50,7 @@ a{color:inherit}img{max-width:100%}.wrap{max-width:1120px;margin:0 auto;padding:
 @media(max-width:820px){.nav{display:none}.call{margin-left:auto}}@media(max-width:520px){.brand{font-size:1rem;white-space:nowrap}.brand i{width:34px;height:34px}.call{padding:8px 12px;font-size:.92rem}}
 .hero{padding:20px 0 10px}.ban{border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}.ban img{display:block;width:100%;height:auto}
 h1{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.25;margin:22px 0 8px;color:var(--g)}.lead{font-size:1.08rem;color:var(--mut);margin:0 0 16px}
-.ctas{display:grid;grid-template-columns:repeat(4,max-content);gap:10px}@media(max-width:700px){.ctas{grid-template-columns:1fr 1fr}.ctas .btn{justify-content:center;padding:12px 8px}}.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:8px;padding:12px 18px;border-radius:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800}
+.ctas{display:grid;grid-template-columns:repeat(2,max-content);gap:10px}@media(max-width:700px){.ctas{grid-template-columns:1fr 1fr}.ctas .btn{justify-content:center;padding:12px 8px}}.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:8px;padding:12px 18px;border-radius:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800}
 .b1{background:var(--g2);color:#fff}.b2{background:#0068ff;color:#fff}.b3{background:var(--yl);color:var(--g)}.b4{background:#1877f2;color:#fff}.b5{background:#ea4335;color:#fff}
 .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
 section{padding:14px 0}@media(max-width:700px){section{padding:10px 0}}h2{font-size:1.5rem;line-height:1.3;margin:0 0 4px;color:var(--g)}.sub{color:var(--mut);margin:0 0 12px}
@@ -62,7 +62,7 @@ section{padding:14px 0}@media(max-width:700px){section{padding:10px 0}}h2{font-s
 .teach{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}@media(max-width:820px){.teach{grid-template-columns:1fr}}
 .teach ul{margin:0;padding-left:20px}.teach li{margin:6px 0}.quote{background:var(--cr);border-left:6px solid var(--g2);border-radius:14px;padding:16px 18px;font-size:1.05rem;color:var(--g)}
 .app{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.app img{width:58px;height:58px;border-radius:14px;flex:none}.app h3{margin:0}.app>div:nth-child(2){flex:1;min-width:150px}
-.aacts{display:flex;gap:8px;flex-wrap:wrap}.app .btn{padding:9px 14px}.b6{background:#e7f3e8;color:var(--g2)}
+.aacts{display:flex;gap:8px;flex-wrap:wrap}.app .btn{padding:9px 14px}.b6{background:#e7f3e8;color:var(--g2)}.b7{background:#7c3aed;color:#fff}
 .form{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:700px){.form{grid-template-columns:1fr}}
 .form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}.form .full{grid-column:1/-1}
 .form input,.form select,.form textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
@@ -123,8 +123,7 @@ def make(VER):
   <div class="ban"><img src="../logos/lop-toan-thay-an.webp?v={VER}" width="1280" height="534" alt="Lớp toán Thầy An – Lớp 6 đến 10 và 11 đến Đại học – Hòa Xuân, Đà Nẵng"></div>
   <h1>Lớp toán Thầy An – Luyện thi vào 10 và THPT Quốc gia tại Hòa Xuân, Đà Nẵng</h1>
   <p class="lead">Dạy Toán lớp 6 đến lớp 12 theo nhóm nhỏ hoặc kèm 1 – 1. Nền tảng vững chắc – Bứt phá điểm số – Tự tin tương lai.</p>
-  <div class="ctas"><a class="btn b1" href="tel:0848355888">📞 Gọi Thầy An</a><a class="btn b2" href="https://zalo.me/0848355888" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
-    <a class="btn b3" href="#dang-ky">✍️ Đăng ký tư vấn</a><a class="btn b4" href="{FB}" target="_blank" rel="noopener">👍 Trang Facebook</a></div>
+  <div class="ctas"><a class="btn b7" href="#app">📱 Học cùng app</a><a class="btn b1" href="de-thi-vao-10/">📝 Đề thi vào 10</a></div>
 </div></section>
 
 <section><div class="wrap"><h2 class="sh"><i>🌟</i>Vì sao phụ huynh chọn lớp</h2><p class="sub">Lớp nhỏ, thầy theo sát từng em, có công cụ luyện tập riêng tại nhà.</p>
