@@ -133,14 +133,14 @@ def make(VER):
 <section id="lop-hoc"><div class="wrap"><h2 class="sh"><i>🏫</i>Các lớp đang nhận</h2><p class="sub">Nhóm nhỏ 2 – 3 học sinh hoặc lớp tối đa 6 bạn; có nhận kèm 1 – 1.</p>
   <div class="grid">{''.join(f'<div class="card"><h3>{e(a)}</h3><span class="tag">{e(b)}</span><p style="margin-top:8px">{e(c)}</p></div>' for a, b, c in CLASSES)}</div></div></section>
 
-<section id="de-thi"><div class="wrap"><div class="card promo">
-  <div><h2 class="sh"><i>📝</i>Đề thi thử vào lớp 10 – miễn phí</h2><p class="sub" style="margin:0">Bộ đề luyện thi vào 10 môn Toán của lớp, có đáp án và hướng dẫn chấm. Học sinh tải về làm, phụ huynh gửi cho con qua Zalo.</p></div>
+<section id="de-thi"><div class="wrap"><h2 class="sh"><i>📝</i>Đề thi thử vào lớp 10 – miễn phí</h2><div class="card promo">
+  <div><p class="sub" style="margin:0">Bộ đề luyện thi vào 10 môn Toán của lớp, có đáp án và hướng dẫn chấm. Học sinh tải về làm, phụ huynh gửi cho con qua Zalo.</p></div>
   <a class="btn b3" href="de-thi-vao-10/">Xem và tải đề ›</a></div></div></section>
 
-<section id="giao-vien"><div class="wrap teach">
-  <div><h2 class="sh"><i>👨‍🏫</i>Giáo viên</h2><p class="sub">Thầy Phạm Văn An</p><ul>{''.join(f'<li>{e(x)}</li>' for x in TEACH)}</ul></div>
+<section id="giao-vien"><div class="wrap"><h2 class="sh"><i>👨‍🏫</i>Giáo viên</h2><div class="teach">
+  <div><p class="sub">Thầy Phạm Văn An</p><ul>{''.join(f'<li>{e(x)}</li>' for x in TEACH)}</ul></div>
   <div class="quote">“Học Toán không phải học thuộc cách làm. Khi các em hiểu bản chất, điểm số sẽ tự đến.”<br><small>— Thầy An</small></div>
-</div></section>
+</div></div></section>
 
 <section id="app"><div class="wrap"><h2 class="sh"><i>📱</i>Học cùng app luyện Toán</h2><p class="sub">Học sinh của lớp được cấp tài khoản để luyện thêm ở nhà: câu hỏi theo đúng bài trong sách giáo khoa Kết nối tri thức, mỗi câu có lời giải, thầy theo dõi tiến bộ từng em; lớp in được đề kiểm tra trắc nghiệm + tự luận.</p>
   <div class="grid">{''.join(f'<div class="card app"><img src="../logos/{k}.svg?v={VER}" alt=""><div><h3>{e(n)}</h3><p>{e(d)}</p></div><div class="aacts"><a class="btn b1" href="{u}" target="_blank" rel="noopener">▶ Mở app</a><a class="btn b6" href="../huong-dan/{hd}?v={VER}" target="_blank" rel="noopener">📘 Hướng dẫn</a></div></div>' for n, d, u, k, hd in APPS)}</div>
@@ -158,11 +158,11 @@ def make(VER):
       <p class="note">Thông tin chỉ dùng để thầy cô liên hệ tư vấn.</p><div class="ok" id="dkOk">Đã chép nội dung đăng ký. Zalo đang mở – dán (giữ ngón tay › Dán) vào khung chat rồi bấm Gửi.</div></div>
   </form></div></section>
 
-<section id="lien-he"><div class="wrap map">
-  <div><h2 class="sh"><i>📍</i>Liên hệ</h2><p><b>📍 {e(ADDR)}</b></p>{tel}
+<section id="lien-he"><div class="wrap"><h2 class="sh"><i>📍</i>Liên hệ</h2><div class="map">
+  <div><p><b>📍 {e(ADDR)}</b></p>{tel}
     <div class="two"><a class="btn b5" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">🧭 Chỉ đường</a><a class="btn b4" href="{FB}" target="_blank" rel="noopener">👍 Facebook</a></div></div>
   <iframe title="Bản đồ Lớp toán Thầy An" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-</div></section>
+</div></div></section>
 
 <section><div class="wrap"><h2 class="sh"><i>❓</i>Câu hỏi thường gặp</h2>{''.join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in FAQ)}</div></section>
 </main>
