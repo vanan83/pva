@@ -36,7 +36,7 @@ border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.
 .c1{background:linear-gradient(150deg,#0b4f8a,#0e7490 55%,#0a3d66)}
 .c2{background:linear-gradient(150deg,#14532d,#1f7a3f 55%,#0f3d22)}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none}
-.c1::before{background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+.c1::before{background:radial-gradient(circle at 85% 15%,rgba(165,243,252,.22),transparent 45%)}
 .c2::before{background:radial-gradient(circle at 85% 15%,rgba(253,230,138,.22),transparent 45%)}
 .vis{position:relative;height:210px;display:grid;place-items:center;overflow:hidden}
 .mos{display:grid;grid-template-columns:repeat(4,64px);gap:14px;transform:rotate(-8deg) scale(1.04);transition:transform .5s}
