@@ -54,7 +54,7 @@ h1{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.25;margin:22px 0 8px;color
 .b1{background:var(--g2);color:#fff}.b2{background:#0068ff;color:#fff}.b3{background:var(--yl);color:var(--g)}.b4{background:#1877f2;color:#fff}.b5{background:#ea4335;color:#fff}
 .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
 section{padding:14px 0}@media(max-width:700px){section{padding:10px 0}}h2{font-size:1.5rem;line-height:1.3;margin:0 0 4px;color:var(--g)}.sub{color:var(--mut);margin:0 0 12px}
-.wrap>h2,.teach>div>h2,.map>div>h2{display:flex;align-items:center;gap:10px}.wrap>h2::before,.teach>div>h2::before,.map>div>h2::before{content:"";flex:none;width:6px;height:1.05em;border-radius:3px;background:linear-gradient(var(--g3),#eab308)}
+.sh{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 14px 8px 8px;border-radius:14px;color:#fff;font-size:1.3rem;background:linear-gradient(90deg,var(--g),var(--g3));box-shadow:0 8px 18px -12px rgba(20,83,45,.8);border-bottom:3px solid #eab308}.sh i{font-style:normal;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--yl);font-size:1.15rem}@media(max-width:700px){.sh{font-size:1.15rem}.sh i{width:32px;height:32px;font-size:1rem}}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 22px -14px rgba(20,83,45,.35)}
 .card .ic{font-size:1.8rem}.why .card h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}.why .ic{font-size:1.3rem;line-height:1}.card h3{margin:6px 0 4px;color:var(--g)}.card p{margin:0;color:var(--mut)}
@@ -127,26 +127,26 @@ def make(VER):
     <a class="btn b3" href="#dang-ky">✍️ Đăng ký tư vấn</a><a class="btn b4" href="{FB}" target="_blank" rel="noopener">👍 Trang Facebook</a></div>
 </div></section>
 
-<section><div class="wrap"><h2>Vì sao phụ huynh chọn lớp</h2><p class="sub">Lớp nhỏ, thầy theo sát từng em, có công cụ luyện tập riêng tại nhà.</p>
+<section><div class="wrap"><h2 class="sh"><i>🌟</i>Vì sao phụ huynh chọn lớp</h2><p class="sub">Lớp nhỏ, thầy theo sát từng em, có công cụ luyện tập riêng tại nhà.</p>
   <div class="grid why">{''.join(f'<div class="card"><h3><span class="ic">{i}</span>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in WHY)}</div></div></section>
 
-<section id="lop-hoc"><div class="wrap"><h2>Các lớp đang nhận</h2><p class="sub">Nhóm nhỏ 2 – 3 học sinh hoặc lớp tối đa 6 bạn; có nhận kèm 1 – 1.</p>
+<section id="lop-hoc"><div class="wrap"><h2 class="sh"><i>🏫</i>Các lớp đang nhận</h2><p class="sub">Nhóm nhỏ 2 – 3 học sinh hoặc lớp tối đa 6 bạn; có nhận kèm 1 – 1.</p>
   <div class="grid">{''.join(f'<div class="card"><h3>{e(a)}</h3><span class="tag">{e(b)}</span><p style="margin-top:8px">{e(c)}</p></div>' for a, b, c in CLASSES)}</div></div></section>
 
 <section id="de-thi"><div class="wrap"><div class="card promo">
-  <div><h2>📝 Đề thi thử vào lớp 10 – miễn phí</h2><p class="sub" style="margin:0">Bộ đề luyện thi vào 10 môn Toán của lớp, có đáp án và hướng dẫn chấm. Học sinh tải về làm, phụ huynh gửi cho con qua Zalo.</p></div>
+  <div><h2 class="sh"><i>📝</i>Đề thi thử vào lớp 10 – miễn phí</h2><p class="sub" style="margin:0">Bộ đề luyện thi vào 10 môn Toán của lớp, có đáp án và hướng dẫn chấm. Học sinh tải về làm, phụ huynh gửi cho con qua Zalo.</p></div>
   <a class="btn b3" href="de-thi-vao-10/">Xem và tải đề ›</a></div></div></section>
 
 <section id="giao-vien"><div class="wrap teach">
-  <div><h2>Giáo viên</h2><p class="sub">Thầy Phạm Văn An</p><ul>{''.join(f'<li>{e(x)}</li>' for x in TEACH)}</ul></div>
+  <div><h2 class="sh"><i>👨‍🏫</i>Giáo viên</h2><p class="sub">Thầy Phạm Văn An</p><ul>{''.join(f'<li>{e(x)}</li>' for x in TEACH)}</ul></div>
   <div class="quote">“Học Toán không phải học thuộc cách làm. Khi các em hiểu bản chất, điểm số sẽ tự đến.”<br><small>— Thầy An</small></div>
 </div></section>
 
-<section id="app"><div class="wrap"><h2>Học cùng app luyện Toán</h2><p class="sub">Học sinh của lớp được cấp tài khoản để luyện thêm ở nhà: câu hỏi theo đúng bài trong sách giáo khoa Kết nối tri thức, mỗi câu có lời giải, thầy theo dõi tiến bộ từng em; lớp in được đề kiểm tra trắc nghiệm + tự luận.</p>
+<section id="app"><div class="wrap"><h2 class="sh"><i>📱</i>Học cùng app luyện Toán</h2><p class="sub">Học sinh của lớp được cấp tài khoản để luyện thêm ở nhà: câu hỏi theo đúng bài trong sách giáo khoa Kết nối tri thức, mỗi câu có lời giải, thầy theo dõi tiến bộ từng em; lớp in được đề kiểm tra trắc nghiệm + tự luận.</p>
   <div class="grid">{''.join(f'<div class="card app"><img src="../logos/{k}.svg?v={VER}" alt=""><div><h3>{e(n)}</h3><p>{e(d)}</p></div><div class="aacts"><a class="btn b1" href="{u}" target="_blank" rel="noopener">▶ Mở app</a><a class="btn b6" href="../huong-dan/{hd}?v={VER}" target="_blank" rel="noopener">📘 Hướng dẫn</a></div></div>' for n, d, u, k, hd in APPS)}</div>
   <p class="note" style="margin-top:12px">📱 Cài app lên điện thoại để mở nhanh như app thật: <a href="../huong-dan/{INSTALL}?v={VER}" target="_blank" rel="noopener"><b>xem hướng dẫn cài lên iPhone, Android, máy tính</b></a>.</p></div></section>
 
-<section id="dang-ky"><div class="wrap"><h2>Đăng ký tư vấn / học thử</h2><p class="sub">Điền thông tin rồi bấm gửi: nội dung được chép sẵn, app Zalo mở ra – phụ huynh chỉ cần dán và gửi cho Thầy An.</p>
+<section id="dang-ky"><div class="wrap"><h2 class="sh"><i>✍️</i>Đăng ký tư vấn / học thử</h2><p class="sub">Điền thông tin rồi bấm gửi: nội dung được chép sẵn, app Zalo mở ra – phụ huynh chỉ cần dán và gửi cho Thầy An.</p>
   <form id="dk" class="form card">
     <label>Họ tên phụ huynh *<input name="ph" autocomplete="name" required></label>
     <label>Số điện thoại *<input name="sdt" type="tel" autocomplete="tel" required></label>
@@ -159,12 +159,12 @@ def make(VER):
   </form></div></section>
 
 <section id="lien-he"><div class="wrap map">
-  <div><h2>Liên hệ</h2><p><b>📍 {e(ADDR)}</b></p>{tel}
+  <div><h2 class="sh"><i>📍</i>Liên hệ</h2><p><b>📍 {e(ADDR)}</b></p>{tel}
     <div class="two"><a class="btn b5" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">🧭 Chỉ đường</a><a class="btn b4" href="{FB}" target="_blank" rel="noopener">👍 Facebook</a></div></div>
   <iframe title="Bản đồ Lớp toán Thầy An" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div></section>
 
-<section><div class="wrap"><h2>Câu hỏi thường gặp</h2>{''.join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in FAQ)}</div></section>
+<section><div class="wrap"><h2 class="sh"><i>❓</i>Câu hỏi thường gặp</h2>{''.join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in FAQ)}</div></section>
 </main>
 <footer><div class="wrap">
   <b>{NAME}</b> · {e(ADDR)}<br>Thầy An: <a href="tel:0848355888">0848.355.888</a> · Cô Anh: <a href="tel:0917800365">0917.800.365</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="../">🏠 Trang chủ pva.edu.vn</a>
@@ -256,7 +256,7 @@ def make_dethi(VER, exists=lambda f: True):
     <li>Làm xong mới mở <b>Đáp án</b> để tự chấm theo hướng dẫn chấm.</li><li>Câu sai: xem lời giải, rồi luyện thêm dạng đó trong app <a href="https://vanan83.github.io/toanthcs/" target="_blank" rel="noopener">Luyện Toán THCS</a>.</li>
     <li>Cần thầy chữa bài, nhận xét: chụp bài làm gửi Zalo <b>0848.355.888</b>.</li></ol></div>
 </div></section>
-<section><div class="wrap"><h2>Danh sách đề</h2><p class="sub">Bấm <b>Gửi link</b> để chia sẻ đúng đề đó qua Zalo, Messenger.</p><div class="dts" id="dts"><p class="note" id="dload" style="display:none">⏳ Đang tải đề mới…</p>{cards}</div></div></section>
+<section><div class="wrap"><h2 class="sh"><i>📚</i>Danh sách đề</h2><p class="sub">Bấm <b>Gửi link</b> để chia sẻ đúng đề đó qua Zalo, Messenger.</p><div class="dts" id="dts"><p class="note" id="dload" style="display:none">⏳ Đang tải đề mới…</p>{cards}</div></div></section>
 <section><div class="wrap"><div class="card promo"><div><h2>Muốn con được kèm luyện thi vào 10?</h2><p class="sub" style="margin:0">Lớp nhóm nhỏ 2 – 6 học sinh tại 71 Huỳnh Ngọc Đủ, Hoà Xuân. Thầy An 0848.355.888 · Cô Anh 0917.800.365.</p></div>
   <a class="btn b3" href="../#dang-ky">✍️ Đăng ký tư vấn</a></div></div></section>
 </main>
