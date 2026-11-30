@@ -60,7 +60,7 @@ border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.
 .c1 .go i{background:#0e7490;color:#fff}.c2 .go i{background:#14532d;color:#fde68a}
 .card:hover .go i{transform:translateX(5px)}
 footer{padding:18px 0 26px;color:var(--mut);font-size:.9rem;text-align:center}
-footer nav .br{flex-basis:100%;height:0}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:6px}footer a{text-decoration:none;font-weight:700;color:#cfe3ff}footer a:hover{text-decoration:underline}
+footer nav .br{flex-basis:100%;height:0}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}footer a{text-decoration:none;font-weight:700;color:#cfe3ff}footer a:hover{text-decoration:underline}
 @media(max-width:700px){main{padding:12px 0 10px;justify-content:flex-start}.intro{margin-bottom:12px}
 .hrow{flex-wrap:nowrap;justify-content:space-between;gap:10px}.hrow .eyebrow{display:none}.brand img{width:42px!important;height:42px!important}.brand b{font-size:1.1rem}.brand small{font-size:.7rem;white-space:nowrap}
 .tel{padding:8px 12px;font-size:.88rem;white-space:nowrap}.tel span{display:none}.tel::after{content:"Gọi"}
@@ -124,7 +124,6 @@ def make(VER, n_soft=20, n_std=4):
 </div></main>
 <footer><div class="wrap">
   <nav><a href="tel:0848355888">Thầy An 0848.355.888</a><a href="tel:0917800365">Cô Anh 0917.800.365</a><i class="br"></i><a href="https://www.google.com/maps/search/?api=1&amp;query=71+Hu%E1%BB%B3nh+Ng%E1%BB%8Dc+%C4%90%E1%BB%A7%2C+H%C3%B2a+Xu%C3%A2n%2C+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener">📍 71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Thành phố Đà Nẵng</a></nav>
-  © PVA · Phạm Văn An
 </div></footer>
 </body></html>
 '''
