@@ -112,8 +112,8 @@ page = f'''<!doctype html>
 <symbol id="i-mong" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="26" y="4" width="12" height="18"/><rect x="10" y="22" width="44" height="12" rx="1.5"/><path d="M16 34v24M32 34v24M48 34v24" stroke-width="3.4"/><path d="M4 22h56" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/></g></symbol>
 </defs></svg>
 <header class="top"><div class="wrap top-in">
-  <a class="logo" href="#"><img class="lg" src="logo.svg" width="44" height="44" alt="PVA"><span><b>PVA <i>SOFTWARE</i></b><small>Phạm Văn An · Phần mềm kết cấu</small></span></a>
-  <nav class="nav"><a href="#phan-mem" class="on" data-tab="phan-mem">💻 Phần mềm</a><a href="#tcvn" data-tab="tcvn">📘 TCVN</a><a href="#toan-hoc" data-tab="toan-hoc">📐 Toán học</a><a href="#lien-he" class="nav-c">📞 Liên hệ</a></nav>
+  <a class="logo" href="../" title="Về trang chủ pva.edu.vn"><img class="lg" src="logo.svg" width="44" height="44" alt="PVA"><span><b>PVA <i>SOFTWARE</i></b><small>Phạm Văn An · Phần mềm kết cấu</small></span></a>
+  <nav class="nav"><a href="#phan-mem" class="on" data-tab="phan-mem">💻 Phần mềm</a><a href="#tcvn" data-tab="tcvn">📘 TCVN</a><a href="../lop-toan/">📐 Toán học</a><a href="#lien-he" class="nav-c">📞 Liên hệ</a></nav>
   <div class="theme"><button class="theme-btn" id="themeBtn" aria-label="Đổi màu giao diện" aria-expanded="false" title="Đổi màu giao diện">🎨</button>
     <div class="theme-pop" id="themePop" hidden><b>Chọn màu giao diện</b><div class="theme-list">{theme_btns}</div></div></div>
 </div></header>
@@ -122,7 +122,7 @@ page = f'''<!doctype html>
   <img class="hero-logo" src="logo.svg" width="190" height="190" alt="" aria-hidden="true">
   <h1>Phần mềm kết cấu <span>nhanh – chính xác – theo TCVN</span></h1>
   <p>Thiết kế sàn, dầm, cột, móng, tải trọng gió và các tiện ích cho kỹ sư xây dựng. Mỗi phần mềm có video hoặc tài liệu hướng dẫn và link tải.</p>
-  <div class="stats"><div><b>{len(SOFT)}</b><span>phần mềm</span></div><div><b id="nStd">{len(TCVN)}</b><span>tiêu chuẩn TCVN</span></div><div><b>{len(MATH)}</b><span>app luyện Toán</span></div></div>
+  <div class="stats"><div><b>{len(SOFT)}</b><span>phần mềm</span></div><div><b id="nStd">{len(TCVN)}</b><span>tiêu chuẩn TCVN</span></div></div>
 </div></section>
 
 <section id="phan-mem" class="tab on"><div class="wrap">
@@ -136,17 +136,6 @@ page = f'''<!doctype html>
 <section id="tcvn" class="tab"><div class="wrap">
   <h2 class="sec-h">📘 Tiêu chuẩn Việt Nam</h2><p class="sec-p">Đọc trực tuyến ngay trên trang hoặc tải file PDF về máy.</p>
   <div class="stds" id="stds">{std}</div>
-</div></section>
-
-<section id="toan-hoc" class="tab"><div class="wrap">
-  <figure class="ltban"><img src="logos/lop-toan-thay-an.webp?v={VER}" width="1280" height="534" alt="Lớp toán Thầy An – lớp 6 đến 10 và 11 đến Đại học, khu vực Hòa Xuân, SĐT/Zalo 0848 355 888" loading="lazy" decoding="async"></figure>
-  <div class="ltcontact"><b>📞 Liên hệ đăng ký học:</b>
-    <span class="ltp"><i>Thầy An</i> <a href="tel:0848355888">0848.355.888</a> <a class="z" href="https://zalo.me/0848355888" target="_blank" rel="noopener">Zalo</a></span>
-    <span class="ltp"><i>Cô Anh</i> <a href="tel:0917800365">0917.800.365</a> <a class="z" href="https://zalo.me/0917800365" target="_blank" rel="noopener">Zalo</a></span>
-    <span class="ltaddr">📍 Địa chỉ: <b>71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Đà Nẵng</b> <a class="z" href="https://www.google.com/maps/search/?api=1&amp;query=71+Hu%E1%BB%B3nh+Ng%E1%BB%8Dc+%C4%90%E1%BB%A7%2C+H%C3%B2a+Xu%C3%A2n%2C+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener">Xem bản đồ</a></span>
-    <span class="ltaddr ltmore"><a class="lt1" href="lop-toan/">🏫 Xem trang giới thiệu lớp học &amp; đăng ký</a><a class="lt1" href="lop-toan/de-thi-vao-10/">📝 Đề thi thử vào 10</a><a class="lt1 fb" href="https://www.facebook.com/profile.php?id=61582040690280" target="_blank" rel="noopener">👍 Trang Facebook của lớp</a></span></div>
-  <h2 class="sec-h">📐 Toán học</h2><p class="sec-p">App luyện Toán cho học sinh của lớp. Bấm <b>Vào học</b> để mở app, đăng nhập bằng tài khoản thầy cô cấp.</p>
-  <div class="stds">{math}</div>
 </div></section>
 
 <section id="lien-he" class="contact"><div class="wrap">
@@ -171,7 +160,11 @@ page = f'''<!doctype html>
 </body>
 </html>
 '''
-open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
+# Trang phần mềm nằm ở phan-mem/ → mọi đường dẫn tương đối (logos/, styles.css, huong-dan/…) thêm ../
+import re
+page = re.sub(r'((?:src|href)=")(?!https?:|#|tel:|mailto:|data:|\.\./|/)', r'\g<1>../', page)
+os.makedirs(os.path.join(OUT, 'phan-mem'), exist_ok=True)
+open(os.path.join(OUT, 'phan-mem', 'index.html'), 'w', encoding='utf-8').write(page)
 print('ok', len(page), 'bytes html;', len(SOFT), 'phần mềm')
 # Trang riêng Lớp toán Thầy An + sitemap/robots cho Google
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -180,6 +173,8 @@ os.makedirs(os.path.join(OUT, 'lop-toan'), exist_ok=True)
 open(os.path.join(OUT, 'lop-toan', 'index.html'), 'w', encoding='utf-8').write(lop_toan.make(VER))
 DT = os.path.join(OUT, 'lop-toan', 'de-thi-vao-10'); os.makedirs(DT, exist_ok=True)
 open(os.path.join(DT, 'index.html'), 'w', encoding='utf-8').write(lop_toan.make_dethi(VER, lambda f: os.path.exists(os.path.join(DT, f))))
+import trang_chu
+open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(trang_chu.make(VER, len(SOFT), len(TCVN)))
 open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(lop_toan.SITEMAP(VER))
 open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(lop_toan.ROBOTS)
 print('ok lop-toan/index.html, sitemap.xml, robots.txt')

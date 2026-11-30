@@ -102,6 +102,7 @@
 
   /* Tab: #phan-mem / #tcvn / #toan-hoc (liên hệ là phần chung ở cuối trang) */
   function showTab() {
+    if (location.hash === '#toan-hoc') { location.replace('../lop-toan/'); return; }
     const id = location.hash === '#tcvn' || location.hash === '#quan-tri' ? 'tcvn' : location.hash === '#toan-hoc' ? 'toan-hoc' : 'phan-mem';
     $$('.tab').forEach((t) => t.classList.toggle('on', t.id === id));
     $$('.nav a[data-tab]').forEach((a) => a.classList.toggle('on', a.dataset.tab === id));

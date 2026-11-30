@@ -1,250 +1,100 @@
 <!doctype html>
-<html lang="vi" translate="no" class="notranslate">
-<head>
-<meta charset="utf-8">
-<meta name="google" content="notranslate">
+<html lang="vi" translate="no" class="notranslate"><head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PVA SOFTWARE – Phần mềm kết cấu cho kỹ sư xây dựng</title>
-<meta name="description" content="PVA SOFTWARE: phần mềm thiết kế sàn, dầm, cột, móng, tải trọng gió theo TCVN 5574:2018, TCVN 2737:2023, TCVN 10304:2025. Video hướng dẫn và tải miễn phí bản dùng thử.">
-<meta name="theme-color" content="#0e7490">
-<meta property="og:title" content="PVA SOFTWARE – Giải pháp kết cấu tối ưu cho kỹ sư xây dựng">
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="alternate icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
-<link rel="stylesheet" href="styles.css?v=2026.11.30">
-<script>try { var t = localStorage.getItem('pva.theme'); if (t && t !== 'teal') document.documentElement.dataset.theme = t; } catch (e) {}</script>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-ti" viewBox="0 0 64 64"><g fill="none" stroke="currentColor"><circle cx="32" cy="32" r="20" stroke-width="8" stroke-dasharray="6.5 4"/><circle cx="32" cy="32" r="14.5" stroke-width="3.2"/><circle cx="32" cy="32" r="6" stroke-width="3.2"/></g></symbol>
-<symbol id="i-san" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 26 32 12l26 14-26 14z"/><path d="M6 26v8l26 14 26-14v-8"/><path d="M15 21l26 14M23 17l26 14M19 30l26-14M28 35l26-14" stroke-width="1.6" opacity=".7"/></g></symbol>
-<symbol id="i-dam" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="4" y="22" width="56" height="12" rx="2"/><path d="M10 34l-5 10h10zM54 34l-5 10h10z"/><path d="M8 30h48" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M20 10v9M32 10v9M44 10v9M17 16l3 3 3-3M29 16l3 3 3-3M41 16l3 3 3-3" stroke-width="2.2"/></g></symbol>
-<symbol id="i-cot" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="22" y="6" width="20" height="52" rx="2"/><path d="M27 10v44M37 10v44" stroke-width="1.8"/><path d="M24 18h16M24 28h16M24 38h16M24 48h16" stroke-width="1.4" opacity=".8"/><path d="M10 58h44"/></g></symbol>
-<symbol id="i-tt" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 20h30a7 7 0 1 0-7-7"/><path d="M6 32h44a7 7 0 1 1-7 7"/><path d="M6 44h24a6 6 0 1 1-6 6"/></g></symbol>
-<symbol id="i-mong" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="26" y="4" width="12" height="18"/><rect x="10" y="22" width="44" height="12" rx="1.5"/><path d="M16 34v24M32 34v24M48 34v24" stroke-width="3.4"/><path d="M4 22h56" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/></g></symbol>
-</defs></svg>
-<header class="top"><div class="wrap top-in">
-  <a class="logo" href="#"><img class="lg" src="logo.svg" width="44" height="44" alt="PVA"><span><b>PVA <i>SOFTWARE</i></b><small>Phạm Văn An · Phần mềm kết cấu</small></span></a>
-  <nav class="nav"><a href="#phan-mem" class="on" data-tab="phan-mem">💻 Phần mềm</a><a href="#tcvn" data-tab="tcvn">📘 TCVN</a><a href="#toan-hoc" data-tab="toan-hoc">📐 Toán học</a><a href="#lien-he" class="nav-c">📞 Liên hệ</a></nav>
-  <div class="theme"><button class="theme-btn" id="themeBtn" aria-label="Đổi màu giao diện" aria-expanded="false" title="Đổi màu giao diện">🎨</button>
-    <div class="theme-pop" id="themePop" hidden><b>Chọn màu giao diện</b><div class="theme-list"><button class="sw" data-theme="teal" data-c="#0e7490" aria-pressed="false"><i style="background:linear-gradient(135deg,#0e7490,#22d3ee)"></i>Xanh ngọc</button><button class="sw" data-theme="emerald" data-c="#0b7a5a" aria-pressed="false"><i style="background:linear-gradient(135deg,#0b7a5a,#34d399)"></i>Ngọc lục bảo</button><button class="sw" data-theme="ocean" data-c="#0d47a1" aria-pressed="false"><i style="background:linear-gradient(135deg,#0d47a1,#29a8f0)"></i>Đại dương</button><button class="sw" data-theme="violet" data-c="#5b21b6" aria-pressed="false"><i style="background:linear-gradient(135deg,#5b21b6,#a78bfa)"></i>Tím</button><button class="sw" data-theme="sunset" data-c="#c2410c" aria-pressed="false"><i style="background:linear-gradient(135deg,#c2410c,#fbbf24)"></i>Hoàng hôn</button><button class="sw" data-theme="crimson" data-c="#be123c" aria-pressed="false"><i style="background:linear-gradient(135deg,#be123c,#fb7185)"></i>Đỏ đô</button><button class="sw" data-theme="graphite" data-c="#1f2a44" aria-pressed="false"><i style="background:linear-gradient(135deg,#1f2a44,#7c93b8)"></i>Than chì</button></div></div></div>
+<title>PVA – Phần mềm xây dựng & Luyện thi Toán học | Phạm Văn An</title>
+<meta name="description" content="PVA – Phạm Văn An: phần mềm thiết kế kết cấu theo TCVN cho kỹ sư xây dựng, và Lớp toán Thầy An luyện thi vào 10, THPT Quốc gia tại Hòa Xuân, Đà Nẵng.">
+<link rel="canonical" href="https://pva.edu.vn/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pva.edu.vn/"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="PVA – Phần mềm xây dựng & Luyện thi Toán học"><meta property="og:description" content="Phần mềm kết cấu theo TCVN · Lớp toán Thầy An – luyện thi vào 10 và THPT Quốc gia.">
+<meta property="og:image" content="https://pva.edu.vn/logos/lop-toan-thay-an.webp"><meta name="theme-color" content="#07142b">
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="alternate icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
+<script>(function(){var h=location.hash;if(!h)return;
+if(h==='#toan-hoc')location.replace('lop-toan/');
+else if(/^#(phan-mem|tcvn|lien-he|quan-tri)$/.test(h))location.replace('phan-mem/'+h);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PVA – Phạm Văn An", "url": "https://pva.edu.vn/", "logo": "https://pva.edu.vn/favicon.png", "telephone": "+84848355888", "sameAs": ["https://www.youtube.com/@PVASOFTWARE", "https://www.facebook.com/profile.php?id=61582040690280"]}</script>
+<style>
+:root{--bg:#07142b;--ink:#eaf1ff;--mut:#a9b8d6;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font:16px/1.55 var(--font);color:var(--ink);
+background:radial-gradient(900px 520px at 12% -8%,rgba(34,211,238,.20),transparent 60%),radial-gradient(900px 560px at 100% 105%,rgba(34,197,94,.17),transparent 60%),linear-gradient(160deg,#081a3a,#050d1f 70%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+background-image:linear-gradient(rgba(148,178,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,178,255,.07) 1px,transparent 1px);background-size:44px 44px;
+-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%)}
+a{color:inherit}.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px;position:relative}
+.top{padding:18px 0}.top .wrap{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{width:46px;height:46px;border-radius:12px;box-shadow:0 6px 18px rgba(3,155,229,.35)}
+.brand b{display:block;font-size:1.25rem;letter-spacing:.5px}.brand small{display:block;color:var(--mut);font-size:.8rem;font-weight:600}
+.tel{margin-left:auto;display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(255,255,255,.16);border-radius:99px;text-decoration:none;font-weight:800;
+background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}.tel:hover{background:rgba(255,255,255,.12)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0 34px}
+.intro{text-align:center;margin:8px auto 30px;max-width:720px}
+.eyebrow{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:.82rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#cfe3ff}
+h1{margin:14px 0 8px;font-size:clamp(1.75rem,4.4vw,2.9rem);line-height:1.15;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,#67e8f9,#fde68a 55%,#86efac);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{margin:0;color:var(--mut);font-size:1.06rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:860px){.cards{grid-template-columns:1fr;gap:20px}}
+.card{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;text-decoration:none;isolation:isolate;
+border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.75);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 40px 80px -30px rgba(0,0,0,.85);border-color:rgba(255,255,255,.32);outline:none}
+.c1{background:linear-gradient(150deg,#0b4f8a,#0e7490 55%,#0a3d66)}
+.c2{background:linear-gradient(150deg,#14532d,#1f7a3f 55%,#0f3d22)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none}
+.c1::before{background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+.c2::before{background:radial-gradient(circle at 85% 15%,rgba(253,230,138,.22),transparent 45%)}
+.vis{position:relative;height:210px;display:grid;place-items:center;overflow:hidden}
+.mos{display:grid;grid-template-columns:repeat(4,64px);gap:14px;transform:rotate(-8deg) scale(1.04);transition:transform .5s}
+.card:hover .mos{transform:rotate(-5deg) scale(1.1)}
+.mos img{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.92);padding:6px;box-shadow:0 10px 22px -8px rgba(0,0,0,.55)}
+.mos img:nth-child(even){transform:translateY(16px)}
+.c2 .vis{padding:18px 18px 0;height:auto;min-height:210px}
+.ban{width:100%;border-radius:16px;box-shadow:0 18px 34px -14px rgba(0,0,0,.7);transition:transform .5s;display:block;height:auto}
+.card:hover .ban{transform:scale(1.025)}
+.sym{position:absolute;font:italic 700 1.5rem Georgia,serif;color:rgba(253,230,138,.35);pointer-events:none}
+.body{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1}
+.lab{font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.c1 .lab{color:#a5f3fc}.c2 .lab{color:#fde68a}
+.body h2{margin:6px 0 8px;font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.2;letter-spacing:-.3px}
+.body p{margin:0 0 16px;color:rgba(234,241,255,.86)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips span{padding:5px 12px;border-radius:99px;font-size:.86rem;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:16px;font-weight:900;font-size:1.05rem}
+.c1 .go{background:#fff;color:#0b4f8a}.c2 .go{background:#fde68a;color:#14532d}
+.go i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;transition:transform .3s}
+.c1 .go i{background:#0e7490;color:#fff}.c2 .go i{background:#14532d;color:#fde68a}
+.card:hover .go i{transform:translateX(5px)}
+footer{padding:18px 0 26px;color:var(--mut);font-size:.9rem;text-align:center}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:6px}footer a{text-decoration:none;font-weight:700;color:#cfe3ff}footer a:hover{text-decoration:underline}
+@media(max-width:560px){.tel span{display:none}.tel{padding:9px 12px}.vis{height:170px}.mos{grid-template-columns:repeat(4,52px);gap:11px}.mos img{width:52px;height:52px;border-radius:13px}.body{padding:18px 18px 20px}.intro{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="logo.svg" width="46" height="46" alt="PVA"><span><b>PVA</b><small>Phạm Văn An · Kỹ sư kết cấu – Giáo viên Toán</small></span></a>
+  <a class="tel" href="tel:0848355888">📞 <span>0848.355.888</span></a>
 </div></header>
-<main>
-<section class="hero"><div class="wrap">
-  <img class="hero-logo" src="logo.svg" width="190" height="190" alt="" aria-hidden="true">
-  <h1>Phần mềm kết cấu <span>nhanh – chính xác – theo TCVN</span></h1>
-  <p>Thiết kế sàn, dầm, cột, móng, tải trọng gió và các tiện ích cho kỹ sư xây dựng. Mỗi phần mềm có video hoặc tài liệu hướng dẫn và link tải.</p>
-  <div class="stats"><div><b>20</b><span>phần mềm</span></div><div><b id="nStd">3</b><span>tiêu chuẩn TCVN</span></div><div><b>2</b><span>app luyện Toán</span></div></div>
-</div></section>
-
-<section id="phan-mem" class="tab on"><div class="wrap">
-  <div class="tools"><input id="q" type="search" placeholder="🔍 Tìm phần mềm: dầm, cột, móng, gió, PDF…" autocomplete="off"><div class="chips"><button class="chip on" data-g="">Tất cả <b>20</b></button><button class="chip" data-g="Tải trọng">Tải trọng <b>3</b></button><button class="chip" data-g="Sàn">Sàn <b>2</b></button><button class="chip" data-g="Dầm">Dầm <b>3</b></button><button class="chip" data-g="Cột">Cột <b>4</b></button><button class="chip" data-g="Móng">Móng <b>3</b></button><button class="chip" data-g="Tiện ích">Tiện ích <b>5</b></button></div></div>
-  <div id="list">
-<section class="grp" data-g="Tải trọng"><div class="grp-h"><span class="grp-ic"><svg aria-hidden="true"><use href="#i-tt"/></svg></span><h2>Tải trọng</h2><span class="grp-n">3 phần mềm</span><span class="grp-d">Tải trọng sàn và tải trọng gió</span></div>
-<div class="grid">
-<article class="card" data-g="Tải trọng" data-q="pm1 floorload tính tải trọng tác dụng lên sàn (tĩnh tải + hoạt tải) kèm lý thuyết tính toán. tải trọng">
-  <a class="thumb g-tt" href="https://drive.google.com/drive/folders/1Vdv2r3pJlnFsRO8TKkHf2TDHVyN4GQhq" target="_blank" rel="noopener" aria-label="Tải FloorLoad">
-    <img class="ico" src="logos/pm1.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM1</span><span class="tn one">FloorLoad</span><span class="ts">Tải trọng</span><span class="tg">TCVN 2737:2023</span></a>
-  <div class="body"><p>Tính tải trọng tác dụng lên sàn (tĩnh tải + hoạt tải) kèm lý thuyết tính toán.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=5un3yif3k74" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1Vdv2r3pJlnFsRO8TKkHf2TDHVyN4GQhq" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Tải trọng" data-q="pm10 windframe – gió khung phẳng tính tải trọng gió cho khung phẳng. tải trọng">
-  <a class="thumb g-tt" href="https://drive.google.com/drive/folders/1brpDY_PKLWf4Fs8gFOCdm5i0gTMwHayg" target="_blank" rel="noopener" aria-label="Tải WindFrame – Gió khung phẳng">
-    <img class="ico" src="logos/pm10.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM10</span><span class="tn one">WindFrame</span><span class="ts">Gió khung phẳng</span><span class="tg">TCVN 2737:2023</span></a>
-  <div class="body"><p>Tính tải trọng gió cho khung phẳng.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=0kR2lLLisFo" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1brpDY_PKLWf4Fs8gFOCdm5i0gTMwHayg" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Tải trọng" data-q="pm11 windload – gió khung không gian tính tải trọng gió cho khung không gian. tải trọng">
-  <a class="thumb g-tt" href="https://drive.google.com/drive/folders/16YhaWcCXpvHzdvF91Gx1fGl0pncQd9OF" target="_blank" rel="noopener" aria-label="Tải WindLoad – Gió khung không gian">
-    <img class="ico" src="logos/pm11.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM11</span><span class="tn one">WindLoad</span><span class="ts">Gió khung không gian</span><span class="tg">TCVN 2737:2023</span></a>
-  <div class="body"><p>Tính tải trọng gió cho khung không gian.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/@PVASOFTWARE" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/16YhaWcCXpvHzdvF91Gx1fGl0pncQd9OF" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-</div></section>
-<section class="grp" data-g="Sàn"><div class="grp-h"><span class="grp-ic"><svg aria-hidden="true"><use href="#i-san"/></svg></span><h2>Sàn</h2><span class="grp-n">2 phần mềm</span><span class="grp-d">Tính toán và chọn cốt thép sàn</span></div>
-<div class="grid">
-<article class="card" data-g="Sàn" data-q="pm2 rcsc – thiết kế sàn tính toán và chọn cốt thép sàn btct theo tcvn 5574:2018; thao tác trực quan, nhanh, xuất thuyết minh thiết kế thép sàn. sàn">
-  <a class="thumb g-san" href="https://drive.google.com/drive/folders/1h6npmpxlqmX0CCOlyHRnX0IZ37fMKWVi" target="_blank" rel="noopener" aria-label="Tải RCSc – Thiết kế sàn">
-    <img class="ico" src="logos/pm2.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM2</span><span class="tn one">RCSc</span><span class="ts">Thiết kế sàn</span><span class="tg">TCVN 5574:2018</span></a>
-  <div class="body"><p>Tính toán và chọn cốt thép sàn BTCT theo TCVN 5574:2018; thao tác trực quan, nhanh, xuất thuyết minh thiết kế thép sàn.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=T6zV1nsr_qM" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1h6npmpxlqmX0CCOlyHRnX0IZ37fMKWVi" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Sàn" data-q="pm3 tts – thiết kế sàn hỗ trợ tính toán và chọn cốt thép sàn btct theo tcvn 5574:2018, kiểm tra, bố trí và xuất thuyết minh. sàn">
-  <a class="thumb g-san" href="https://drive.google.com/drive/folders/1IjWdyRmlnM6A1QPzF-GjpdfvkrVhgF1v" target="_blank" rel="noopener" aria-label="Tải TTS – Thiết kế sàn">
-    <img class="ico" src="logos/pm3.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM3</span><span class="tn one">TTS</span><span class="ts">Thiết kế sàn</span><span class="tg">TCVN 5574:2018</span></a>
-  <div class="body"><p>Hỗ trợ tính toán và chọn cốt thép sàn BTCT theo TCVN 5574:2018, kiểm tra, bố trí và xuất thuyết minh.</p>
-    <div class="acts"><a class="btn yt" href="https://youtu.be/qzeeoDvQduQ" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1IjWdyRmlnM6A1QPzF-GjpdfvkrVhgF1v" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-</div></section>
-<section class="grp" data-g="Dầm"><div class="grp-h"><span class="grp-ic"><svg aria-hidden="true"><use href="#i-dam"/></svg></span><h2>Dầm</h2><span class="grp-n">3 phần mềm</span><span class="grp-d">Thiết kế và kiểm tra dầm BTCT</span></div>
-<div class="grid">
-<article class="card" data-g="Dầm" data-q="pm4 rcbc – thiết kế dầm thiết kế cốt thép dầm btct theo tcvn 5574:2018: dầm nhiều nhịp liên tục, tiết diện chữ nhật và chữ t, thép dọc và cốt đai. dầm">
-  <a class="thumb g-dam" href="https://drive.google.com/drive/folders/1IqBHwaLV7hdnuP3-ITnfgwFW8dArtbzK" target="_blank" rel="noopener" aria-label="Tải RCBc – Thiết kế dầm">
-    <img class="ico" src="logos/pm4.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM4</span><span class="tn one">RCBc</span><span class="ts">Thiết kế dầm</span><span class="tg">TCVN 5574:2018</span></a>
-  <div class="body"><p>Thiết kế cốt thép dầm BTCT theo TCVN 5574:2018: dầm nhiều nhịp liên tục, tiết diện chữ nhật và chữ T, thép dọc và cốt đai.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=M23N6kyTtug" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1IqBHwaLV7hdnuP3-ITnfgwFW8dArtbzK" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Dầm" data-q="pm5 rcbc-v – kiểm tra nhanh dầm kiểm tra khả năng chịu uốn, chịu cắt, bố trí thép dọc, thép đai và xuất thuyết minh theo tcvn 5574:2018. dầm">
-  <a class="thumb g-dam" href="https://drive.google.com/drive/folders/1-Hqeq-CkLWWvQuVdTTSatDVhlJr4wYGj" target="_blank" rel="noopener" aria-label="Tải RCBc-V – Kiểm tra nhanh dầm">
-    <img class="ico" src="logos/pm5.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM5</span><span class="tn one">RCBc-V</span><span class="ts">Kiểm tra nhanh dầm</span><span class="tg">TCVN 5574:2018</span></a>
-  <div class="body"><p>Kiểm tra khả năng chịu uốn, chịu cắt, bố trí thép dọc, thép đai và xuất thuyết minh theo TCVN 5574:2018.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=Xj2LOOXTrKU" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1-Hqeq-CkLWWvQuVdTTSatDVhlJr4wYGj" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Dầm" data-q="pm15 rcbd – tính toán dầm dọc tính toán dầm dọc. dầm">
-  <a class="thumb g-dam" href="https://drive.google.com/drive/folders/18hImaH7UWfWBitcCkpmJfk-pUIfJY59I" target="_blank" rel="noopener" aria-label="Tải RCBd – Tính toán dầm dọc">
-    <img class="ico" src="logos/pm15.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM15</span><span class="tn one">RCBd</span><span class="ts">Tính toán dầm dọc</span><span class="tg">TCVN 5574:2018</span></a>
-  <div class="body"><p>Tính toán dầm dọc.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=OD_ijiDFZWk" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/18hImaH7UWfWBitcCkpmJfk-pUIfJY59I" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-</div></section>
-<section class="grp" data-g="Cột"><div class="grp-h"><span class="grp-ic"><svg aria-hidden="true"><use href="#i-cot"/></svg></span><h2>Cột</h2><span class="grp-n">4 phần mềm</span><span class="grp-d">Cột chịu nén lệch tâm phẳng và xiên</span></div>
-<div class="grid">
-<article class="card" data-g="Cột" data-q="pm6 ltp – cột lệch tâm phẳng tính cột btct chịu nén lệch tâm phẳng khi thiết kế khung phẳng, tự xuất nội lực và kết quả thép để làm thuyết minh. cột">
-  <a class="thumb g-cot" href="https://drive.google.com/drive/folders/1I8tsbX--hvgufMRJh9eRgpY8O2nZ-fcF" target="_blank" rel="noopener" aria-label="Tải LTP – Cột lệch tâm phẳng">
-    <img class="ico" src="logos/pm6.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM6</span><span class="tn one">LTP</span><span class="ts">Cột lệch tâm phẳng</span><span class="tg">TCVN 5574:2018</span></a>
-  <div class="body"><p>Tính cột BTCT chịu nén lệch tâm phẳng khi thiết kế khung phẳng, tự xuất nội lực và kết quả thép để làm thuyết minh.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=V7fruHs_LJM" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1I8tsbX--hvgufMRJh9eRgpY8O2nZ-fcF" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Cột" data-q="pm7 rcc – cột theo pp gần đúng thiết kế cột btct chịu nén lệch tâm xiên theo tcvn 5574:2018 bằng phương pháp gần đúng của gs nguyễn đình cống. cột">
-  <a class="thumb g-cot" href="https://drive.google.com/drive/folders/1syrmH3BVb6PcNvPda_Qxr-bcjkirE4qS" target="_blank" rel="noopener" aria-label="Tải RCC – Cột theo PP gần đúng">
-    <img class="ico" src="logos/pm7.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM7</span><span class="tn one">RCC</span><span class="ts">Cột theo PP gần đúng</span><span class="tg">TCVN 5574:2018</span></a>
-  <div class="body"><p>Thiết kế cột BTCT chịu nén lệch tâm xiên theo TCVN 5574:2018 bằng phương pháp gần đúng của GS Nguyễn Đình Cống.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=Uwr87MC9HmM" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1syrmH3BVb6PcNvPda_Qxr-bcjkirE4qS" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Cột" data-q="pm8 rccc – cột theo biểu đồ tương tác mô hình fiber dựng biểu đồ tương tác n-m2-m3, kiểm tra cột chịu nén lệch tâm xiên theo tcvn 5574:2018. cột">
-  <a class="thumb g-cot" href="https://drive.google.com/drive/folders/1Dl80KVktVYHaRfOsJHG8KAEl0MMBKxxS" target="_blank" rel="noopener" aria-label="Tải RCCc – Cột theo biểu đồ tương tác">
-    <img class="ico" src="logos/pm8.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM8</span><span class="tn one">RCCc</span><span class="ts">Cột theo biểu đồ tương tác</span><span class="tg">TCVN 5574:2018</span></a>
-  <div class="body"><p>Mô hình fiber dựng biểu đồ tương tác N-M2-M3, kiểm tra cột chịu nén lệch tâm xiên theo TCVN 5574:2018.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=WQFGHbsKIMw" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1Dl80KVktVYHaRfOsJHG8KAEl0MMBKxxS" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Cột" data-q="pm9 ttc – cột kết hợp 2 phương pháp tính thép theo phương pháp gần đúng của gs nguyễn đình cống rồi kiểm tra lại bằng biểu đồ tương tác. cột">
-  <a class="thumb g-cot" href="https://drive.google.com/drive/folders/1fB3o9kAbZCOBi2JjqvhutumJHUiKYM3L" target="_blank" rel="noopener" aria-label="Tải TTC – Cột kết hợp 2 phương pháp">
-    <img class="ico" src="logos/pm9.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM9</span><span class="tn one">TTC</span><span class="ts">Cột kết hợp 2 phương pháp</span></a>
-  <div class="body"><p>Tính thép theo phương pháp gần đúng của GS Nguyễn Đình Cống rồi kiểm tra lại bằng biểu đồ tương tác.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=Xj2LOOXTrKU" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1fB3o9kAbZCOBi2JjqvhutumJHUiKYM3L" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-</div></section>
-<section class="grp" data-g="Móng"><div class="grp-h"><span class="grp-ic"><svg aria-hidden="true"><use href="#i-mong"/></svg></span><h2>Móng</h2><span class="grp-n">3 phần mềm</span><span class="grp-d">Cọc, móng cọc, móng đơn</span></div>
-<div class="grid">
-<article class="card" data-g="Móng" data-q="pm12 pilecap – sức chịu tải cọc xác định sức chịu tải của cọc. móng">
-  <a class="thumb g-mong" href="https://drive.google.com/drive/folders/1o9tiL4E6Z3dreSsxsggS1rZhdw0BjAKi" target="_blank" rel="noopener" aria-label="Tải PileCap – Sức chịu tải cọc">
-    <img class="ico" src="logos/pm12.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM12</span><span class="tn one">PileCap</span><span class="ts">Sức chịu tải cọc</span><span class="tg">TCVN 10304:2025</span></a>
-  <div class="body"><p>Xác định sức chịu tải của cọc.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=mjK1yhnbTq0" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1o9tiL4E6Z3dreSsxsggS1rZhdw0BjAKi" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Móng" data-q="pm13 pfd 2025 – móng cọc tính toán móng cọc. móng">
-  <a class="thumb g-mong" href="https://drive.google.com/drive/folders/1qAcYJUhEqrE2a-jnmzXT9DisD3qJqdba" target="_blank" rel="noopener" aria-label="Tải PFD 2025 – Móng cọc">
-    <img class="ico" src="logos/pm13.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM13</span><span class="tn one">PFD 2025</span><span class="ts">Móng cọc</span><span class="tg">TCVN 10304:2025</span></a>
-  <div class="body"><p>Tính toán móng cọc.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=2zfEq4irsiw" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1qAcYJUhEqrE2a-jnmzXT9DisD3qJqdba" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Móng" data-q="pm14 footing 2026 – móng đơn tính toán móng đơn. móng">
-  <a class="thumb g-mong" href="https://drive.google.com/drive/folders/1zDdNIq2cwSe6NLhmY1K9RknVy4Cc3_BX" target="_blank" rel="noopener" aria-label="Tải Footing 2026 – Móng đơn">
-    <img class="ico" src="logos/pm14.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">PM14</span><span class="tn one">Footing 2026</span><span class="ts">Móng đơn</span></a>
-  <div class="body"><p>Tính toán móng đơn.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/@PVASOFTWARE" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1zDdNIq2cwSe6NLhmY1K9RknVy4Cc3_BX" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-</div></section>
-<section class="grp" data-g="Tiện ích"><div class="grp-h"><span class="grp-ic"><svg aria-hidden="true"><use href="#i-ti"/></svg></span><h2>Tiện ích</h2><span class="grp-n">5 phần mềm</span><span class="grp-d">Công cụ hỗ trợ công việc hằng ngày</span></div>
-<div class="grid">
-<article class="card" data-g="Tiện ích" data-q="f1 pva dọn dẹp – dọn ổ đĩa, zalo, file trùng tìm &amp; xoá file lớn, file tạm, file trùng; dọn ảnh, video, file zalo; dọn temp và thùng rác — tự đánh giá file nào xoá được trước khi xoá. tiện ích">
-  <a class="thumb g-ti" href="https://drive.google.com/drive/folders/1ZurkkFzJQ5qyEjihmPbCQMeVuFK5HuZj" target="_blank" rel="noopener" aria-label="Tải PVA Dọn dẹp – Dọn ổ đĩa, Zalo, file trùng">
-    <img class="ico" src="logos/f1.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">F1</span><span class="tn one">PVA Dọn dẹp</span><span class="ts">Dọn ổ đĩa, Zalo, file trùng</span></a>
-  <div class="body"><p>Tìm &amp; xoá file lớn, file tạm, file trùng; dọn ảnh, video, file Zalo; dọn Temp và Thùng rác — tự đánh giá file nào xoá được trước khi xoá.</p>
-    <div class="acts"><a class="btn hd" href="huong-dan/F1_PVA_Don_dep.pdf?v=2026.11.30" target="_blank" rel="noopener">📘 Hướng dẫn</a><a class="btn dl" href="https://drive.google.com/drive/folders/1ZurkkFzJQ5qyEjihmPbCQMeVuFK5HuZj" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Tiện ích" data-q="f2 file_launcher đưa các file báo cáo nằm rải rác ở nhiều thư mục về một chỗ để mở trình bày thật nhanh. tiện ích">
-  <a class="thumb g-ti" href="https://drive.google.com/drive/folders/1kS381TKMO3odaucbfx5FLS-dr_X4xvgn" target="_blank" rel="noopener" aria-label="Tải File_Launcher">
-    <img class="ico" src="logos/f2.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">F2</span><span class="tn">File_<wbr>Launcher</span><span class="ts">Tiện ích kỹ sư</span></a>
-  <div class="body"><p>Đưa các file báo cáo nằm rải rác ở nhiều thư mục về một chỗ để mở trình bày thật nhanh.</p>
-    <div class="acts"><a class="btn yt" href="https://youtu.be/Ze6fRvqwEyg" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1kS381TKMO3odaucbfx5FLS-dr_X4xvgn" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Tiện ích" data-q="f3 chọn thép &amp; nội suy chọn nhanh thép dầm, sàn; nội suy 1 phương, 2 phương và tra thông số vật liệu. tiện ích">
-  <a class="thumb g-ti" href="https://drive.google.com/drive/folders/11DBAIc65RDUYbdtlD0w6XnSTy_1t_YCp" target="_blank" rel="noopener" aria-label="Tải Chọn thép &amp; nội suy">
-    <img class="ico" src="logos/f3.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">F3</span><span class="tn">Chọn thép &amp; nội suy</span><span class="ts">Tiện ích kỹ sư</span></a>
-  <div class="body"><p>Chọn nhanh thép dầm, sàn; nội suy 1 phương, 2 phương và tra thông số vật liệu.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=XQ6dLXIDaIc" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/11DBAIc65RDUYbdtlD0w6XnSTy_1t_YCp" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Tiện ích" data-q="f4 cover_anchorage tính toán neo và nối cốt thép theo tcvn 5574:2018. tiện ích">
-  <a class="thumb g-ti" href="https://drive.google.com/drive/folders/1W-mVhwZ57rmVbhWM03T3ZguoBAUJeZ-r" target="_blank" rel="noopener" aria-label="Tải Cover_Anchorage">
-    <img class="ico" src="logos/f4.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">F4</span><span class="tn">Cover_<wbr>Anchorage</span><span class="ts">Tiện ích kỹ sư</span><span class="tg">TCVN 5574:2018</span></a>
-  <div class="body"><p>Tính toán neo và nối cốt thép theo TCVN 5574:2018.</p>
-    <div class="acts"><a class="btn yt" href="https://www.youtube.com/watch?v=6P0HsMGUd4o" target="_blank" rel="noopener">▶ Xem video</a><a class="btn dl" href="https://drive.google.com/drive/folders/1W-mVhwZ57rmVbhWM03T3ZguoBAUJeZ-r" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-<article class="card" data-g="Tiện ích" data-q="f5 pva pdf – xem, sửa, chuyển đổi pdf xem &amp; sửa pdf (ghi chú, ký, đánh số trang, nén, tách); chuyển word, excel, ảnh sang pdf; pdf sang word/excel kể cả bản scan; gộp file word; gỡ khoá pdf. tiện ích">
-  <a class="thumb g-ti" href="https://drive.google.com/drive/folders/1JhiHX7O_TXpf_UV2FlzHdEwpxc_RrVoV" target="_blank" rel="noopener" aria-label="Tải PVA PDF – Xem, sửa, chuyển đổi PDF">
-    <img class="ico" src="logos/f5.webp?v=2026.11.30" width="128" height="128" alt="" loading="lazy" decoding="async">
-    <span class="tc">F5</span><span class="tn one">PVA PDF</span><span class="ts">Xem, sửa, chuyển đổi PDF</span></a>
-  <div class="body"><p>Xem &amp; sửa PDF (ghi chú, ký, đánh số trang, nén, tách); chuyển Word, Excel, ảnh sang PDF; PDF sang Word/Excel kể cả bản scan; gộp file Word; gỡ khoá PDF.</p>
-    <div class="acts"><a class="btn hd" href="huong-dan/F5_PVA_PDF.pdf?v=2026.11.30" target="_blank" rel="noopener">📘 Hướng dẫn</a><a class="btn dl" href="https://drive.google.com/drive/folders/1JhiHX7O_TXpf_UV2FlzHdEwpxc_RrVoV" target="_blank" rel="noopener">⬇ Tải về</a></div></div>
-</article>
-</div></section>
+<main><div class="wrap">
+  <div class="intro"><span class="eyebrow">Chào mừng đến với PVA</span>
+    <h1>Bạn muốn tìm <span>điều gì</span> hôm nay?</h1>
+    <p>Chọn một trong hai lĩnh vực bên dưới để vào trang riêng.</p></div>
+  <div class="cards">
+    <a class="card c1" href="phan-mem/">
+      <div class="vis"><div class="mos"><img src="logos/pm2.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm4.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm8.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm13.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm10.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/f5.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm7.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"><img src="logos/pm12.webp?v=2026.11.30-2" width="64" height="64" alt="" loading="eager" decoding="async"></div></div>
+      <div class="body"><span class="lab">PVA Software</span><h2>Phần mềm xây dựng</h2>
+        <p>Phần mềm thiết kế kết cấu cho kỹ sư: sàn, dầm, cột, móng, tải trọng gió – tính theo TCVN 5574:2018, TCVN 2737:2023, TCVN 10304:2025.</p>
+        <div class="chips"><span>20 phần mềm</span><span>Tiêu chuẩn TCVN</span><span>Video hướng dẫn</span><span>Tải dùng thử</span></div>
+        <span class="go">Vào trang phần mềm <i>→</i></span></div>
+    </a>
+    <a class="card c2" href="lop-toan/">
+      <div class="vis"><span class="sym" style="left:6%;top:8%">∑</span><span class="sym" style="right:7%;bottom:10%">π</span>
+        <img class="ban" src="logos/lop-toan-thay-an.webp?v=2026.11.30-2" width="1280" height="534" alt="Lớp toán Thầy An – Hòa Xuân, Đà Nẵng" decoding="async"></div>
+      <div class="body"><span class="lab">Lớp toán Thầy An</span><h2>Luyện thi Toán học</h2>
+        <p>Toán lớp 6 → 12, ôn thi vào lớp 10 và tốt nghiệp THPT tại Hòa Xuân, Đà Nẵng. Nhóm nhỏ, kèm 1 – 1, có app luyện Toán và đề thi thử kèm đáp án.</p>
+        <div class="chips"><span>Lớp 6 → 12</span><span>Đề thi thử vào 10</span><span>App luyện Toán THCS · THPT</span></div>
+        <span class="go">Vào trang Toán học <i>→</i></span></div>
+    </a>
   </div>
-  <p class="empty" id="empty" hidden>Không tìm thấy phần mềm phù hợp.</p>
-</div></section>
-
-<section id="tcvn" class="tab"><div class="wrap">
-  <h2 class="sec-h">📘 Tiêu chuẩn Việt Nam</h2><p class="sec-p">Đọc trực tuyến ngay trên trang hoặc tải file PDF về máy.</p>
-  <div class="stds" id="stds"><article class="std"><div class="std-ic">🏗️</div><div class="std-b"><h3>TCVN 10304:2025</h3><p>Móng cọc – Tiêu chuẩn thiết kế</p>
-  <div class="acts"><button class="btn rd" data-id="1Ibb_OCW1BxHNCGSwLccN1UYtMZxnZ0j5" data-t="TCVN 10304:2025 – Móng cọc – Tiêu chuẩn thiết kế">📖 Đọc online</button><a class="btn dl" href="https://drive.google.com/uc?export=download&amp;id=1Ibb_OCW1BxHNCGSwLccN1UYtMZxnZ0j5" target="_blank" rel="noopener">⬇ Tải PDF</a></div></div></article><article class="std"><div class="std-ic">🧱</div><div class="std-b"><h3>TCVN 5574:2018</h3><p>Thiết kế kết cấu bê tông và bê tông cốt thép</p>
-  <div class="acts"><button class="btn rd" data-id="1kwj1rl4K79mDo98WC9iozDnh80fvEZ7f" data-t="TCVN 5574:2018 – Thiết kế kết cấu bê tông và bê tông cốt thép">📖 Đọc online</button><a class="btn dl" href="https://drive.google.com/uc?export=download&amp;id=1kwj1rl4K79mDo98WC9iozDnh80fvEZ7f" target="_blank" rel="noopener">⬇ Tải PDF</a></div></div></article><article class="std"><div class="std-ic">🌬️</div><div class="std-b"><h3>TCVN 2737:2023</h3><p>Tải trọng và tác động</p>
-  <div class="acts"><button class="btn rd" data-id="1p9bOl5PEpy-4YogOEC-C4vaCXJU_se1j" data-t="TCVN 2737:2023 – Tải trọng và tác động">📖 Đọc online</button><a class="btn dl" href="https://drive.google.com/uc?export=download&amp;id=1p9bOl5PEpy-4YogOEC-C4vaCXJU_se1j" target="_blank" rel="noopener">⬇ Tải PDF</a></div></div></article></div>
-</div></section>
-
-<section id="toan-hoc" class="tab"><div class="wrap">
-  <figure class="ltban"><img src="logos/lop-toan-thay-an.webp?v=2026.11.30" width="1280" height="534" alt="Lớp toán Thầy An – lớp 6 đến 10 và 11 đến Đại học, khu vực Hòa Xuân, SĐT/Zalo 0848 355 888" loading="lazy" decoding="async"></figure>
-  <div class="ltcontact"><b>📞 Liên hệ đăng ký học:</b>
-    <span class="ltp"><i>Thầy An</i> <a href="tel:0848355888">0848.355.888</a> <a class="z" href="https://zalo.me/0848355888" target="_blank" rel="noopener">Zalo</a></span>
-    <span class="ltp"><i>Cô Anh</i> <a href="tel:0917800365">0917.800.365</a> <a class="z" href="https://zalo.me/0917800365" target="_blank" rel="noopener">Zalo</a></span>
-    <span class="ltaddr">📍 Địa chỉ: <b>71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Đà Nẵng</b> <a class="z" href="https://www.google.com/maps/search/?api=1&amp;query=71+Hu%E1%BB%B3nh+Ng%E1%BB%8Dc+%C4%90%E1%BB%A7%2C+H%C3%B2a+Xu%C3%A2n%2C+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener">Xem bản đồ</a></span>
-    <span class="ltaddr ltmore"><a class="lt1" href="lop-toan/">🏫 Xem trang giới thiệu lớp học &amp; đăng ký</a><a class="lt1" href="lop-toan/de-thi-vao-10/">📝 Đề thi thử vào 10</a><a class="lt1 fb" href="https://www.facebook.com/profile.php?id=61582040690280" target="_blank" rel="noopener">👍 Trang Facebook của lớp</a></span></div>
-  <h2 class="sec-h">📐 Toán học</h2><p class="sec-p">App luyện Toán cho học sinh của lớp. Bấm <b>Vào học</b> để mở app, đăng nhập bằng tài khoản thầy cô cấp.</p>
-  <div class="stds"><article class="std math"><div class="std-ic m-ic"><img src="logos/toanthcs.svg?v=2026.11.30" width="52" height="52" alt=""></div><div class="std-b"><h3>Luyện Toán THCS <small>Toán 6 → 9</small></h3><p>101 dạng bài theo SGK Kết nối tri thức, mỗi dạng 3 mức Dễ – Vừa – Khó.</p>
-  <ul class="mfeat"><li>Câu hỏi tự sinh, không bao giờ hết đề</li><li>Hình vẽ và lời giải từng câu</li><li>In đề kiểm tra trắc nghiệm + tự luận ra PDF</li><li>Dùng trên điện thoại, mất mạng vẫn làm bài</li></ul>
-  <div class="acts"><a class="btn go" href="https://vanan83.github.io/toanthcs/" target="_blank" rel="noopener">▶ Vào học</a><details class="hdm"><summary class="btn hd">📘 Hướng dẫn ▾</summary><div class="hdm-pop">
-    <a href="huong-dan/Luyen_Toan_THCS.pdf?v=2026.11.30" target="_blank" rel="noopener">📖 Hướng dẫn sử dụng app</a><a href="huong-dan/Cai_app_len_dien_thoai.pdf?v=2026.11.30" target="_blank" rel="noopener">📱 Cài lên iPhone, Android, máy tính</a></div></details></div></div></article><article class="std math"><div class="std-ic m-ic"><img src="logos/toanthpt.svg?v=2026.11.30" width="52" height="52" alt=""></div><div class="std-b"><h3>Luyện Toán THPT <small>Toán 10 → 12</small></h3><p>79 dạng bài theo SGK Kết nối tri thức, mỗi dạng 3 mức Dễ – Vừa – Khó.</p>
-  <ul class="mfeat"><li>Câu hỏi tự sinh, không bao giờ hết đề</li><li>Hình vẽ và lời giải từng câu</li><li>In đề kiểm tra trắc nghiệm + tự luận ra PDF</li><li>Dùng trên điện thoại, mất mạng vẫn làm bài</li></ul>
-  <div class="acts"><a class="btn go" href="https://vanan83.github.io/toanthpt/" target="_blank" rel="noopener">▶ Vào học</a><details class="hdm"><summary class="btn hd">📘 Hướng dẫn ▾</summary><div class="hdm-pop">
-    <a href="huong-dan/Luyen_Toan_THPT.pdf?v=2026.11.30" target="_blank" rel="noopener">📖 Hướng dẫn sử dụng app</a><a href="huong-dan/Cai_app_len_dien_thoai.pdf?v=2026.11.30" target="_blank" rel="noopener">📱 Cài lên iPhone, Android, máy tính</a></div></details></div></div></article></div>
-</div></section>
-
-<section id="lien-he" class="contact"><div class="wrap">
-  <h2>Cần hỗ trợ hoặc mua bản quyền?</h2><p>Liên hệ trực tiếp tác giả – hỗ trợ cài đặt, hướng dẫn sử dụng.</p>
-  <div class="c-acts">
-    <a class="cbtn zalo" href="https://zalo.me/0848355888" target="_blank" rel="noopener">💬 Zalo 0848.355.888</a>
-    <a class="cbtn tel" href="tel:0848355888">📞 Gọi điện</a>
-    <a class="cbtn mail" href="mailto:an0848355888@gmail.com">✉️ an0848355888@gmail.com</a>
-    <a class="cbtn" href="https://drive.google.com/drive/folders/1uWGyGwQU-1vaVT7-gXkT6WnLHr3RhXlU" target="_blank" rel="noopener">📁 Tất cả phần mềm</a>
-    <a class="cbtn ytc" href="https://www.youtube.com/@PVASOFTWARE" target="_blank" rel="noopener">▶ Kênh YouTube</a>
-  </div>
-  <div class="ver">PVA SOFTWARE · Phạm Văn An · Cập nhật: 30/11/2026 · <a href="#quan-tri">Quản trị</a></div>
-</div></section>
-</main>
-
-<div class="viewer" id="viewer" hidden><div class="v-box">
-  <div class="v-top"><b id="vTitle"></b><span class="v-acts"><a id="vOpen" class="vbtn" target="_blank" rel="noopener">↗ Mở Drive</a><a id="vDl" class="vbtn" target="_blank" rel="noopener">⬇ Tải</a><button class="vbtn x" id="vClose" aria-label="Đóng">✕</button></span></div>
-  <div class="v-body"><div class="v-load">Đang mở tài liệu…</div><iframe id="vFrame" title="Xem tài liệu" allow="autoplay"></iframe></div>
-</div></div>
-<div class="adm" id="adm" hidden><div class="adm-box" id="admBox" role="dialog" aria-modal="true" aria-label="Quản trị TCVN"></div></div>
-<script src="app.js?v=2026.11.30" defer></script>
-</body>
-</html>
+</div></main>
+<footer><div class="wrap">
+  <nav><a href="tel:0848355888">Thầy An 0848.355.888</a><a href="tel:0917800365">Cô Anh 0917.800.365</a><a href="https://zalo.me/0848355888" target="_blank" rel="noopener">Zalo</a><a href="https://www.facebook.com/profile.php?id=61582040690280" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@PVASOFTWARE" target="_blank" rel="noopener">YouTube</a></nav>
+  © PVA · Phạm Văn An · 71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Đà Nẵng
+</div></footer>
+</body></html>

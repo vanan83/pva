@@ -9,8 +9,9 @@ ADDR = '71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Đà Nẵng'
 MAPQ = '71 Huỳnh Ngọc Đủ, Hòa Xuân, Đà Nẵng'
 PHONES = [('Thầy An', '0848.355.888', '0848355888'), ('Cô Anh', '0917.800.365', '0917800365')]
 FB = 'https://www.facebook.com/profile.php?id=61582040690280'
-APPS = [('Luyện Toán THCS', 'Toán 6 → 9 · 101 dạng bài', 'https://vanan83.github.io/toanthcs/', 'toanthcs'),
-        ('Luyện Toán THPT', 'Toán 10 → 12 · 79 dạng bài', 'https://vanan83.github.io/toanthpt/', 'toanthpt')]
+APPS = [('Luyện Toán THCS', 'Toán 6 → 9 · 101 dạng bài', 'https://vanan83.github.io/toanthcs/', 'toanthcs', 'Luyen_Toan_THCS.pdf'),
+        ('Luyện Toán THPT', 'Toán 10 → 12 · 79 dạng bài', 'https://vanan83.github.io/toanthpt/', 'toanthpt', 'Luyen_Toan_THPT.pdf')]
+INSTALL = 'Cai_app_len_dien_thoai.pdf'   # trong thư mục huong-dan/ ở gốc trang
 # Đề thi thử vào 10: (mã, tên, ngày đăng, ghi chú). Tệp đặt ở lop-toan/de-thi-vao-10/<mã>.pdf và <mã>-dap-an.pdf (đáp án có thể bỏ trống).
 DETHI = [
  ('de-03', 'Đề thi thử vào lớp 10 – Đề số 3', '30/11/2026', '5 bài tự luận · 120 phút · kèm đáp án và hướng dẫn chấm'),
@@ -55,7 +56,8 @@ section{padding:26px 0}h2{font-size:1.55rem;margin:0 0 6px;color:var(--g)}.sub{c
 .card .tag{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;background:#e7f3e8;color:var(--g2);font-weight:800;font-size:.82rem}
 .teach{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}@media(max-width:820px){.teach{grid-template-columns:1fr}}
 .teach ul{margin:0;padding-left:20px}.teach li{margin:6px 0}.quote{background:var(--cr);border-left:6px solid var(--g2);border-radius:14px;padding:16px 18px;font-size:1.05rem;color:var(--g)}
-.app{display:flex;gap:14px;align-items:center}.app img{width:58px;height:58px;border-radius:14px;flex:none}.app h3{margin:0}.app .btn{margin-left:auto;padding:9px 14px}
+.app{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.app img{width:58px;height:58px;border-radius:14px;flex:none}.app h3{margin:0}.app>div:nth-child(2){flex:1;min-width:150px}
+.aacts{display:flex;gap:8px;flex-wrap:wrap}.app .btn{padding:9px 14px}.b6{background:#e7f3e8;color:var(--g2)}
 .form{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:700px){.form{grid-template-columns:1fr}}
 .form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}.form .full{grid-column:1/-1}
 .form input,.form select,.form textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
@@ -136,7 +138,8 @@ def make(VER):
 </div></section>
 
 <section id="app"><div class="wrap"><h2>Học cùng app luyện Toán</h2><p class="sub">Học sinh của lớp được cấp tài khoản để luyện thêm ở nhà: câu hỏi theo đúng bài trong sách giáo khoa Kết nối tri thức, mỗi câu có lời giải, thầy theo dõi tiến bộ từng em; lớp in được đề kiểm tra trắc nghiệm + tự luận.</p>
-  <div class="grid">{''.join(f'<div class="card app"><img src="../logos/{k}.svg?v={VER}" alt=""><div><h3>{e(n)}</h3><p>{e(d)}</p></div><a class="btn b1" href="{u}" target="_blank" rel="noopener">Mở app</a></div>' for n, d, u, k in APPS)}</div></div></section>
+  <div class="grid">{''.join(f'<div class="card app"><img src="../logos/{k}.svg?v={VER}" alt=""><div><h3>{e(n)}</h3><p>{e(d)}</p></div><div class="aacts"><a class="btn b1" href="{u}" target="_blank" rel="noopener">▶ Mở app</a><a class="btn b6" href="../huong-dan/{hd}?v={VER}" target="_blank" rel="noopener">📘 Hướng dẫn</a></div></div>' for n, d, u, k, hd in APPS)}</div>
+  <p class="note" style="margin-top:12px">📱 Cài app lên điện thoại để mở nhanh như app thật: <a href="../huong-dan/{INSTALL}?v={VER}" target="_blank" rel="noopener"><b>xem hướng dẫn cài lên iPhone, Android, máy tính</b></a>.</p></div></section>
 
 <section id="dang-ky"><div class="wrap"><h2>Đăng ký tư vấn / học thử</h2><p class="sub">Điền thông tin rồi bấm gửi: nội dung được chép sẵn, app Zalo mở ra – phụ huynh chỉ cần dán và gửi cho Thầy An.</p>
   <form id="dk" class="form card">
@@ -159,7 +162,7 @@ def make(VER):
 <section><div class="wrap"><h2>Câu hỏi thường gặp</h2>{''.join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in FAQ)}</div></section>
 </main>
 <footer><div class="wrap">
-  <b>{NAME}</b> · {e(ADDR)}<br>Thầy An: <a href="tel:0848355888">0848.355.888</a> · Cô Anh: <a href="tel:0917800365">0917.800.365</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="../#toan-hoc">App luyện Toán – PVA</a>
+  <b>{NAME}</b> · {e(ADDR)}<br>Thầy An: <a href="tel:0848355888">0848.355.888</a> · Cô Anh: <a href="tel:0917800365">0917.800.365</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="../">🏠 Trang chủ pva.edu.vn</a>
 </div></footer>
 <div class="fab"><a class="btn b1" href="tel:0848355888">📞 Gọi</a><a class="btn b2" href="https://zalo.me/0848355888" target="_blank" rel="noopener">💬 Zalo</a><a class="btn b3" href="#dang-ky">✍️ Đăng ký</a></div>
 <script>{JS}</script>
@@ -169,6 +172,7 @@ def make(VER):
 SITEMAP = lambda VER: f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE}/</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
+  <url><loc>{SITE}/phan-mem/</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
   <url><loc>{URL}</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
   <url><loc>{URL}de-thi-vao-10/</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
 </urlset>
