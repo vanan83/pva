@@ -53,10 +53,11 @@ h1{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.25;margin:22px 0 8px;color
 .ctas{display:grid;grid-template-columns:repeat(4,max-content);gap:10px}@media(max-width:700px){.ctas{grid-template-columns:1fr 1fr}.ctas .btn{justify-content:center;padding:12px 8px}}.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:8px;padding:12px 18px;border-radius:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800}
 .b1{background:var(--g2);color:#fff}.b2{background:#0068ff;color:#fff}.b3{background:var(--yl);color:var(--g)}.b4{background:#1877f2;color:#fff}.b5{background:#ea4335;color:#fff}
 .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
-section{padding:26px 0}h2{font-size:1.55rem;margin:0 0 6px;color:var(--g)}.sub{color:var(--mut);margin:0 0 18px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 22px -14px rgba(20,83,45,.35)}
-.card .ic{font-size:1.8rem}.card h3{margin:6px 0 4px;color:var(--g)}.card p{margin:0;color:var(--mut)}
+section{padding:14px 0}@media(max-width:700px){section{padding:10px 0}}h2{font-size:1.5rem;line-height:1.3;margin:0 0 4px;color:var(--g)}.sub{color:var(--mut);margin:0 0 12px}
+.wrap>h2,.teach>div>h2,.map>div>h2{display:flex;align-items:center;gap:10px}.wrap>h2::before,.teach>div>h2::before,.map>div>h2::before{content:"";flex:none;width:6px;height:1.05em;border-radius:3px;background:linear-gradient(var(--g3),#eab308)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 22px -14px rgba(20,83,45,.35)}
+.card .ic{font-size:1.8rem}.why .card{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start;align-content:start}.why .ic{grid-row:span 2;font-size:1.7rem;line-height:1.2}.why .card h3{margin:0 0 2px}.card h3{margin:6px 0 4px;color:var(--g)}.card p{margin:0;color:var(--mut)}
 .card .tag{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;background:#e7f3e8;color:var(--g2);font-weight:800;font-size:.82rem}
 .teach{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}@media(max-width:820px){.teach{grid-template-columns:1fr}}
 .teach ul{margin:0;padding-left:20px}.teach li{margin:6px 0}.quote{background:var(--cr);border-left:6px solid var(--g2);border-radius:14px;padding:16px 18px;font-size:1.05rem;color:var(--g)}
@@ -70,7 +71,7 @@ section{padding:26px 0}h2{font-size:1.55rem;margin:0 0 6px;color:var(--g)}.sub{c
 .map{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}@media(max-width:820px){.map{grid-template-columns:1fr}}
 .map iframe{width:100%;height:320px;border:0;border-radius:18px}.ph{display:grid;grid-template-columns:1fr 92px 92px;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:16px}.ph .who{line-height:1.25}.ph .who span{display:block;color:var(--mut);font-size:.88rem}.ph b{font-size:1.2rem;color:var(--g)}.ph .btn{padding:10px 8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}@media(max-width:420px){.ph{grid-template-columns:1fr 1fr}.ph .who{grid-column:1/-1}}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}summary{font-weight:800;cursor:pointer;color:var(--g)}details p{margin:8px 0 2px;color:var(--mut)}
-footer{background:var(--g);color:#e6f2e8;padding:22px 0 90px;margin-top:20px;font-size:.92rem}footer a{color:var(--yl)}
+footer{background:var(--g);color:#e6f2e8;padding:18px 0 90px;margin-top:12px;font-size:.92rem}footer a{color:var(--yl)}
 .promo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,var(--cr),#fff)}
 .fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:8px}.fab a{flex:1;justify-content:center;padding:12px 6px;font-size:.95rem;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
 @media(max-width:700px){.fab{display:flex}}
@@ -127,7 +128,7 @@ def make(VER):
 </div></section>
 
 <section><div class="wrap"><h2>Vì sao phụ huynh chọn lớp</h2><p class="sub">Lớp nhỏ, thầy theo sát từng em, có công cụ luyện tập riêng tại nhà.</p>
-  <div class="grid">{''.join(f'<div class="card"><div class="ic">{i}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in WHY)}</div></div></section>
+  <div class="grid why">{''.join(f'<div class="card"><div class="ic">{i}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in WHY)}</div></div></section>
 
 <section id="lop-hoc"><div class="wrap"><h2>Các lớp đang nhận</h2><p class="sub">Nhóm nhỏ 2 – 3 học sinh hoặc lớp tối đa 6 bạn; có nhận kèm 1 – 1.</p>
   <div class="grid">{''.join(f'<div class="card"><h3>{e(a)}</h3><span class="tag">{e(b)}</span><p style="margin-top:8px">{e(c)}</p></div>' for a, b, c in CLASSES)}</div></div></section>
