@@ -324,3 +324,6 @@ body { overflow-x: clip; }
 .ltp { display: inline-flex; align-items: center; gap: 8px; } .ltp i { font-style: normal; opacity: .85; }
 .ltp a { color: #fde68a; font-weight: 800; font-size: 1.12rem; text-decoration: none; letter-spacing: .3px; }
 .ltp a.z { font-size: .8rem; color: #fff; background: #0068ff; padding: 3px 10px; border-radius: 99px; letter-spacing: 0; }
+.ltaddr { flex-basis: 100%; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .2); }
+.ltaddr b { color: #fde68a; }
+.ltaddr a.z { font-size: .8rem; font-weight: 800; color: #fff; background: #ea4335; padding: 3px 10px; border-radius: 99px; text-decoration: none; }
