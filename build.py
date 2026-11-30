@@ -113,7 +113,7 @@ page = f'''<!doctype html>
 </defs></svg>
 <header class="top"><div class="wrap top-in">
   <a class="logo" href="../" title="Về trang chủ pva.edu.vn"><img class="lg" src="logo.svg" width="44" height="44" alt="PVA"><span><b>PVA <i>SOFTWARE</i></b><small>Phạm Văn An · Phần mềm kết cấu</small></span></a>
-  <nav class="nav"><a href="#phan-mem" class="on" data-tab="phan-mem">💻 Phần mềm</a><a href="#tcvn" data-tab="tcvn">📘 TCVN</a><a href="../lop-toan/">📐 Toán học</a><a href="#lien-he" class="nav-c">📞 Liên hệ</a></nav>
+  <nav class="nav"><a href="#phan-mem" class="on" data-tab="phan-mem">💻 Phần mềm</a><a href="#tcvn" data-tab="tcvn">📘 TCVN</a><a href="#lien-he" class="nav-c">📞 Liên hệ</a></nav>
   <div class="theme"><button class="theme-btn" id="themeBtn" aria-label="Đổi màu giao diện" aria-expanded="false" title="Đổi màu giao diện">🎨</button>
     <div class="theme-pop" id="themePop" hidden><b>Chọn màu giao diện</b><div class="theme-list">{theme_btns}</div></div></div>
 </div></header>
