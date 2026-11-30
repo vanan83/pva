@@ -11,6 +11,12 @@ PHONES = [('Thầy An', '0848.355.888', '0848355888'), ('Cô Anh', '0917.800.365
 FB = 'https://www.facebook.com/profile.php?id=61582040690280'
 APPS = [('Luyện Toán THCS', 'Toán 6 → 9 · 101 dạng bài', 'https://vanan83.github.io/toanthcs/', 'toanthcs'),
         ('Luyện Toán THPT', 'Toán 10 → 12 · 79 dạng bài', 'https://vanan83.github.io/toanthpt/', 'toanthpt')]
+# Đề thi thử vào 10: (mã, tên, ngày đăng, ghi chú). Tệp đặt ở lop-toan/de-thi-vao-10/<mã>.pdf và <mã>-dap-an.pdf (đáp án có thể bỏ trống).
+DETHI = [
+ ('de-03', 'Đề thi thử vào lớp 10 – Đề số 3', '30/11/2026', '5 bài tự luận · 120 phút · kèm đáp án và hướng dẫn chấm'),
+ ('de-02', 'Đề thi thử vào lớp 10 – Đề số 2', '30/11/2026', '5 bài tự luận · 120 phút · kèm đáp án và hướng dẫn chấm'),
+ ('de-01', 'Đề thi thử vào lớp 10 – Đề số 1', '30/11/2026', '5 bài tự luận · 120 phút · kèm đáp án và hướng dẫn chấm'),
+]
 WHY = [('🎓', 'Nền tảng vững chắc', 'Củng cố kiến thức từ cơ bản đến nâng cao, lấp lỗ hổng cho học sinh mất gốc.'),
        ('🎯', 'Phương pháp hiệu quả', 'Giảng dễ hiểu, tập trung vào bản chất – hiểu vì sao chứ không học thuộc cách làm.'),
        ('💎', 'Luyện tập chắc tay', 'Lộ trình rõ ràng, mục tiêu cụ thể; luyện thêm ở nhà bằng app với câu hỏi không bao giờ hết.'),
@@ -59,6 +65,7 @@ section{padding:26px 0}h2{font-size:1.55rem;margin:0 0 6px;color:var(--g)}.sub{c
 .map iframe{width:100%;height:320px;border:0;border-radius:18px}.ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.ph b{font-size:1.2rem;color:var(--g)}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}summary{font-weight:800;cursor:pointer;color:var(--g)}details p{margin:8px 0 2px;color:var(--mut)}
 footer{background:var(--g);color:#e6f2e8;padding:22px 0 90px;margin-top:20px;font-size:.92rem}footer a{color:var(--yl)}
+.promo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,var(--cr),#fff)}
 .fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:8px}.fab a{flex:1;justify-content:center}
 @media(max-width:700px){.fab{display:flex}}
 '''
@@ -101,7 +108,7 @@ def make(VER):
 <style>{CSS}</style></head><body>
 <header class="top"><div class="wrap top-in">
   <a class="brand" href="#"><i>∑</i><span>Lớp toán Thầy An<small>Hòa Xuân · Đà Nẵng</small></span></a>
-  <nav class="nav"><a href="#lop-hoc">Lớp học</a><a href="#giao-vien">Giáo viên</a><a href="#app">Học cùng app</a><a href="#dang-ky">Đăng ký</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav class="nav"><a href="#lop-hoc">Lớp học</a><a href="#giao-vien">Giáo viên</a><a href="de-thi-vao-10/">📝 Đề thi vào 10</a><a href="#app">Học cùng app</a><a href="#dang-ky">Đăng ký</a><a href="#lien-he">Liên hệ</a></nav>
   <a class="call" href="tel:0848355888">📞 0848.355.888</a>
 </div></header>
 <main>
@@ -118,6 +125,10 @@ def make(VER):
 
 <section id="lop-hoc"><div class="wrap"><h2>Các lớp đang nhận</h2><p class="sub">Nhóm nhỏ 2 – 3 học sinh hoặc lớp tối đa 6 bạn; có nhận kèm 1 – 1.</p>
   <div class="grid">{''.join(f'<div class="card"><h3>{e(a)}</h3><span class="tag">{e(b)}</span><p style="margin-top:8px">{e(c)}</p></div>' for a, b, c in CLASSES)}</div></div></section>
+
+<section id="de-thi"><div class="wrap"><div class="card promo">
+  <div><h2>📝 Đề thi thử vào lớp 10 – miễn phí</h2><p class="sub" style="margin:0">Bộ đề luyện thi vào 10 môn Toán của lớp, có đáp án và hướng dẫn chấm. Học sinh tải về làm, phụ huynh gửi cho con qua Zalo.</p></div>
+  <a class="btn b3" href="de-thi-vao-10/">Xem và tải đề ›</a></div></div></section>
 
 <section id="giao-vien"><div class="wrap teach">
   <div><h2>Giáo viên</h2><p class="sub">Thầy Phạm Văn An</p><ul>{''.join(f'<li>{e(x)}</li>' for x in TEACH)}</ul></div>
@@ -159,6 +170,60 @@ SITEMAP = lambda VER: f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE}/</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
   <url><loc>{URL}</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
+  <url><loc>{URL}de-thi-vao-10/</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
 </urlset>
 '''
 ROBOTS = f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n'
+
+DT_CSS = """
+.dts{display:grid;gap:14px}.dt{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.dt .no{flex:none;display:grid;place-items:center;width:56px;height:64px;border-radius:12px;
+background:linear-gradient(160deg,#fff,#fdf6e3);border:1px solid var(--line);box-shadow:inset 0 -6px 0 #b91c1c;font-weight:900;color:var(--g);font-size:1.2rem}
+.dt .inf{flex:1;min-width:220px}.dt h3{margin:0;color:var(--g)}.dt p{margin:2px 0 0;color:var(--mut);font-size:.92rem}.dt .acts{display:flex;flex-wrap:wrap;gap:8px}.dt .btn{padding:9px 13px;font-size:.92rem}
+.dt.hl{outline:3px solid var(--yl);box-shadow:0 0 0 6px #fef3c7}.howto{background:var(--cr)}.howto ol{margin:6px 0 0;padding-left:20px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#14532d;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:30;max-width:92vw}
+"""
+DT_JS = """
+function share(id, title) {
+  var url = location.origin + location.pathname + '#' + id, t = title + ' – Lớp toán Thầy An\\n' + url;
+  var done = function () { var x = document.getElementById('toast'); x.textContent = 'Đã chép link đề. Dán vào Zalo / Messenger để gửi.'; x.style.display = 'block'; setTimeout(function () { x.style.display = 'none'; }, 3000); };
+  if (navigator.share) { navigator.share({ title: title, text: title + ' – Lớp toán Thầy An', url: url }).catch(function () {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { prompt('Sao chép link này:', url); });
+  else prompt('Sao chép link này:', url);
+}
+function mark() { document.querySelectorAll('.dt').forEach(function (c) { c.classList.toggle('hl', '#' + c.id === location.hash); }); var c = location.hash && document.getElementById(location.hash.slice(1)); if (c) c.scrollIntoView({ block: 'center' }); }
+window.addEventListener('hashchange', mark); mark();
+"""
+
+def make_dethi(VER, exists=lambda f: True):
+    head = make(VER).split('<main>')[0]
+    head = head.replace('<title>Lớp toán Thầy An – Luyện thi vào 10, THPT Quốc gia tại Hòa Xuân, Đà Nẵng</title>', '<title>Đề thi thử vào lớp 10 môn Toán có đáp án – Lớp toán Thầy An, Đà Nẵng</title>')
+    head = head.replace('content="Lớp toán Thầy An (Cô Anh) tại 71', 'content="Tải miễn phí đề thi thử vào lớp 10 môn Toán có đáp án, hướng dẫn chấm của Lớp toán Thầy An – Hòa Xuân, Đà Nẵng. Lớp tại 71')
+    head = head.replace(f'<link rel="canonical" href="{URL}">', f'<link rel="canonical" href="{URL}de-thi-vao-10/">').replace(f'content="{URL}"', f'content="{URL}de-thi-vao-10/"')
+    head = head.replace('href="../logos/', 'href="../../logos/').replace('<style>', '<style>' + DT_CSS)
+    head = head.replace('<a class="brand" href="#">', '<a class="brand" href="../">')
+    head = head.replace('<nav class="nav"><a href="#lop-hoc">Lớp học</a><a href="#giao-vien">Giáo viên</a><a href="de-thi-vao-10/">📝 Đề thi vào 10</a><a href="#app">Học cùng app</a><a href="#dang-ky">Đăng ký</a><a href="#lien-he">Liên hệ</a></nav>',
+                        '<nav class="nav"><a href="../#lop-hoc">Lớp học</a><a href="../#giao-vien">Giáo viên</a><a href="./">📝 Đề thi vào 10</a><a href="../#app">Học cùng app</a><a href="../#dang-ky">Đăng ký</a><a href="../#lien-he">Liên hệ</a></nav>')
+    cards = ''
+    for i, (k, t, d, note) in enumerate(DETHI):
+        key = f'{k}-dap-an.pdf'
+        cards += f'''<article class="card dt" id="{k}"><div class="no">{len(DETHI) - i}</div><div class="inf"><h3>{e(t)}</h3><p>Đăng ngày {e(d)} · {e(note)}</p></div>
+  <div class="acts"><a class="btn b1" href="{k}.pdf?v={VER}" target="_blank" rel="noopener">📖 Xem / tải đề</a>{f'<a class="btn b3" href="{key}?v={VER}" target="_blank" rel="noopener">🔑 Đáp án</a>' if exists(key) else ''}
+  <button class="btn b2" onclick="share('{k}', '{e(t)}')">🔗 Gửi link</button></div></article>'''
+    return head + f'''<main>
+<section><div class="wrap">
+  <h1>📝 Đề thi thử vào lớp 10 môn Toán</h1>
+  <p class="lead">Bộ đề luyện thi vào 10 của Lớp toán Thầy An, có đáp án và hướng dẫn chấm. Tải miễn phí, in ra làm như thi thật.</p>
+  <div class="card howto"><b>Cách luyện hiệu quả:</b><ol><li>In đề, bấm giờ đúng thời gian làm bài, làm nghiêm túc như thi thật.</li>
+    <li>Làm xong mới mở <b>Đáp án</b> để tự chấm theo hướng dẫn chấm.</li><li>Câu sai: xem lời giải, rồi luyện thêm dạng đó trong app <a href="https://vanan83.github.io/toanthcs/" target="_blank" rel="noopener">Luyện Toán THCS</a>.</li>
+    <li>Cần thầy chữa bài, nhận xét: chụp bài làm gửi Zalo <b>0848.355.888</b>.</li></ol></div>
+</div></section>
+<section><div class="wrap"><h2>Danh sách đề</h2><p class="sub">Bấm <b>Gửi link</b> để chia sẻ đúng đề đó qua Zalo, Messenger.</p><div class="dts">{cards}</div></div></section>
+<section><div class="wrap"><div class="card promo"><div><h2>Muốn con được kèm luyện thi vào 10?</h2><p class="sub" style="margin:0">Lớp nhóm nhỏ 2 – 6 học sinh tại 71 Huỳnh Ngọc Đủ, Hoà Xuân. Thầy An 0848.355.888 · Cô Anh 0917.800.365.</p></div>
+  <a class="btn b3" href="../#dang-ky">✍️ Đăng ký tư vấn</a></div></div></section>
+</main>
+<footer><div class="wrap"><b>{NAME}</b> · {e(ADDR)}<br>Thầy An: <a href="tel:0848355888">0848.355.888</a> · Cô Anh: <a href="tel:0917800365">0917.800.365</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="../">Trang lớp học</a></div></footer>
+<div class="fab"><a class="btn b1" href="tel:0848355888">📞 Gọi</a><a class="btn b2" href="https://zalo.me/0848355888" target="_blank" rel="noopener">💬 Zalo</a><a class="btn b3" href="../#dang-ky">✍️ Đăng ký</a></div>
+<div class="toast" id="toast"></div>
+<script>{DT_JS}</script>
+</body></html>
+'''
