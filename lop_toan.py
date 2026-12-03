@@ -159,7 +159,8 @@ def make(VER):
 
 <section id="lien-he"><div class="wrap"><h2 class="sh"><i>📍</i>Liên hệ</h2><div class="map">
   <div><p><b>📍 {e(ADDR)}</b></p>{tel}
-    <div class="two"><a class="btn b5" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">🧭 Chỉ đường</a><a class="btn b4" href="{FB}" target="_blank" rel="noopener">👍 Facebook</a></div></div>
+    <div class="two"><a class="btn b5" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">🧭 Chỉ đường</a><a class="btn b4" href="{FB}" target="_blank" rel="noopener">👍 Facebook</a></div>
+    <div class="two"><a class="btn b1" href="https://maps.google.com/?cid=4277891894102699294" target="_blank" rel="noopener">⭐ Xem đánh giá</a><a class="btn b3" href="https://g.page/r/CR6tgy8DIF47EBM/review" target="_blank" rel="noopener">✍️ Viết đánh giá</a></div></div>
   <iframe title="Bản đồ Lớp toán Thầy An" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div></div></section>
 
