@@ -52,3 +52,9 @@ Nếu file chưa chia sẻ công khai, app vẫn lưu nhưng báo ⚠ để bạ
 
 **Quên mật khẩu:** mở Apps Script › chọn hàm **resetAdminPassword** › Chạy › mật khẩu về `123456` (đăng nhập lại sẽ bắt đổi).
 **Sửa `Code.gs` sau này:** Triển khai › Quản lý các lượt triển khai › ✏️ › Phiên bản mới (giữ nguyên link `/exec`).
+
+## Nhận xét phụ huynh (trang Lớp toán)
+- Quản trị: **https://pva.edu.vn/lop-toan/0848355888** › đăng nhập tài khoản quản trị TCVN (admin / mật khẩu đã đổi) › Thêm / Sửa / Ẩn / Xoá / ↑↓.
+- Dải "Phụ huynh nói về lớp" nằm ngay dưới hàng nút đầu trang, hiện các nhận xét đang bật theo đúng thứ tự; không còn nhận xét nào bật thì dải tự ẩn. Sửa xong khoảng 1 phút web cập nhật (máy chủ giữ bản đệm tối đa 10 phút nếu sửa thẳng trong Sheet).
+- Dữ liệu ở sheet `NhanXet` của Google Sheet quản trị (tự tạo lần đầu, kèm 2 đánh giá Google đầu tiên).
+- Cần `apps-script/Code.gs` bản 2026.12.04 trở lên (dán đè › Triển khai › Quản lý › ✏️ › Phiên bản mới).

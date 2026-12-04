@@ -9,6 +9,11 @@ ADDR = '71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Thành phố Đà Nẵng'
 MAPQ = '71 Huỳnh Ngọc Đủ, Hòa Xuân, Đà Nẵng'
 PHONES = [('Thầy An', '0848.355.888', '0848355888'), ('Cô Anh', '0917.800.365', '0917800365')]
 FB = 'https://www.facebook.com/profile.php?id=61582040690280'
+GXEM = 'https://maps.google.com/?cid=4277891894102699294'   # xem đánh giá Google
+GVIET = 'https://g.page/r/CR6tgy8DIF47EBM/review'           # viết đánh giá Google
+# Máy chủ Apps Script của PVA (thư mục apps-script) – nhận xét phụ huynh; quản trị ở lop-toan/0848355888/
+API = 'https://script.google.com/macros/s/AKfycbwYV7C4jNhW7FW7OaoOSy6tdjHGSXrBdYUt8PkV8JgzfuXCGoXntu6FuUiPuNJ5aKIv/exec'
+ADMIN_DIR = '0848355888'
 APPS = [('Luyện Toán THCS', 'Toán 6 → 9 · 101 dạng bài', 'https://vanan83.github.io/toanthcs/', 'toanthcs', 'Luyen_Toan_THCS.pdf'),
         ('Luyện Toán THPT', 'Toán 10 → 12 · 79 dạng bài', 'https://vanan83.github.io/toanthpt/', 'toanthpt', 'Luyen_Toan_THPT.pdf')]
 INSTALL = 'Cai_app_len_dien_thoai.pdf'   # trong thư mục huong-dan/ ở gốc trang
@@ -75,6 +80,15 @@ footer{background:var(--g);color:#e6f2e8;padding:18px 0 90px;margin-top:12px;fon
 .promo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,var(--cr),#fff)}
 .fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:8px}.fab a{flex:1;justify-content:center;padding:12px 6px;font-size:.95rem;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
 @media(max-width:700px){.fab{display:flex}}
+.nxday{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+@media(max-width:900px){.nxday{grid-auto-columns:calc((100% - 12px)/2)}}@media(max-width:600px){.nxday{grid-auto-columns:86%}}
+.nxc{scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-top:4px solid #eab308;border-radius:16px;padding:12px 16px;box-shadow:0 8px 22px -14px rgba(20,83,45,.35)}
+.nxs{color:#f59e0b;letter-spacing:2px;font-size:1.05rem;line-height:1}.nxs i{font-style:normal;color:#e5e7eb}
+.nxc blockquote{margin:0;flex:1;color:var(--ink)}.nxc blockquote p{margin:0}.nxc p.gon{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nxm{border:0;background:none;padding:2px 0;color:var(--g3);font:inherit;font-weight:800;cursor:pointer}
+.nxc figcaption{display:flex;align-items:center;gap:10px;line-height:1.25}.nxc figcaption small{display:block;color:var(--mut);font-size:.82rem}
+.av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:800}
+.nxf{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:.92rem}.nxf a{color:var(--g3);font-weight:800;text-decoration:none}.nxf a:hover{text-decoration:underline}
 '''
 
 JS = '''
@@ -89,6 +103,39 @@ document.getElementById('dk').addEventListener('submit', function (ev) {
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(go, function () { prompt('Sao chép nội dung này rồi gửi qua Zalo:', t); go(); });
   else { prompt('Sao chép nội dung này rồi gửi qua Zalo:', t); go(); }
 });
+/* Nhận xét phụ huynh: hiện ngay bản đã lưu trong máy, rồi lấy bản mới từ máy chủ (quản trị ở lop-toan/0848355888/) */
+(function () {
+  var box = document.getElementById('nhan-xet'), day = document.getElementById('nxDay'), last = '';
+  var NG = { google: 'Đánh giá Google', zalo: 'Qua Zalo', facebook: 'Qua Facebook', tructiep: 'Gửi trực tiếp' };
+  var MAU = ['#7c3aed', '#0d9488', '#dc2626', '#2563eb', '#c2410c', '#15803d'];
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  function the(r) {
+    var s = Math.max(0, Math.min(5, r.sao | 0)), th = /^(\\d{4})-(\\d\\d)$/.exec(r.thang || ''), ten = String(r.ten || '').trim();
+    var phu = [r.ghiChu, NG[r.nguon], th ? th[2] + '/' + th[1] : ''].filter(Boolean).map(esc).join(' · ');
+    var k = 0; for (var i = 0; i < ten.length; i++) k = (k * 31 + ten.charCodeAt(i)) % 997;
+    return '<figure class="nxc" role="listitem">' + (s ? '<div class="nxs" role="img" aria-label="' + s + ' trên 5 sao">' + '★★★★★'.slice(0, s) + '<i>' + '★★★★★'.slice(s) + '</i></div>' : '') +
+      '<blockquote><p class="gon">' + esc(r.noiDung) + '</p><button type="button" class="nxm" hidden>Đọc tiếp</button></blockquote>' +
+      '<figcaption><span class="av" style="background:' + MAU[k % MAU.length] + '" aria-hidden="true">' + esc(ten.charAt(0).toUpperCase()) + '</span><span><b>' + esc(ten) + '</b>' + (phu ? '<small>' + phu + '</small>' : '') + '</span></figcaption></figure>';
+  }
+  function cat() { day.querySelectorAll('.nxc blockquote').forEach(function (q) { var p = q.firstChild; if (p.classList.contains('gon')) q.lastChild.hidden = p.scrollHeight <= p.clientHeight + 2; }); }
+  function ve(ds) {
+    var h = Array.isArray(ds) ? ds.map(the).join('') : '';
+    if (h === last) return;
+    last = h; day.innerHTML = h; box.hidden = !h; cat();
+  }
+  day.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.nxm'); if (!b) return;
+    var gon = b.previousSibling.classList.toggle('gon'); b.textContent = gon ? 'Đọc tiếp' : 'Thu gọn';
+  });
+  window.addEventListener('resize', cat);
+  try { ve(JSON.parse(localStorage.getItem('lt.nx') || '[]')); } catch (e) {}
+  if (!NX_API) return;
+  fetch(NX_API + '?fn=nhanxet').then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.ok || !Array.isArray(j.data)) return;   // máy chủ chưa cập nhật: giữ nguyên
+    try { localStorage.setItem('lt.nx', JSON.stringify(j.data)); } catch (e) {}
+    ve(j.data);
+  }).catch(function () {});
+})();
 '''
 
 def make(VER):
@@ -126,6 +173,11 @@ def make(VER):
   <div class="ctas"><a class="btn b1 pc" href="tel:0848355888">📞 Gọi Thầy An</a><a class="btn b2 pc" href="https://zalo.me/0848355888" target="_blank" rel="noopener">💬 Nhắn Zalo</a><a class="btn b3 pc" href="#dang-ky">✍️ Đăng ký tư vấn</a><a class="btn b4 pc" href="{FB}" target="_blank" rel="noopener">👍 Trang Facebook</a><a class="btn b7" href="#app">📱 Học cùng app</a><a class="btn b1 mo" href="de-thi-vao-10/">📝 Đề thi vào 10</a></div>
 </div></section>
 
+<section id="nhan-xet" hidden><div class="wrap"><h2 class="sh"><i>💬</i>Phụ huynh nói về lớp</h2>
+  <div class="nxday" id="nxDay" role="list" tabindex="0" aria-label="Nhận xét của phụ huynh"></div>
+  <p class="nxf"><a href="{GXEM}" target="_blank" rel="noopener">⭐ Xem tất cả đánh giá trên Google ›</a><a href="{GVIET}" target="_blank" rel="noopener">✍️ Viết đánh giá</a></p>
+</div></section>
+
 <section><div class="wrap"><h2 class="sh"><i>🌟</i>Vì sao phụ huynh chọn lớp</h2><p class="sub">Lớp nhỏ, thầy theo sát từng em, có công cụ luyện tập riêng tại nhà.</p>
   <div class="grid why">{''.join(f'<div class="card"><h3><span class="ic">{i}</span>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in WHY)}</div></div></section>
 
@@ -160,7 +212,7 @@ def make(VER):
 <section id="lien-he"><div class="wrap"><h2 class="sh"><i>📍</i>Liên hệ</h2><div class="map">
   <div><p><b>📍 {e(ADDR)}</b></p>{tel}
     <div class="two"><a class="btn b5" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">🧭 Chỉ đường</a><a class="btn b4" href="{FB}" target="_blank" rel="noopener">👍 Facebook</a></div>
-    <div class="two"><a class="btn b1" href="https://maps.google.com/?cid=4277891894102699294" target="_blank" rel="noopener">⭐ Xem đánh giá</a><a class="btn b3" href="https://g.page/r/CR6tgy8DIF47EBM/review" target="_blank" rel="noopener">✍️ Viết đánh giá</a></div></div>
+    <div class="two"><a class="btn b1" href="{GXEM}" target="_blank" rel="noopener">⭐ Xem đánh giá</a><a class="btn b3" href="{GVIET}" target="_blank" rel="noopener">✍️ Viết đánh giá</a></div></div>
   <iframe title="Bản đồ Lớp toán Thầy An" src="https://www.google.com/maps?q={q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div></div></section>
 
@@ -170,6 +222,7 @@ def make(VER):
   <b>{NAME}</b> · {e(ADDR)}<br>Thầy An: <a href="tel:0848355888">0848.355.888</a> · Cô Anh: <a href="tel:0917800365">0917.800.365</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="../">🏠 Trang chủ pva.edu.vn</a>
 </div></footer>
 <div class="fab"><a class="btn b1" href="tel:0848355888">📞 Gọi</a><a class="btn b2" href="https://zalo.me/0848355888" target="_blank" rel="noopener">💬 Zalo</a><a class="btn b3" href="#dang-ky">✍️ Đăng ký</a></div>
+<script>var NX_API = {json.dumps(API)};</script>
 <script>{JS}</script>
 </body></html>
 '''
@@ -267,3 +320,140 @@ def make_dethi(VER, exists=lambda f: True):
 <script>{DT_JS}{DRIVE_JS}</script>
 </body></html>
 '''
+
+# ===== Trang quản trị nhận xét: lop-toan/0848355888/ (đăng nhập bằng tài khoản quản trị TCVN của pva.edu.vn) =====
+ADMIN_HTML = r'''<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Quản trị nhận xét – Lớp toán Thầy An</title>
+<link rel="icon" type="image/svg+xml" href="../../logos/toanthpt.svg"><meta name="theme-color" content="#14532d">
+<style>
+:root{--g:#14532d;--g3:#1f7a3f;--yl:#fde68a;--ink:#1c2b22;--mut:#55665b;--line:#dfe7dc}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f6f8f3}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,var(--g),var(--g3));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:1.1rem;margin-right:auto}header a,header button{color:var(--g);background:var(--yl);border:0;border-radius:99px;padding:6px 12px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:14px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 8px 22px -14px rgba(20,83,45,.35)}
+h2{margin:0 0 10px;color:var(--g);font-size:1.2rem}label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+input,select,textarea{font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g3);box-shadow:0 0 0 3px #d6eedc}
+.f{display:grid;gap:10px;grid-template-columns:1fr 1fr}.f .full{grid-column:1/-1}@media(max-width:600px){.f{grid-template-columns:1fr}}
+.ck{display:flex;align-items:center;gap:8px;font-weight:700}.ck input{width:20px;height:20px;accent-color:var(--g3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:12px;border:0;font:inherit;font-weight:800;cursor:pointer;background:#e7f3e8;color:var(--g)}
+.btn.p{background:var(--g3);color:#fff;min-width:140px}.btn.r{background:#fee2e2;color:#b91c1c}.btn:disabled{opacity:.55;cursor:wait}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg{padding:10px 12px;border-radius:12px;margin:0 0 12px;font-weight:700}.msg.ok{background:#e7f3e8;color:var(--g)}.msg.bad{background:#fee2e2;color:#b91c1c}
+.it{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.it:first-of-type{border-top:0}
+.it .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yl);color:var(--g);font-weight:900}
+.it.off{opacity:.55}.it .s{color:#f59e0b;letter-spacing:1px}.it .t{color:var(--mut);font-size:.88rem}.it p{margin:4px 0 0}
+.ia{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.ia .btn{padding:7px 10px;font-size:.88rem}
+@media(max-width:600px){.it{grid-template-columns:30px 1fr}.ia{grid-column:1/-1;justify-content:flex-start}}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.78rem;font-weight:800;background:#e7f3e8;color:var(--g3)}.tag.off{background:#f3f4f6;color:#6b7280}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:#eab308;z-index:9;transition:width .3s}
+.spin{width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+#busy{position:fixed;right:12px;bottom:12px;background:var(--g);color:#fff;padding:8px 14px;border-radius:99px;font-weight:700;z-index:9}
+.note{color:var(--mut);font-size:.9rem}
+</style></head><body>
+<div id="bar"></div><div id="busy" hidden></div>
+<header><b>💬 Nhận xét phụ huynh</b><a href="../" target="_blank" rel="noopener">Xem trang lớp ›</a><button id="out" hidden>Đăng xuất</button></header>
+<main>
+<div id="msg" class="msg" hidden></div>
+<form id="login" class="card" hidden><h2>🔒 Đăng nhập quản trị</h2>
+  <div class="f"><label>Tên đăng nhập<input name="u" autocomplete="username" value="admin" required></label>
+  <label>Mật khẩu<input name="p" type="password" autocomplete="current-password" required></label></div>
+  <p class="note">Dùng chung tài khoản quản trị Tiêu chuẩn TCVN của pva.edu.vn.</p>
+  <div class="acts"><button class="btn p" type="submit">Đăng nhập</button></div></form>
+<div id="app" hidden>
+  <form id="ed" class="card"><h2 id="edT">➕ Thêm nhận xét</h2>
+    <div class="f">
+      <label>Tên phụ huynh *<input name="ten" maxlength="80" required placeholder="vd: Hưng Doãn"></label>
+      <label>Ghi chú<input name="ghiChu" maxlength="80" placeholder="vd: Phụ huynh lớp 9"></label>
+      <label class="full">Nội dung nhận xét *<textarea name="noiDung" rows="4" maxlength="1000" required></textarea></label>
+      <label>Nguồn<select name="nguon"><option value="google">Đánh giá Google</option><option value="zalo">Qua Zalo</option><option value="facebook">Qua Facebook</option><option value="tructiep">Gửi trực tiếp</option></select></label>
+      <label>Số sao<select name="sao"><option value="5">★★★★★ 5 sao</option><option value="4">★★★★ 4 sao</option><option value="3">★★★ 3 sao</option><option value="0">Không hiện sao</option></select></label>
+      <label>Tháng<input name="thang" type="month"></label>
+      <label class="ck" style="align-self:end"><input name="hien" type="checkbox" checked> Hiện trên web</label>
+    </div>
+    <p class="note">Nhận xét lấy từ Zalo, Facebook hoặc gửi trực tiếp: nên hỏi phụ huynh trước khi đăng.</p>
+    <div class="acts"><button class="btn p" type="submit" id="luu">💾 Lưu</button><button class="btn" type="button" id="huy" hidden>Huỷ sửa</button></div></form>
+  <div class="card"><h2>Danh sách (<span id="dem">0</span>)</h2><p class="note">Trang lớp hiện các nhận xét đang bật, theo đúng thứ tự dưới đây. Đổi xong khoảng 1 phút sau web cập nhật.</p><div id="ds"></div></div>
+</div>
+</main>
+<script>
+var API = '__API__';
+var $ = function (i) { return document.getElementById(i); }, F = $('ed'), list = [], sua = null;
+var NG = { google: 'Google', zalo: 'Zalo', facebook: 'Facebook', tructiep: 'Trực tiếp' };
+var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+var tok = function () { try { return JSON.parse(localStorage.getItem('pva.tok') || '""'); } catch (e) { return ''; } };
+function msg(t, bad) { var m = $('msg'); m.textContent = t || ''; m.className = 'msg ' + (bad ? 'bad' : 'ok'); m.hidden = !t; if (t && !bad) setTimeout(function () { if (m.textContent === t) m.hidden = true; }, 4000); }
+var nBusy = 0, t0, tick;
+function busy(btn) {
+  var old = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span>' + old; }
+  if (!nBusy++) { t0 = Date.now(); $('bar').style.width = '70%'; tick = setInterval(function () { var s = Math.round((Date.now() - t0) / 1000); if (s >= 1) { $('busy').hidden = false; $('busy').textContent = 'Đang xử lý… ' + s + ' giây'; } }, 500); }
+  return function () {
+    if (btn) { btn.disabled = false; btn.innerHTML = old; }
+    if (!--nBusy) { clearInterval(tick); $('busy').hidden = true; $('bar').style.width = '100%'; setTimeout(function () { if (!nBusy) $('bar').style.width = '0'; }, 400); }
+  };
+}
+function call(fn, args, btn) {
+  var stop = busy(btn);
+  return fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args || [], token: tok() }) })
+    .then(function (r) { return r.json(); }, function () { throw new Error(navigator.onLine === false ? 'Đang mất mạng.' : 'Không kết nối được máy chủ. Thử lại sau.'); })
+    .then(function (j) {
+      stop();
+      if (j.ok) return j.data;
+      if (j.session) { localStorage.removeItem('pva.tok'); show(false); }
+      if (/không tồn tại: \w+Nx/.test(j.error || '')) throw new Error('Máy chủ chưa có phần nhận xét: dán Code.gs mới vào Apps Script rồi Triển khai › Quản lý › ✏️ › Phiên bản mới.');
+      throw new Error(j.error || 'Lỗi máy chủ.');
+    }, function (e) { stop(); throw e; });
+}
+function show(on) { $('login').hidden = on; $('app').hidden = !on; $('out').hidden = !on; }
+function ve(ds) {
+  list = ds || []; $('dem').textContent = list.length;
+  $('ds').innerHTML = list.length ? list.map(function (x, i) {
+    var th = /^(\d{4})-(\d\d)$/.exec(x.thang || '');
+    return '<div class="it' + (x.hien ? '' : ' off') + '"><span class="n">' + (i + 1) + '</span><div><b>' + esc(x.ten) + '</b> ' +
+      '<span class="tag' + (x.hien ? '' : ' off') + '">' + (x.hien ? 'Đang hiện' : 'Đang ẩn') + '</span><div class="t">' +
+      [x.sao ? '<span class="s">' + '★★★★★'.slice(0, x.sao) + '</span>' : '', esc(x.ghiChu), NG[x.nguon] || '', th ? th[2] + '/' + th[1] : ''].filter(Boolean).join(' · ') +
+      '</div><p>' + esc(x.noiDung) + '</p></div><div class="ia">' +
+      '<button class="btn" data-a="len" data-i="' + i + '"' + (i ? '' : ' disabled') + ' title="Lên">↑</button>' +
+      '<button class="btn" data-a="xuong" data-i="' + i + '"' + (i < list.length - 1 ? '' : ' disabled') + ' title="Xuống">↓</button>' +
+      '<button class="btn" data-a="an" data-i="' + i + '">' + (x.hien ? '🙈 Ẩn' : '👁 Hiện') + '</button>' +
+      '<button class="btn" data-a="sua" data-i="' + i + '">✏️ Sửa</button><button class="btn r" data-a="xoa" data-i="' + i + '">🗑 Xoá</button></div></div>';
+  }).join('') : '<p class="note">Chưa có nhận xét nào.</p>';
+}
+function moi() { sua = null; F.reset(); F.hien.checked = true; $('edT').textContent = '➕ Thêm nhận xét'; $('huy').hidden = true; }
+function tai() { return call('listNx').then(function (d) { show(true); ve(d); if ($('msg').classList.contains('bad')) msg(''); }, function (e) { if ($('app').hidden) show(false); msg(e.message, true); }); }
+$('login').addEventListener('submit', function (ev) {
+  ev.preventDefault(); var f = ev.target;
+  call('login', [f.u.value.trim(), f.p.value], f.querySelector('button')).then(function (d) {
+    localStorage.setItem('pva.tok', JSON.stringify(d.token)); f.p.value = '';
+    if (d.mustChange) { msg('Cần đổi mật khẩu mặc định trước: vào pva.edu.vn/phan-mem/#quan-tri, đổi xong quay lại đây.', true); return; }
+    msg(''); tai();
+  }, function (e) { msg(e.message, true); });
+});
+$('out').onclick = function () { call('logout').catch(function () {}); localStorage.removeItem('pva.tok'); show(false); msg('Đã đăng xuất.'); };
+F.addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var x = { id: sua ? sua.id : '', ten: F.ten.value, ghiChu: F.ghiChu.value, noiDung: F.noiDung.value, nguon: F.nguon.value, sao: +F.sao.value, thang: F.thang.value, hien: F.hien.checked };
+  call('saveNx', [x], $('luu')).then(function (d) { ve(d); msg(sua ? 'Đã lưu thay đổi.' : 'Đã thêm nhận xét (nằm đầu danh sách).'); moi(); }, function (e) { msg(e.message, true); });
+});
+$('huy').onclick = moi;
+$('ds').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button[data-a]'); if (!b) return;
+  var x = list[+b.dataset.i], a = b.dataset.a, ok = function (d) { ve(d); }, bad = function (e) { msg(e.message, true); };
+  if (a === 'len' || a === 'xuong') call('moveNx', [x.id, a === 'len' ? -1 : 1], b).then(ok, bad);
+  else if (a === 'an') call('showNx', [x.id, !x.hien], b).then(function (d) { ok(d); msg(x.hien ? 'Đã ẩn khỏi web.' : 'Đã hiện lên web.'); }, bad);
+  else if (a === 'xoa') { if (confirm('Xoá hẳn nhận xét của "' + x.ten + '"?')) call('deleteNx', [x.id], b).then(function (d) { ok(d); msg('Đã xoá.'); if (sua && sua.id === x.id) moi(); }, bad); }
+  else if (a === 'sua') {
+    sua = x; F.ten.value = x.ten; F.ghiChu.value = x.ghiChu; F.noiDung.value = x.noiDung; F.nguon.value = x.nguon || 'google';
+    F.sao.value = String([0, 3, 4, 5].indexOf(x.sao) >= 0 ? x.sao : 5); F.thang.value = x.thang; F.hien.checked = x.hien;
+    $('edT').textContent = '✏️ Sửa nhận xét: ' + x.ten; $('huy').hidden = false; F.scrollIntoView({ behavior: 'smooth' }); F.ten.focus();
+  }
+});
+if (tok()) tai(); else show(false);
+</script>
+</body></html>
+'''
+def make_admin():
+    return ADMIN_HTML.replace('__API__', API)

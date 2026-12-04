@@ -47,6 +47,15 @@ footer{background:var(--g);color:#e6f2e8;padding:18px 0 90px;margin-top:12px;fon
 .promo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,var(--cr),#fff)}
 .fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:8px}.fab a{flex:1;justify-content:center;padding:12px 6px;font-size:.95rem;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
 @media(max-width:700px){.fab{display:flex}}
+.nxday{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+@media(max-width:900px){.nxday{grid-auto-columns:calc((100% - 12px)/2)}}@media(max-width:600px){.nxday{grid-auto-columns:86%}}
+.nxc{scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-top:4px solid #eab308;border-radius:16px;padding:12px 16px;box-shadow:0 8px 22px -14px rgba(20,83,45,.35)}
+.nxs{color:#f59e0b;letter-spacing:2px;font-size:1.05rem;line-height:1}.nxs i{font-style:normal;color:#e5e7eb}
+.nxc blockquote{margin:0;flex:1;color:var(--ink)}.nxc blockquote p{margin:0}.nxc p.gon{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nxm{border:0;background:none;padding:2px 0;color:var(--g3);font:inherit;font-weight:800;cursor:pointer}
+.nxc figcaption{display:flex;align-items:center;gap:10px;line-height:1.25}.nxc figcaption small{display:block;color:var(--mut);font-size:.82rem}
+.av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:800}
+.nxf{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:.92rem}.nxf a{color:var(--g3);font-weight:800;text-decoration:none}.nxf a:hover{text-decoration:underline}
 </style></head><body>
 <header class="top"><div class="wrap top-in">
   <a class="brand" href="#"><i>∑</i><span>Lớp toán Thầy An<small>Hòa Xuân · Đà Nẵng</small></span></a>
@@ -55,10 +64,15 @@ footer{background:var(--g);color:#e6f2e8;padding:18px 0 90px;margin-top:12px;fon
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
-  <div class="ban"><img src="../logos/lop-toan-thay-an.webp?v=2026.12.03" width="1280" height="534" alt="Lớp toán Thầy An – Lớp 6 đến 10 và 11 đến Đại học – Hòa Xuân, Đà Nẵng"></div>
+  <div class="ban"><img src="../logos/lop-toan-thay-an.webp?v=2026.12.04" width="1280" height="534" alt="Lớp toán Thầy An – Lớp 6 đến 10 và 11 đến Đại học – Hòa Xuân, Đà Nẵng"></div>
   <h1>Lớp toán Thầy An – Luyện thi vào 10 và THPT Quốc gia tại Hòa Xuân, Đà Nẵng</h1>
   <p class="lead">Dạy Toán lớp 6 đến lớp 12 theo nhóm nhỏ hoặc kèm 1 – 1. Nền tảng vững chắc – Bứt phá điểm số – Tự tin tương lai.</p>
   <div class="ctas"><a class="btn b1 pc" href="tel:0848355888">📞 Gọi Thầy An</a><a class="btn b2 pc" href="https://zalo.me/0848355888" target="_blank" rel="noopener">💬 Nhắn Zalo</a><a class="btn b3 pc" href="#dang-ky">✍️ Đăng ký tư vấn</a><a class="btn b4 pc" href="https://www.facebook.com/profile.php?id=61582040690280" target="_blank" rel="noopener">👍 Trang Facebook</a><a class="btn b7" href="#app">📱 Học cùng app</a><a class="btn b1 mo" href="de-thi-vao-10/">📝 Đề thi vào 10</a></div>
+</div></section>
+
+<section id="nhan-xet" hidden><div class="wrap"><h2 class="sh"><i>💬</i>Phụ huynh nói về lớp</h2>
+  <div class="nxday" id="nxDay" role="list" tabindex="0" aria-label="Nhận xét của phụ huynh"></div>
+  <p class="nxf"><a href="https://maps.google.com/?cid=4277891894102699294" target="_blank" rel="noopener">⭐ Xem tất cả đánh giá trên Google ›</a><a href="https://g.page/r/CR6tgy8DIF47EBM/review" target="_blank" rel="noopener">✍️ Viết đánh giá</a></p>
 </div></section>
 
 <section><div class="wrap"><h2 class="sh"><i>🌟</i>Vì sao phụ huynh chọn lớp</h2><p class="sub">Lớp nhỏ, thầy theo sát từng em, có công cụ luyện tập riêng tại nhà.</p>
@@ -77,8 +91,8 @@ footer{background:var(--g);color:#e6f2e8;padding:18px 0 90px;margin-top:12px;fon
 </div></div></section>
 
 <section id="app"><div class="wrap"><h2 class="sh"><i>📱</i>Học cùng app luyện Toán</h2><p class="sub">Học sinh của lớp được cấp tài khoản để luyện thêm ở nhà: câu hỏi theo đúng bài trong sách giáo khoa Kết nối tri thức, mỗi câu có lời giải, thầy theo dõi tiến bộ từng em; lớp in được đề kiểm tra trắc nghiệm + tự luận.</p>
-  <div class="grid"><div class="card app"><img src="../logos/toanthcs.svg?v=2026.12.03" alt=""><div><h3>Luyện Toán THCS</h3><p>Toán 6 → 9 · 101 dạng bài</p></div><div class="aacts"><a class="btn b1" href="https://vanan83.github.io/toanthcs/" target="_blank" rel="noopener">▶ Mở app</a><a class="btn b6" href="../huong-dan/Luyen_Toan_THCS.pdf?v=2026.12.03" target="_blank" rel="noopener">📘 Hướng dẫn</a></div></div><div class="card app"><img src="../logos/toanthpt.svg?v=2026.12.03" alt=""><div><h3>Luyện Toán THPT</h3><p>Toán 10 → 12 · 79 dạng bài</p></div><div class="aacts"><a class="btn b1" href="https://vanan83.github.io/toanthpt/" target="_blank" rel="noopener">▶ Mở app</a><a class="btn b6" href="../huong-dan/Luyen_Toan_THPT.pdf?v=2026.12.03" target="_blank" rel="noopener">📘 Hướng dẫn</a></div></div></div>
-  <p class="note" style="margin-top:12px">📱 Cài app lên điện thoại để mở nhanh như app thật: <a href="../huong-dan/Cai_app_len_dien_thoai.pdf?v=2026.12.03" target="_blank" rel="noopener"><b>xem hướng dẫn cài lên iPhone, Android, máy tính</b></a>.</p></div></section>
+  <div class="grid"><div class="card app"><img src="../logos/toanthcs.svg?v=2026.12.04" alt=""><div><h3>Luyện Toán THCS</h3><p>Toán 6 → 9 · 101 dạng bài</p></div><div class="aacts"><a class="btn b1" href="https://vanan83.github.io/toanthcs/" target="_blank" rel="noopener">▶ Mở app</a><a class="btn b6" href="../huong-dan/Luyen_Toan_THCS.pdf?v=2026.12.04" target="_blank" rel="noopener">📘 Hướng dẫn</a></div></div><div class="card app"><img src="../logos/toanthpt.svg?v=2026.12.04" alt=""><div><h3>Luyện Toán THPT</h3><p>Toán 10 → 12 · 79 dạng bài</p></div><div class="aacts"><a class="btn b1" href="https://vanan83.github.io/toanthpt/" target="_blank" rel="noopener">▶ Mở app</a><a class="btn b6" href="../huong-dan/Luyen_Toan_THPT.pdf?v=2026.12.04" target="_blank" rel="noopener">📘 Hướng dẫn</a></div></div></div>
+  <p class="note" style="margin-top:12px">📱 Cài app lên điện thoại để mở nhanh như app thật: <a href="../huong-dan/Cai_app_len_dien_thoai.pdf?v=2026.12.04" target="_blank" rel="noopener"><b>xem hướng dẫn cài lên iPhone, Android, máy tính</b></a>.</p></div></section>
 
 <section id="dang-ky"><div class="wrap"><h2 class="sh"><i>✍️</i>Đăng ký tư vấn / học thử</h2><p class="sub">Điền thông tin rồi bấm gửi: nội dung được chép sẵn, app Zalo mở ra – phụ huynh chỉ cần dán và gửi cho Thầy An.</p>
   <form id="dk" class="form card">
@@ -105,6 +119,7 @@ footer{background:var(--g);color:#e6f2e8;padding:18px 0 90px;margin-top:12px;fon
   <b>Lớp toán Thầy An</b> · 71 Huỳnh Ngọc Đủ, Phường Hoà Xuân, Thành phố Đà Nẵng<br>Thầy An: <a href="tel:0848355888">0848.355.888</a> · Cô Anh: <a href="tel:0917800365">0917.800.365</a> · <a href="https://www.facebook.com/profile.php?id=61582040690280" target="_blank" rel="noopener">Facebook</a> · <a href="../">🏠 Trang chủ pva.edu.vn</a>
 </div></footer>
 <div class="fab"><a class="btn b1" href="tel:0848355888">📞 Gọi</a><a class="btn b2" href="https://zalo.me/0848355888" target="_blank" rel="noopener">💬 Zalo</a><a class="btn b3" href="#dang-ky">✍️ Đăng ký</a></div>
+<script>var NX_API = "https://script.google.com/macros/s/AKfycbwYV7C4jNhW7FW7OaoOSy6tdjHGSXrBdYUt8PkV8JgzfuXCGoXntu6FuUiPuNJ5aKIv/exec";</script>
 <script>
 document.getElementById('dk').addEventListener('submit', function (ev) {
   ev.preventDefault();
@@ -117,5 +132,38 @@ document.getElementById('dk').addEventListener('submit', function (ev) {
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(go, function () { prompt('Sao chép nội dung này rồi gửi qua Zalo:', t); go(); });
   else { prompt('Sao chép nội dung này rồi gửi qua Zalo:', t); go(); }
 });
+/* Nhận xét phụ huynh: hiện ngay bản đã lưu trong máy, rồi lấy bản mới từ máy chủ (quản trị ở lop-toan/0848355888/) */
+(function () {
+  var box = document.getElementById('nhan-xet'), day = document.getElementById('nxDay'), last = '';
+  var NG = { google: 'Đánh giá Google', zalo: 'Qua Zalo', facebook: 'Qua Facebook', tructiep: 'Gửi trực tiếp' };
+  var MAU = ['#7c3aed', '#0d9488', '#dc2626', '#2563eb', '#c2410c', '#15803d'];
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  function the(r) {
+    var s = Math.max(0, Math.min(5, r.sao | 0)), th = /^(\d{4})-(\d\d)$/.exec(r.thang || ''), ten = String(r.ten || '').trim();
+    var phu = [r.ghiChu, NG[r.nguon], th ? th[2] + '/' + th[1] : ''].filter(Boolean).map(esc).join(' · ');
+    var k = 0; for (var i = 0; i < ten.length; i++) k = (k * 31 + ten.charCodeAt(i)) % 997;
+    return '<figure class="nxc" role="listitem">' + (s ? '<div class="nxs" role="img" aria-label="' + s + ' trên 5 sao">' + '★★★★★'.slice(0, s) + '<i>' + '★★★★★'.slice(s) + '</i></div>' : '') +
+      '<blockquote><p class="gon">' + esc(r.noiDung) + '</p><button type="button" class="nxm" hidden>Đọc tiếp</button></blockquote>' +
+      '<figcaption><span class="av" style="background:' + MAU[k % MAU.length] + '" aria-hidden="true">' + esc(ten.charAt(0).toUpperCase()) + '</span><span><b>' + esc(ten) + '</b>' + (phu ? '<small>' + phu + '</small>' : '') + '</span></figcaption></figure>';
+  }
+  function cat() { day.querySelectorAll('.nxc blockquote').forEach(function (q) { var p = q.firstChild; if (p.classList.contains('gon')) q.lastChild.hidden = p.scrollHeight <= p.clientHeight + 2; }); }
+  function ve(ds) {
+    var h = Array.isArray(ds) ? ds.map(the).join('') : '';
+    if (h === last) return;
+    last = h; day.innerHTML = h; box.hidden = !h; cat();
+  }
+  day.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.nxm'); if (!b) return;
+    var gon = b.previousSibling.classList.toggle('gon'); b.textContent = gon ? 'Đọc tiếp' : 'Thu gọn';
+  });
+  window.addEventListener('resize', cat);
+  try { ve(JSON.parse(localStorage.getItem('lt.nx') || '[]')); } catch (e) {}
+  if (!NX_API) return;
+  fetch(NX_API + '?fn=nhanxet').then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.ok || !Array.isArray(j.data)) return;   // máy chủ chưa cập nhật: giữ nguyên
+    try { localStorage.setItem('lt.nx', JSON.stringify(j.data)); } catch (e) {}
+    ve(j.data);
+  }).catch(function () {});
+})();
 </script>
 </body></html>

@@ -173,6 +173,8 @@ os.makedirs(os.path.join(OUT, 'lop-toan'), exist_ok=True)
 open(os.path.join(OUT, 'lop-toan', 'index.html'), 'w', encoding='utf-8').write(lop_toan.make(VER))
 DT = os.path.join(OUT, 'lop-toan', 'de-thi-vao-10'); os.makedirs(DT, exist_ok=True)
 open(os.path.join(DT, 'index.html'), 'w', encoding='utf-8').write(lop_toan.make_dethi(VER, lambda f: os.path.exists(os.path.join(DT, f))))
+AD = os.path.join(OUT, 'lop-toan', lop_toan.ADMIN_DIR); os.makedirs(AD, exist_ok=True)
+open(os.path.join(AD, 'index.html'), 'w', encoding='utf-8').write(lop_toan.make_admin())
 import trang_chu
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(trang_chu.make(VER, len(SOFT), len(TCVN)))
 open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(lop_toan.SITEMAP(VER))
