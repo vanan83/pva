@@ -70,7 +70,7 @@ section{padding:14px 0}@media(max-width:700px){section{padding:10px 0}}h2{font-s
 .aacts{display:flex;gap:8px;flex-wrap:wrap}.app .btn{padding:9px 14px}.b6{background:#e7f3e8;color:var(--g2)}.b7{background:#7c3aed;color:#fff}
 .form{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:700px){.form{grid-template-columns:1fr}}
 .form label{display:grid;gap:4px;font-weight:700;font-size:.92rem}.form .full{grid-column:1/-1}
-.form input,.form select,.form textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--g3);box-shadow:0 0 0 3px #d6eedc}
 .note{font-size:.9rem;color:var(--mut)}.ok{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:#e7f3e8;color:var(--g);font-weight:700}
 .map{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}@media(max-width:820px){.map{grid-template-columns:1fr}}
