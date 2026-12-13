@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.13.8';
+  var VERSION = '2026.12.13.9';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -22,17 +22,19 @@
     hop: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/>',
     tim: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     tinhsan: '<rect x="4.5" y="5.5" width="15" height="13" rx="1"/><path d="M4.5 5.5 2 3M8 5.5 5.5 3M11.5 5.5 9 3M15 5.5 12.5 3M19 5.5 16.5 3" stroke-width="1.2"/><path d="M7.5 9v6.5M12 9v6.5M16.5 9v6.5" stroke-dasharray="1.6 1.6"/>',
+    tinhdam: '<path d="M2.5 8h19v4.5h-19z"/><path d="M4.5 4.5v3.5M8 3v5M11.5 4v4M15 3v5M18.5 4.5v3.5" stroke-width="1.2"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="12" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/><path d="M3.5 14.5h17v6h-17z" opacity=".55"/>',
     taitrong: '<path d="M12 3v9"/><path d="m8.5 8.5 3.5 3.5 3.5-3.5"/><path d="M3 15h18v5H3z"/><path d="M7 15v5M12 15v5M17 15v5" opacity=".5"/>',
     noiluc: '<path d="M3 5.5h18"/><path d="M5 5.5 3 8.5h4zM19 5.5l-2 3h4z" fill="currentColor" fill-opacity="1" stroke-width="1"/><path d="M3 12.5h18" opacity=".4"/><path d="M3 12.5q9 11 18 0"/>'
   };
   function ic(n, st) { return '<svg class="i" viewBox="0 0 24 24"' + (st ? ' style="' + st + '"' : '') + '>' + IC[n] + '</svg>'; }
 
   // màu icon menu (sáng trên nền xanh đậm, kiểu PVA Design Office)
-  var MAU_IC = { dam: '#FF9F43', san: '#2ED3B7', tinhsan: '#A3E635', noiluc: '#FF6B8B', bangthep: '#5BD86A', vatlieu: '#FFC83D', donvi: '#4FC3FF', noisuy: '#B18CFF', taitrong: '#FF8A5B' };
+  var MAU_IC = { dam: '#FF9F43', san: '#2ED3B7', tinhsan: '#A3E635', tinhdam: '#FFD166', noiluc: '#FF6B8B', bangthep: '#5BD86A', vatlieu: '#FFC83D', donvi: '#4FC3FF', noisuy: '#B18CFF', taitrong: '#FF8A5B' };
   var TRANG = [
     { id: 'dam', nhom: 'Kết cấu BTCT', ten: 'Chọn thép dầm', mo: 'Tổ hợp gợi ý · kiểm cấu tạo TCVN 5574:2018 · tự ghép thanh', tu: 'thep dam to hop cot thep doc beam as cau tao' },
     { id: 'san', nhom: 'Kết cấu BTCT', ten: 'Chọn thép sàn', mo: 'Ø và bước a theo As/m · kiểm nhanh · hàm lượng μ · khối lượng thép', tu: 'thep san ban buoc a slab as/m' },
     { id: 'tinhsan', nhom: 'Kết cấu BTCT', ten: 'Tính thép sàn', mo: 'Bản kê 4 cạnh (11 sơ đồ) · bản loại dầm · M → As → Ø, a · bảng nhiều ô', tu: 'tinh san ban ke 4 canh ban loai dam alpha beta so do noi luc momen thep san rcsc tts o san' },
+    { id: 'tinhdam', nhom: 'Kết cấu BTCT', ten: 'Tính thép dầm', mo: 'Chữ nhật, chữ T · M → As, gợi ý thép · kiểm tra cắt cốt đai · bảng nhiều dầm', tu: 'tinh thep dam uon cat cot dai chu t chu nhat alpha m xi as yeu cau qb qsw rcbc kiem tra dam btct' },
     { id: 'noiluc', nhom: 'Cơ học kết cấu', ten: 'Biểu đồ M, Q dầm', mo: 'Bảng tra sơ đồ dầm cơ bản · phản lực, mômen, lực cắt · cộng tác dụng nhiều tải', tu: 'noi luc bieu do momen luc cat mq dam don gian cong xon ngam khop phan luc so do' },
     { id: 'taitrong', nhom: 'Bảng tra', ten: 'Tải trọng & tác động', mo: 'Trọng lượng vật liệu · hoạt tải · hệ số tin cậy · gió · cấp hậu quả (TCVN 2737:2023)', tu: 'tai trong tac dong trong luong rieng vat lieu hoat tai he so tin cay vuot tai gio vung gio w0 k(z) cap hau qua tinh tai lop san 2737' },
     { id: 'bangthep', nhom: 'Bảng tra', ten: 'Diện tích cốt thép', mo: 'Diện tích theo số thanh và theo bước rải · trọng lượng kg/m', tu: 'bang tra dien tich thep thanh kg/m trong luong' },
@@ -86,6 +88,7 @@
       dv: { nhom: 0, gt: '1', tu: 'MPa', sang: 'kN/m2' }, vlDv: 'MPa', gh: { L: '6', thap: false },
       tt: { tab: 'vl', ht: '', gio: { vung: 'II-B', dh: 'B', z: '10', c: '0.8' }, lop: [{ vl: 6, d: '10', n: '1.1' }, { vl: 8, d: '30', n: '1.3' }, { vl: 0, d: '100', n: '1.1' }, { vl: 8, d: '15', n: '1.3' }] },
       ts: { ten: 'S1', l1: '3.6', l2: '7', h: '100', c: '20', be: 'B25', le8: 'CB240-T', gt8: 'CB300-V', g: '4.162', p: '2.6', sd: 9, sdDam: 1, tuDong: true, laDam: false, chon: {}, bang: [] },
+      td: { ten: 'D1', be: 'B25', thep: 'CB400-V', dai: 'CB240-T', tiet: 'cn', mom: '+', b: '250', h: '500', c: '25', gap: '25', bf: '1000', hf: '100', M: '120', Q: '85', n1: '3', p1: '18', n2: '0', p2: '18', n3: '0', p3: '18', n4: '0', p4: '18', pd: '8', sd: '150', nh: '2', bang: [] },
       ns1: {}, ns2: {}, bt: { as: '', asS: '' },
       nl: { goi: 'kk', L: '6', tai: [{ loai: 'q', q1: '20', q2: '20', x1: '0', x2: '6' }], mau: 'KK_q', loc: 'all', x: '' }
     };
@@ -725,6 +728,7 @@
     else if (t.id === 'vatlieu') bao('Bấm một dòng để sao chép thông số.');
     else if (t.id === 'noiluc' && trangNL) trangNL.ve();
     else if (t.id === 'tinhsan' && trangTS) trangTS.ve();
+    else if (t.id === 'tinhdam' && trangTD) trangTD.ve();
     else if (t.id === 'taitrong' && trangTT) trangTT.ve();
   }
 
@@ -808,6 +812,11 @@
     '<li>l₂/l₁ &lt; 2: bản kê 4 cạnh, chọn 1 trong 11 sơ đồ, hệ số α₁, α₂, β₁, β₂ nội suy theo l₂/l₁; M₁ = α₁·P, M₂ = α₂·P, M<sub>I</sub> = −β₁·P, M<sub>II</sub> = −β₂·P với P = q·l₁·l₂. l₂/l₁ ≥ 2: bản loại dầm, chọn 1 trong 3 sơ đồ dầm. Bỏ chọn <b>Tự phân loại</b> để tự quyết loại bản.</li>' +
     '<li>Thép tính cho dải 1 m: tự chọn Ø nhỏ nhất đủ As với bước 80 – 200 mm (h &gt; 150: tới 1,5h); muốn dùng Ø khác thì chọn ở ô Ø của dòng đó. Lớp thép phương l₂ nằm trong lớp phương l₁ nên h₀ nhỏ hơn.</li>' +
     '<li><b>Thêm vào bảng</b> lưu ô đang tính (trùng tên thì ghi đè); bấm một dòng để nạp lại, <b>Chép bảng</b> để dán sang Excel. Kết quả giống phần mềm RCSc/TTS.</li></ul>' +
+    '<h3>' + ic('tinhdam') + 'Tính thép dầm</h3><ul>' +
+    '<li>Chọn tiết diện <b>Chữ nhật</b> hoặc <b>Chữ T</b> và dấu mômen: <b>M⁺</b> nhịp (thớ dưới chịu kéo, cánh chữ T chịu nén) hay <b>M⁻</b> gối (thớ trên chịu kéo — cánh nằm vùng kéo nên tính như chữ nhật b × h₀). Nhập b, h, c (tới mặt thanh), M (kN·m), Q (kN), bê tông, thép dọc, thép đai.</li>' +
+    '<li>Bảng ②: số thanh × Ø cho lớp 1 và lớp 2; a = trọng tâm thép Σ(Aᵢ·aᵢ)/ΣAᵢ, h₀ = h − a. Kết quả: αm = M/(R<sub>b</sub>bh₀²), ξ = 1 − √(1 − 2αm), A<sub>s</sub> = ξR<sub>b</sub>bh₀/R<sub>s</sub> ≥ 0,1%·bh₀; chữ T so M với M<sub>f</sub> = R<sub>b</sub>b<sub>f</sub>h<sub>f</sub>(h₀ − h<sub>f</sub>/2). αm &gt; αR: tiết diện không đủ, cần tăng tiết diện hoặc cốt kép.</li>' +
+    '<li>Bấm một <b>gợi ý</b> (số thanh ít nhất đủ As cho mỗi Ø) để đặt vào lớp 1; nút <b>Chọn tổ hợp thép</b> đưa As, b, h, c sang trang Chọn thép dầm để ghép nhiều loại Ø và kiểm cấu tạo.</li>' +
+    '<li>Cắt (8.1.3.3): Q<sub>b</sub> = 1,5R<sub>bt</sub>bh₀²/c, Q<sub>sw</sub> = 0,75q<sub>sw</sub>c, c lấy theo c₀ trong khoảng 0,5h₀ … 2h₀; Q &lt; 0,5R<sub>bt</sub>bh₀ → đai cấu tạo; kiểm Q &lt; 0,3R<sub>b</sub>bh₀. Kết quả giống phần mềm RCBc-V (PM5).</li></ul>' +
     '<h3>' + ic('noiluc') + 'Biểu đồ M, Q dầm</h3><ul>' +
     '<li>Bấm một sơ đồ ở bảng ① (dầm đơn giản, công xôn, ngàm – khớp, ngàm – ngàm) để nạp vào bảng tính; có công thức tra bảng kèm giá trị theo số liệu.</li>' +
     '<li>Bảng ②: chọn liên kết, nhịp L (m), thêm/bớt tải P (kN), q (kN/m — q₁ ≠ q₂ là tải hình thang/tam giác), M (kN·m). Nhiều tải được cộng tác dụng; sơ đồ siêu tĩnh tính theo phương pháp lực, EI không đổi.</li>' +
@@ -821,7 +830,14 @@
     '<h3>' + ic('donvi') + 'Công cụ</h3><ul><li>Đổi đơn vị: chọn nhóm (ứng suất, lực, tải phân bố, mômen…), kết quả quy ra mọi đơn vị cùng nhóm. kG = kilogam-lực, T = tấn-lực (g = 9,80665).</li>' +
     '<li>Nội suy 1 chiều có đồ thị kiểm tra; nội suy 2 chiều song tuyến tính theo 4 góc bảng tra.</li></ul>';
 
-  var trangNL = null, trangTS = null, trangTT = null;
+  var trangNL = null, trangTS = null, trangTT = null, trangTD = null;
+  /* Tính thép dầm → trang Chọn thép dầm: đưa As (cm²), B, H, c sang rồi mở trang */
+  function ganDam(v) {
+    S.dam.as = v.as; S.dam.B = v.B; S.dam.H = v.H; S.dam.c = v.c; S.dam.soThanh = {}; luu();
+    [['dAs', S.dam.as], ['dB', S.dam.B], ['dH', S.dam.H], ['dC', S.dam.c]].forEach(function (p) { $(p[0]).value = p[1]; danhDau($(p[0])); });
+    xem = { nguon: 'goiy', i: 0 }; veMauTD(); tinhDam(); moTrang('dam');
+    toast('Đã đưa As = ' + v.as + ' cm², ' + v.B + '×' + v.H + ' sang Chọn thép dầm');
+  }
   /* ================================================================ KHỞI ĐỘNG */
   function khoiDong() {
     $('phienBan').textContent = 'Phiên bản ' + VERSION;
@@ -830,6 +846,7 @@
     var api = { S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu, moTrang: function (id) { moTrang(id); } };
     if (window.TRA_TT) { window.TRA_TT.dungGioiHan(api); trangTT = window.TRA_TT.dungTaiTrong(api); }
     if (window.dungTinhSan) trangTS = window.dungTinhSan({ S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
+    if (window.dungTinhDam) trangTD = window.dungTinhDam({ S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu, ganDam: ganDam });
     if (window.dungNoiLuc) trangNL = window.dungNoiLuc({ S: S, so: so, esc: esc, ic: ic, kt: kt, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
     $('ndHD').innerHTML = HD;
     (function () {

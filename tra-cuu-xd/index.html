@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026.12.13.8">
+<link rel="stylesheet" href="styles.css?v=2026.12.13.9">
 </head>
 <body>
 <div id="app">
@@ -215,6 +215,71 @@
         </div>
       </section>
 
+      <!-- ======================================== TÍNH THÉP DẦM -->
+      <section class="page" id="p-tinhdam">
+        <div class="luoi ts-luoi">
+          <div class="cot">
+            <div class="the">
+              <h3><span class="so">1</span>Tiết diện &amp; nội lực <small>mm · kN·m · kN</small></h3>
+              <div class="than">
+                <div class="td-chon"><div class="chips" id="tdTiet"><button class="chip" data-tiet="cn">Chữ nhật</button><button class="chip" data-tiet="t">Chữ T</button></div>
+                <div class="chips" id="tdMom"><button class="chip" data-mom="+">M⁺ nhịp (kéo dưới)</button><button class="chip" data-mom="-">M⁻ gối (kéo trên)</button></div></div>
+                <div class="nhap td-nhap">
+                  <div class="o"><label for="tdTen">Tên dầm</label><input id="tdTen" autocomplete="off"></div>
+                  <div class="o"><label for="tdB">b (mm)</label><input id="tdB" inputmode="decimal"></div>
+                  <div class="o"><label for="tdH">h (mm)</label><input id="tdH" inputmode="decimal"></div>
+                  <div class="o"><label for="tdC">c (mm)</label><input id="tdC" inputmode="decimal"></div>
+                  <div class="o"><label for="tdM">M (kN·m)</label><input id="tdM" inputmode="decimal"></div>
+                  <div class="o"><label for="tdQ">Q (kN)</label><input id="tdQ" inputmode="decimal"></div>
+                </div>
+                <div class="nhap td-nhap" id="tdTCanh" style="margin-top:10px">
+                  <div class="o"><label for="tdBf">b<sub>f</sub> cánh</label><input id="tdBf" inputmode="decimal"></div>
+                  <div class="o"><label for="tdHf">h<sub>f</sub> cánh</label><input id="tdHf" inputmode="decimal"></div>
+                </div>
+                <div class="nhap ts-vl" style="margin-top:12px">
+                  <div class="o"><label for="tdBe">Bê tông</label><select id="tdBe"></select></div>
+                  <div class="o"><label for="tdThep">Thép dọc</label><select id="tdThep"></select></div>
+                  <div class="o"><label for="tdDai">Thép đai</label><select id="tdDai"></select></div>
+                </div>
+                <div class="goi">c = lớp bảo vệ tới mặt thanh thép dọc · chữ T: b là bề rộng sườn · M, Q lấy giá trị tính toán.</div>
+              </div>
+            </div>
+            <div class="the">
+              <h3><span class="so">2</span>Cốt thép bố trí <small>số thanh × Ø</small></h3>
+              <div class="than">
+                <div id="tdLop"></div>
+                <div class="nhap td-nhap td-dai" style="margin-top:10px">
+                  <div class="o"><label for="tdGap">Hở 2 lớp</label><input id="tdGap" inputmode="decimal"></div>
+                  <div class="o"><label for="tdPd">Đai Ø</label><select id="tdPd"></select></div>
+                  <div class="o"><label for="tdSd">Bước s</label><input id="tdSd" inputmode="decimal"></div>
+                  <div class="o"><label for="tdNh">Số nhánh</label><input id="tdNh" inputmode="numeric"></div>
+                </div>
+                <div class="td-asl" id="tdAsL"></div>
+              </div>
+            </div>
+          </div>
+          <div class="cot dinh">
+            <div class="the">
+              <h3><span class="so">3</span>Kết quả <small>TCVN 5574:2018</small></h3>
+              <div class="than">
+                <div class="td-hinh" id="tdHinh"></div>
+                <div id="tdKq"></div>
+              </div>
+            </div>
+            <div class="the">
+              <h3><span class="so">4</span>Bảng dầm <small id="tdSoD"></small></h3>
+              <div class="than">
+                <div class="hang-nut" style="margin-top:0">
+                  <button class="btn pri" id="tdThem"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm vào bảng</button>
+                  <button class="btn" id="tdChepBang"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Chép bảng (Excel)</button>
+                </div>
+                <div id="tdBang" style="margin-top:12px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ======================================== BIỂU ĐỒ M, Q DẦM -->
       <section class="page" id="p-noiluc">
         <div class="luoi nl-luoi">
@@ -402,12 +467,14 @@
 </div>
 <div id="toast"></div>
 
-<script src="js/loi.js?v=2026.12.13.8"></script>
-<script src="js/noiluc.js?v=2026.12.13.8"></script>
-<script src="js/trang_noiluc.js?v=2026.12.13.8"></script>
-<script src="js/san.js?v=2026.12.13.8"></script>
-<script src="js/trang_san.js?v=2026.12.13.8"></script>
-<script src="js/taitrong.js?v=2026.12.13.8"></script>
-<script src="js/app.js?v=2026.12.13.8"></script>
+<script src="js/loi.js?v=2026.12.13.9"></script>
+<script src="js/noiluc.js?v=2026.12.13.9"></script>
+<script src="js/trang_noiluc.js?v=2026.12.13.9"></script>
+<script src="js/san.js?v=2026.12.13.9"></script>
+<script src="js/trang_san.js?v=2026.12.13.9"></script>
+<script src="js/taitrong.js?v=2026.12.13.9"></script>
+<script src="js/dam_bt.js?v=2026.12.13.9"></script>
+<script src="js/trang_tinhdam.js?v=2026.12.13.9"></script>
+<script src="js/app.js?v=2026.12.13.9"></script>
 </body>
 </html>
