@@ -106,6 +106,9 @@
       cat += '<div class="ts-ket ' + catCls + '">' + A.ic(r.cat === 'khong' ? 'err' : 'ok') + (r.cat === 'khong' ? 'CẮT CHƯA ĐẠT — Q = ' + f(r.Q, 1) + ' &gt; ' + f(r.Qcap, 1) + ' kN: giảm bước đai, tăng Ø hoặc số nhánh' : r.cat === 'cautao' ? 'CẮT: Q &lt; Q<sub>b,min</sub> — đặt đai theo cấu tạo' : 'CẮT ĐẠT — Q = ' + f(r.Q, 1) + ' ≤ ' + f(r.Qcap, 1) + ' kN') + '</div>';
       if (!r.nenChinh) cat += '<div class="ts-ket err">' + A.ic('err') + 'Không đảm bảo ứng suất nén chính: Q ≥ 0,3R<sub>b</sub>bh₀ — tăng tiết diện hoặc cấp bê tông</div>';
       $('tdKq').innerHTML = uon + cat + '<div class="goi">Bấm vào khung kết quả để sao chép tóm tắt. Cùng công thức phần mềm RCBc-V (PM5).</div>';
+      $('tdNhanh').innerHTML = '<span>A<sub>s</sub> yêu cầu</span>' + (r.canhBao ? '<b class="do">αm &gt; αR</b><small>tăng tiết diện / cốt kép</small>'
+        : '<b>' + f(r.asReq, 1) + ' mm²</b><small>' + vn(f(r.asReq / 100, 2)) + ' cm² · h₀ = ' + f(r.h0, 0) + ' · αm = ' + f(r.am, 3) + '</small>');
+      $('tdNhanh').className = 'td-nhanh ' + (r.canhBao ? 'err' : r.okUon ? 'ok' : 'thieu');
       $('tdHinh').innerHTML = hinh();
       $('tdTCanh').hidden = T.tiet !== 't';
       [].forEach.call($('tdTiet').children, function (c) { c.classList.toggle('on', c.dataset.tiet === (T.tiet || 'cn')); });

@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.13.10';
+  var VERSION = '2026.12.13.11';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -778,6 +778,7 @@
     document.title = t.ten + ' — PVA Tra cứu Xây dựng';
     if (location.hash !== '#' + t.id) history.replaceState(null, '', '#' + t.id);
     $('app').classList.remove('mo-menu');
+    $('app').classList.toggle('o-home', t.id === 'home');
     $('noi').scrollTop = 0;
     bao('');
     if (t.id === 'dam') veDS(); else if (t.id === 'san') veBangSan(); else if (t.id === 'donvi') doiDV();
@@ -922,6 +923,7 @@
         t.classList.add('m' + ((n > 0 ? n - 1 : i) % 5 + 1));
       });
     });
+    $('nutHome').onclick = function () { moTrang('home'); };
     $('nutHD').onclick = function () { $('hopHD').classList.add('on'); };
     document.querySelectorAll('[data-dong]').forEach(function (b) { b.onclick = function () { $(b.dataset.dong).classList.remove('on'); }; });
     $('hopHD').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
