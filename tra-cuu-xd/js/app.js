@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.13.11';
+  var VERSION = '2026.12.13.12';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 

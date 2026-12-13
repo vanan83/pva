@@ -249,7 +249,7 @@ table.bang{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px
 .bang.thep td.kg{color:var(--muted);cursor:default}
 .bang.thep td.cot-sang,.bang.thep tr.hang-sang td{background:var(--sky2)}
 .bang.thep td.o-sang{background:var(--blue) !important;color:#fff;font-weight:700;border-radius:6px}
-.bang.thep td.dat{color:var(--green);font-weight:700}
+.bang.thep td.dat,.bang.thep td.cot-sang.dat,.bang.thep tr.hang-sang td.dat{color:#0B6B41;font-weight:800;background:#FFE3BF;box-shadow:inset 0 0 0 1.5px #F2A65A;border-radius:6px}
 
 /* biểu đồ M, Q dầm */
 .nl-luoi{grid-template-columns:minmax(380px,.9fr) minmax(440px,1.15fr)}

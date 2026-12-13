@@ -1,6 +1,6 @@
 /* PVA Tra cứu Xây dựng — service worker: dùng được khi không có mạng. */
-const CACHE = 'tracuuxd-2026.12.13.11';
-const FILES = ['./', 'index.html', 'styles.css?v=2026.12.13.11', 'js/loi.js?v=2026.12.13.11', 'js/app.js?v=2026.12.13.11', 'js/noiluc.js?v=2026.12.13.11', 'js/trang_noiluc.js?v=2026.12.13.11', 'js/san.js?v=2026.12.13.11', 'js/trang_san.js?v=2026.12.13.11', 'js/taitrong.js?v=2026.12.13.11', 'js/dam_bt.js?v=2026.12.13.11', 'js/trang_tinhdam.js?v=2026.12.13.11',
+const CACHE = 'tracuuxd-2026.12.13.12';
+const FILES = ['./', 'index.html', 'styles.css?v=2026.12.13.12', 'js/loi.js?v=2026.12.13.12', 'js/app.js?v=2026.12.13.12', 'js/noiluc.js?v=2026.12.13.12', 'js/trang_noiluc.js?v=2026.12.13.12', 'js/san.js?v=2026.12.13.12', 'js/trang_san.js?v=2026.12.13.12', 'js/taitrong.js?v=2026.12.13.12', 'js/dam_bt.js?v=2026.12.13.12', 'js/trang_tinhdam.js?v=2026.12.13.12',
   'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
