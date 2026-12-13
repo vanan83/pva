@@ -528,3 +528,12 @@ h4.tieu:first-child{margin-top:0}
   .tt-b.ht td.trai{min-width:0}
   .tt-b.ht th,.tt-b.ht td{padding-left:4px;padding-right:4px}
 }
+
+/* ---------- Hướng dẫn cài app (bản 13.8) ---------- */
+.cai-app{margin:10px 0 6px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#eef5ff,#f3fbf6);border:1px solid #cfe0f5}
+.cai-dau{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px}
+.cai-app .cai-da{margin:4px 0;color:#1d6b3a;font-weight:600}
+.cai-app #nutCai{margin:4px 0 8px}
+.cai-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 16px}
+.cai-2 ol{margin:2px 0 4px;padding-left:20px}
+.cai-app .cai-ghi{margin:4px 0 0;font-size:13px;color:#5a6b80}

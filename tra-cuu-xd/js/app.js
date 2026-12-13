@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.13.7';
+  var VERSION = '2026.12.13.8';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -787,7 +787,13 @@
   }
 
   /* ================================================================ HƯỚNG DẪN */
-  var HD = '<p>Số liệu tự lưu trên máy này — mở lại app vẫn còn. Nút <b>Lưu</b> xuất tệp <b>.chon</b> (cùng định dạng phần mềm ChonThep trên máy tính); nút <b>Mở</b> đọc lại tệp .chon. Ô số gõ dấu phẩy sẽ tự thành dấu chấm. Gõ vào ô <b>Tìm</b> (Ctrl K) để nhảy nhanh tới mục cần tra.</p>' +
+  var HD_CAI = '<div class="cai-app"><div class="cai-dau">📲 Cài thành ứng dụng trên điện thoại</div>' +
+    '<p class="cai-da" hidden>✅ Bạn đang mở bản đã cài — biểu tượng nằm trên màn hình chính, dùng được cả khi không có mạng.</p>' +
+    '<button class="btn pri" id="nutCai" hidden>Cài ngay trên máy này</button>' +
+    '<div class="cai-2"><div><b>iPhone, iPad</b> (mở bằng <b>Safari</b>)<ol><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b> — biểu tượng PVA Tra cứu XD hiện trên màn hình chính.</li></ol></div>' +
+    '<div><b>Android</b> (mở bằng <b>Chrome</b>)<ol><li>Bấm <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>).</li><li>Bấm <b>Cài đặt</b> — app mở toàn màn hình như ứng dụng thường.</li></ol></div></div>' +
+    '<p class="cai-ghi">Máy tính: Chrome/Edge bấm biểu tượng cài ở cuối thanh địa chỉ. Đã cài vẫn tự cập nhật bản mới khi có mạng; tra cứu được cả khi mất mạng.</p></div>';
+  var HD = HD_CAI + '<p>Số liệu tự lưu trên máy này — mở lại app vẫn còn. Nút <b>Lưu</b> xuất tệp <b>.chon</b> (cùng định dạng phần mềm ChonThep trên máy tính); nút <b>Mở</b> đọc lại tệp .chon. Ô số gõ dấu phẩy sẽ tự thành dấu chấm. Gõ vào ô <b>Tìm</b> (Ctrl K) để nhảy nhanh tới mục cần tra.</p>' +
     '<h3>' + ic('dam') + 'Chọn thép dầm</h3><ul>' +
     '<li>Nhập <b>As yêu cầu</b> (cm²), B, H, lớp bảo vệ c (tới mặt thanh) và % vượt cho phép — tổ hợp hiện ngay, không cần bấm nút.</li>' +
     '<li>Tổ hợp đã lọc theo cấu tạo TCVN 5574:2018, xếp ưu tiên: không cảnh báo → ít loại đường kính → sát As yêu cầu. Nhãn <b>cảnh báo</b>: đạt nhưng hàm lượng μ ngoài 0,1–2,5% hoặc quá 2 hàng.</li>' +
@@ -826,6 +832,14 @@
     if (window.dungTinhSan) trangTS = window.dungTinhSan({ S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
     if (window.dungNoiLuc) trangNL = window.dungNoiLuc({ S: S, so: so, esc: esc, ic: ic, kt: kt, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
     $('ndHD').innerHTML = HD;
+    (function () {
+      var daCai = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+      if (daCai) { $('ndHD').querySelector('.cai-da').hidden = false; $('ndHD').querySelector('.cai-2').hidden = true; }
+      var nhac = null, nut = $('nutCai');
+      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); nhac = e; nut.hidden = false; });
+      window.addEventListener('appinstalled', function () { nut.hidden = true; toast('Đã cài PVA Tra cứu XD lên máy'); });
+      nut.onclick = function () { if (!nhac) return; nhac.prompt(); nhac.userChoice.then(function () { nhac = null; nut.hidden = true; }); };
+    })();
     // mỗi thẻ một màu nhấn theo số ①②③④⑤ (thẻ không đánh số: theo thứ tự trong trang)
     document.querySelectorAll('.page').forEach(function (pg) {
       pg.querySelectorAll('.the').forEach(function (t, i) {
