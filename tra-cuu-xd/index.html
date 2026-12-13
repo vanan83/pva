@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PVA Tra cứu Xây dựng</title>
-<meta name="description" content="Tra cứu xây dựng: chọn thép dầm, thép sàn theo TCVN 5574:2018, biểu đồ M, Q dầm, thông số vật liệu, đổi đơn vị, nội suy, bảng diện tích cốt thép.">
+<meta name="description" content="PVA Tra cứu Xây dựng: tính thép dầm (cả cốt kép), tính thép sàn, chọn thép theo TCVN 5574:2018, tải trọng và gió theo TCVN 2737:2023, biểu đồ M, Q dầm, bảng tra bê tông – cốt thép, diện tích thép, đổi đơn vị.">
 <meta name="theme-color" content="#0C3C73">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026.12.13.13">
+<link rel="stylesheet" href="styles.css?v=2026.12.14.2">
 </head>
 <body>
 <div id="app">
@@ -300,6 +300,64 @@
         </div>
       </section>
 
+      <!-- ======================================== NEO & NỐI THÉP -->
+      <section class="page" id="p-neo">
+        <div class="luoi ts-luoi">
+          <div class="cot">
+            <div class="the">
+              <h3><span class="so">1</span>Thanh thép cần neo, nối <small>TCVN 5574:2018 · 10.3.5, 10.3.6</small></h3>
+              <div class="than">
+                <div class="nhap ts-vl">
+                  <div class="o"><label for="neoBe">Bê tông</label><select id="neoBe"></select></div>
+                  <div class="o"><label for="neoThep">Thép</label><select id="neoThep"></select></div>
+                  <div class="o"><label for="neoD">Đường kính</label><select id="neoD"></select></div>
+                </div>
+                <div class="td-chon" style="margin-top:12px"><div class="chips" id="neoTT"><button class="chip" data-tt="keo">Thép chịu kéo</button><button class="chip" data-tt="nen">Thép chịu nén</button></div></div>
+                <div class="nhap td-nhap">
+                  <div class="o"><label for="neoTy">A<sub>s,cal</sub>/A<sub>s,ef</sub></label><input id="neoTy" inputmode="decimal"></div>
+                  <div class="o"><label for="neoPt">% thanh nối</label><input id="neoPt" inputmode="decimal"></div>
+                  <div class="td-nhanh ok" id="neoNhanh"></div>
+                </div>
+                <div class="neo-e1"><span>Bề mặt thép η₁</span><div class="chips" id="neoE1"></div></div>
+                <div class="goi">A<sub>s,cal</sub>/A<sub>s,ef</sub> = As tính toán / As thực tế (để 1 nếu không giảm) · % thanh nối = số thanh chịu kéo được nối trong cùng một tiết diện (đoạn 1,3L<sub>lap</sub>).</div>
+              </div>
+            </div>
+          </div>
+          <div class="cot dinh">
+            <div class="the">
+              <h3><span class="so">2</span>Chiều dài neo, nối <small>bấm để sao chép</small></h3>
+              <div class="than">
+                <div id="neoKq"></div>
+                <h4 class="tieu" style="margin-top:16px">Bảng tra nhanh theo Ø</h4>
+                <div class="chips" id="neoDv" style="margin-bottom:8px"><button class="chip" data-dv="mm">mm</button><button class="chip" data-dv="d">theo d</button></div>
+                <div id="neoBang"></div>
+                <div class="nguon" id="neoBangGhi"></div>
+              </div>
+            </div>
+            <div class="the">
+              <h3><span class="so">3</span>Cấu tạo cốt thép <small>Bảng 19 · 10.3.2</small></h3>
+              <div class="than">
+                <h4 class="tieu">Chiều dày tối thiểu lớp bê tông bảo vệ cốt thép chịu lực</h4>
+                <div class="khung-bang" style="max-height:none"><table class="bang tra tt-b"><thead><tr><th>Điều kiện làm việc của kết cấu</th><th>c<sub>min</sub> (mm)</th></tr></thead><tbody>
+                  <tr><td class="ten trai">Trong nhà, độ ẩm bình thường và thấp (≤ 75 %)</td><td class="num"><b>20</b></td></tr>
+                  <tr><td class="ten trai">Trong nhà, độ ẩm nâng cao (&gt; 75 %), không có bảo vệ bổ sung</td><td class="num"><b>25</b></td></tr>
+                  <tr><td class="ten trai">Ngoài trời, không có bảo vệ bổ sung</td><td class="num"><b>30</b></td></tr>
+                  <tr><td class="ten trai">Trong đất; móng có lớp bê tông lót</td><td class="num"><b>40</b></td></tr>
+                </tbody></table></div>
+                <div class="nguon">Cấu kiện lắp ghép: giảm 5 mm · cốt thép cấu tạo: giảm 5 mm so với cốt chịu lực · luôn ≥ đường kính thanh và ≥ 10 mm.</div>
+                <h4 class="tieu">Khoảng hở thông thủy tối thiểu giữa các thanh (10.3.2)</h4>
+                <div class="khung-bang" style="max-height:none"><table class="bang tra tt-b"><thead><tr><th>Vị trí thanh khi đổ bê tông</th><th>Tối thiểu</th></tr></thead><tbody>
+                  <tr><td class="ten trai">Thanh dưới, nằm ngang hoặc nghiêng, 1–2 lớp</td><td class="num"><b>25</b> và ≥ Ø</td></tr>
+                  <tr><td class="ten trai">Thanh trên, nằm ngang hoặc nghiêng, 1–2 lớp</td><td class="num"><b>30</b> và ≥ Ø</td></tr>
+                  <tr><td class="ten trai">Thanh dưới từ lớp 3 trở lên (trừ 2 lớp dưới cùng); thanh đứng (cột, vách)</td><td class="num"><b>50</b> và ≥ Ø</td></tr>
+                </tbody></table></div>
+                <div class="nguon">Chỗ chật cho phép đặt thành bó; khoảng hở giữa các bó ≥ đường kính quy đổi d<sub>s,red</sub> = √Σd<sub>si</sub>².</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ======================================== BIỂU ĐỒ M, Q DẦM -->
       <section class="page" id="p-noiluc">
         <div class="luoi nl-luoi">
@@ -487,14 +545,15 @@
 </div>
 <div id="toast"></div>
 
-<script src="js/loi.js?v=2026.12.13.13"></script>
-<script src="js/noiluc.js?v=2026.12.13.13"></script>
-<script src="js/trang_noiluc.js?v=2026.12.13.13"></script>
-<script src="js/san.js?v=2026.12.13.13"></script>
-<script src="js/trang_san.js?v=2026.12.13.13"></script>
-<script src="js/taitrong.js?v=2026.12.13.13"></script>
-<script src="js/dam_bt.js?v=2026.12.13.13"></script>
-<script src="js/trang_tinhdam.js?v=2026.12.13.13"></script>
-<script src="js/app.js?v=2026.12.13.13"></script>
+<script src="js/loi.js?v=2026.12.14.2"></script>
+<script src="js/noiluc.js?v=2026.12.14.2"></script>
+<script src="js/trang_noiluc.js?v=2026.12.14.2"></script>
+<script src="js/san.js?v=2026.12.14.2"></script>
+<script src="js/trang_san.js?v=2026.12.14.2"></script>
+<script src="js/taitrong.js?v=2026.12.14.2"></script>
+<script src="js/dam_bt.js?v=2026.12.14.2"></script>
+<script src="js/trang_tinhdam.js?v=2026.12.14.2"></script>
+<script src="js/neo.js?v=2026.12.14.2"></script>
+<script src="js/app.js?v=2026.12.14.2"></script>
 </body>
 </html>

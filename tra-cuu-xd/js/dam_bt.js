@@ -1,6 +1,9 @@
 /* PVA Tra cứu Xây dựng — lõi "Tính thép dầm": chép 1-1 phần tính của PM5 RCBc-V (PM5_Kiem_tra_dam_BTCT.py, App.calculate)
    TCVN 5574:2018 — uốn tiết diện chữ nhật / chữ T (sơ đồ khối αm → ξ → As), kiểm tra cắt theo 8.1.3.3 (công thức 90, 91).
-   Khác PM5 duy nhất: tiết diện chữ T dùng một bề rộng sườn b cho cả uốn, As,min và cắt (PM5 có ô b riêng bị khoá khi chọn chữ T). */
+   Khác PM5: (1) tiết diện chữ T dùng một bề rộng sườn b cho cả uốn, As,min và cắt (PM5 có ô b riêng bị khoá khi chọn chữ T);
+   (2) bổ sung CỐT KÉP khi αm > αR (PM5 chỉ báo "không áp dụng cốt đơn"): lấy x = ξR·h₀,
+       As' = (M − αR·Rb·b·h₀² − Rb(bf−b)hf(h₀−hf/2)) / (Rsc(h₀ − a')),  As = (ξR·Rb·b·h₀ + Rb(bf−b)hf + Rsc·As') / Rs
+       (số hạng cánh chỉ có khi chữ T, M⁺, trục trung hoà qua sườn). Các kết quả cốt đơn (asReq, okUon) giữ nguyên như PM5. */
 (function () {
   'use strict';
   var CONC = { B15: [8.5, 0.75], B20: [11.5, 0.90], 'B22.5': [13.0, 1.0], B25: [14.5, 1.05], B30: [17.0, 1.15], B35: [19.5, 1.30], B40: [22.0, 1.40] };
@@ -58,6 +61,23 @@
     var asReq = Math.max(k[0], asMin), am = k[1], xi = k[2];
     var canhBao = am > aR, okUon = asBt >= asReq && !canhBao, mu = asBt / Math.max(b * h0, 1) * 100;
 
+    // cốt kép (chỉ khi αm > αR)
+    var rsc = sp[1], nc = Math.max(0, Math.floor(pf(o.nc, 0))), pc = pf(o.pc, 14), aP = c + pc / 2, asNen = nc > 0 ? aThanh(nc, pc) : 0;
+    var asP = null, asK = null, okKep = false, kepLoi = '';
+    if (canhBao) {
+      var bE = b, fl = 0, mFl = 0;
+      if (o.tiet === 't' && duong) {
+        var bf2 = pf(o.bf, 1000), hf2 = pf(o.hf, 100);
+        if (caseT === 'canh') bE = bf2; else { fl = rb * (bf2 - b) * hf2; mFl = fl * (h0 - hf2 / 2); }
+      }
+      if (h0 - aP <= 0) kepLoi = 'h₀ ≤ a\'';
+      else {
+        asP = Math.max(0, (Mn - mFl - xR * (1 - xR / 2) * rb * bE * h0 * h0) / (rsc * (h0 - aP)));  // αR = ξR(1 − ξR/2) cho khớp x = ξR·h₀
+        asK = Math.max((xR * rb * bE * h0 + fl + rsc * asP) / rs, asMin);
+        okKep = asBt >= asK && asNen >= asP;
+      }
+    }
+
     // cắt
     var pd = pf(o.pd, 8), s = Math.max(1, pf(o.sd, 150)), nh = Math.max(2, Math.floor(pf(o.nh, 2))), rsw = DAI[o.dai] || 170;
     var asw = nh * aPhi(pd), qsw = asw * rsw / s, Qb, Vs, c0 = null, cc = null;
@@ -72,10 +92,14 @@
     var cat = !okCat ? 'khong' : Q < Qbmin ? 'cautao' : 'dat';
 
     // gợi ý: mỗi Ø từ 14 số thanh nhỏ nhất (2…11) đủ As yêu cầu
-    var goiY = [];
-    [14, 16, 18, 20, 22, 25, 28, 32].forEach(function (p) {
-      for (var n = 2; n < 12; n++) if (aThanh(n, p) >= asReq) { goiY.push([n, p, aThanh(n, p)]); break; }
-    });
+    function goi(dich) {
+      var g = [];
+      [14, 16, 18, 20, 22, 25, 28, 32].forEach(function (p) {
+        for (var n = 2; n < 12; n++) if (aThanh(n, p) >= dich) { g.push([n, p, aThanh(n, p)]); break; }
+      });
+      return g;
+    }
+    var goiY = goi(canhBao && asK != null ? asK : asReq), goiYNen = canhBao && asP != null ? goi(asP) : [];
 
     // khoảng hở thông thủy lớp 1 (bổ sung so với PM5, chỉ để tham khảo)
     var n1 = Math.max(0, Math.floor(pf(o.n1, 0))), n2 = Math.max(0, Math.floor(pf(o.n2, 0))), nL1 = n1 + n2;
@@ -86,9 +110,11 @@
       aL1: aL1, aL2: aL2, asBt: asBt, aEq: aEq, h0: h0, asMin: asMin, asReq: asReq, am: am, xi: xi, zeta: 1 - xi / 2,
       mf: mf, caseT: caseT, canhBao: canhBao, okUon: okUon, mu: mu, duong: duong,
       asw: asw, qsw: qsw, c0: c0, c: cc, Qb: Qb, Vs: Vs, Qcap: Qcap, Qbmin: Qbmin, Qusc: Qusc, okCat: okCat, nenChinh: nenChinh, cat: cat,
+      rsc: rsc, aP: aP, asNen: asNen, asP: asP, asK: asK, okKep: okKep, kepLoi: kepLoi, goiYNen: goiYNen,
       goiY: goiY, hoL1: hoL1, hoMin: Math.max(25, ph1), ph1: ph1, ph2: ph2
     };
-    r.ok = okUon && okCat && nenChinh;
+    r.okThep = canhBao ? okKep : okUon;
+    r.ok = r.okThep && okCat && nenChinh;
     return r;
   }
   window.DAMBT = { CONC: CONC, STEEL: STEEL, DAI: DAI, PHI: PHI, PHI_DAI: PHI_DAI, tinh: tinh, aThanh: aThanh };

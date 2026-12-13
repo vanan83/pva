@@ -507,7 +507,7 @@ h4.tieu:first-child{margin-top:0}
   .lop select{grid-area:vl}.lop .o:nth-of-type(1){grid-area:d}.lop .o:nth-of-type(2){grid-area:n}.lop .lop-kq{grid-area:kq}.lop .xoa-lop{grid-area:x}
   .tt-b.ht td.nho{min-width:0}
   .tt-b.ht th,.tt-b.ht td{padding:7px 4px}
-  .bang.tra.tt-b td:first-child,.bang.tra.tt-b th:first-child,.bang.tra.gh td:first-child,.bang.tra.gh th:first-child{display:table-cell}
+  .bang.tra.tt-b td:first-child,.bang.tra.tt-b th:first-child,.bang.tra.gh td:first-child,.bang.tra.gh th:first-child,.bang.tra.neo-b td:first-child,.bang.tra.neo-b th:first-child{display:table-cell}
   .bang.tra.tt-b td,.bang.tra.gh td{white-space:normal}
   .tt-tab{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
   .tt-tab .chip{white-space:nowrap}
@@ -697,3 +697,23 @@ h4.tieu:first-child{margin-top:0}
   .ho-ic .i{width:25px;height:25px}
   .ho b{font-size:11.5px}
 }
+
+/* ---------- 13.14: cốt kép ---------- */
+.td-nen{grid-template-columns:auto minmax(0,1fr) auto}
+.td-nen .td-nl{color:#1767D8}
+.td-ghi{font-size:12px;color:var(--muted)}
+.td-kep{margin-top:10px}
+@media (max-width:860px){ .td-nen{grid-template-columns:minmax(0,1fr) auto} .td-nen .td-nl{grid-column:1/-1} }
+/* dòng kết luận có chỉ số dưới (sub) không bị tách cột */
+.ts-ket{display:block;padding-left:40px;position:relative}
+.ts-ket>.i{position:absolute;left:14px;top:11px}
+
+/* ---------- 14.1: Neo & nối thép ---------- */
+.neo-e1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px}
+.neo-e1>span{font-size:12.5px;color:var(--muted);font-weight:600}
+.neo-b td{white-space:nowrap}
+.neo-b tbody tr{cursor:pointer}
+.neo-b td b{color:var(--navy)}
+#neoKq{cursor:copy}
+@media (max-width:860px){ .neo-b th,.neo-b td{padding-left:4px;padding-right:4px} }
+.neo-b td:first-child{font-weight:800;color:var(--navy)!important;font-size:13px!important}

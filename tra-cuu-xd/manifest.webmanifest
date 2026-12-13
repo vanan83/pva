@@ -1,7 +1,7 @@
 {
   "name": "PVA Tra cứu Xây dựng",
   "short_name": "Tra cứu XD",
-  "description": "Chọn thép dầm, sàn theo TCVN 5574:2018, bảng tra vật liệu, đổi đơn vị, nội suy",
+  "description": "Tra cứu, tính nhanh kết cấu: tính thép dầm, sàn, chọn thép theo TCVN 5574:2018, tải trọng TCVN 2737:2023, biểu đồ M, Q, bảng tra vật liệu, đổi đơn vị",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
