@@ -717,3 +717,6 @@ h4.tieu:first-child{margin-top:0}
 #neoKq{cursor:copy}
 @media (max-width:860px){ .neo-b th,.neo-b td{padding-left:4px;padding-right:4px} }
 .neo-b td:first-child{font-weight:800;color:var(--navy)!important;font-size:13px!important}
+
+/* 14.6: điện thoại bỏ "Dùng gần đây" cho gọn */
+@media (max-width:860px){ .home-gan{display:none} }
