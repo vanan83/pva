@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.13.12';
+  var VERSION = '2026.12.13.13';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -715,12 +715,14 @@
     $('trongTim').style.display = con ? 'none' : 'block';
   }
   /* ================================================================ TRANG CHỦ: ô icon theo nhóm + gần đây + tiếp tục */
+  // tên ngắn trên ô Trang chủ (tên đầy đủ vẫn ở thanh bên và tiêu đề trang)
+  var NGAN = { taitrong: 'Tải trọng', bangthep: 'Diện tích thép', vatlieu: 'Bê tông – thép', noiluc: 'Biểu đồ M,\u00a0Q' };
   function dungHome() {
     var h = '', nhom = '';
     TRANG.forEach(function (t) {
       if (t.id === 'home') return;
       if (t.nhom !== nhom) { if (nhom) h += '</div></div>'; nhom = t.nhom; h += '<div class="hn"><div class="hn-ten">' + esc(nhom) + '</div><div class="hn-luoi">'; }
-      h += '<button class="ho" data-p="' + t.id + '" style="--c:' + (MAU_IC[t.id] || '#8FB0D8') + '"><span class="ho-ic">' + ic(t.id) + '</span><b>' + esc(t.ten) + '</b><small>' + esc(t.mo) + '</small></button>';
+      h += '<button class="ho" data-p="' + t.id + '" title="' + esc(t.ten + ' — ' + t.mo) + '" style="--c:' + (MAU_IC[t.id] || '#8FB0D8') + '"><span class="ho-ic">' + ic(t.id) + '</span><b>' + esc(NGAN[t.id] || t.ten) + '</b></button>';
     });
     h += '</div></div><div class="trong" id="homeTrong" hidden>Không có mục nào khớp. Thử từ khác, ví dụ "dam", "gio", "rb".</div>';
     $('homeLuoi').innerHTML = h;
