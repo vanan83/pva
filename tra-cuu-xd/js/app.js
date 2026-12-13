@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.13.5';
+  var VERSION = '2026.12.13.6';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -22,19 +22,21 @@
     hop: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/>',
     tim: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     tinhsan: '<rect x="4.5" y="5.5" width="15" height="13" rx="1"/><path d="M4.5 5.5 2 3M8 5.5 5.5 3M11.5 5.5 9 3M15 5.5 12.5 3M19 5.5 16.5 3" stroke-width="1.2"/><path d="M7.5 9v6.5M12 9v6.5M16.5 9v6.5" stroke-dasharray="1.6 1.6"/>',
+    taitrong: '<path d="M12 3v9"/><path d="m8.5 8.5 3.5 3.5 3.5-3.5"/><path d="M3 15h18v5H3z"/><path d="M7 15v5M12 15v5M17 15v5" opacity=".5"/>',
     noiluc: '<path d="M3 5.5h18"/><path d="M5 5.5 3 8.5h4zM19 5.5l-2 3h4z" fill="currentColor" fill-opacity="1" stroke-width="1"/><path d="M3 12.5h18" opacity=".4"/><path d="M3 12.5q9 11 18 0"/>'
   };
   function ic(n, st) { return '<svg class="i" viewBox="0 0 24 24"' + (st ? ' style="' + st + '"' : '') + '>' + IC[n] + '</svg>'; }
 
   // màu icon menu (sáng trên nền xanh đậm, kiểu PVA Design Office)
-  var MAU_IC = { dam: '#FF9F43', san: '#2ED3B7', tinhsan: '#A3E635', noiluc: '#FF6B8B', bangthep: '#5BD86A', vatlieu: '#FFC83D', donvi: '#4FC3FF', noisuy: '#B18CFF' };
+  var MAU_IC = { dam: '#FF9F43', san: '#2ED3B7', tinhsan: '#A3E635', noiluc: '#FF6B8B', bangthep: '#5BD86A', vatlieu: '#FFC83D', donvi: '#4FC3FF', noisuy: '#B18CFF', taitrong: '#FF8A5B' };
   var TRANG = [
     { id: 'dam', nhom: 'Kết cấu BTCT', ten: 'Chọn thép dầm', mo: 'Tổ hợp gợi ý · kiểm cấu tạo TCVN 5574:2018 · tự ghép thanh', tu: 'thep dam to hop cot thep doc beam as cau tao' },
     { id: 'san', nhom: 'Kết cấu BTCT', ten: 'Chọn thép sàn', mo: 'Ø và bước a theo As/m · kiểm nhanh · hàm lượng μ · khối lượng thép', tu: 'thep san ban buoc a slab as/m' },
     { id: 'tinhsan', nhom: 'Kết cấu BTCT', ten: 'Tính thép sàn', mo: 'Bản kê 4 cạnh (11 sơ đồ) · bản loại dầm · M → As → Ø, a · bảng nhiều ô', tu: 'tinh san ban ke 4 canh ban loai dam alpha beta so do noi luc momen thep san rcsc tts o san' },
     { id: 'noiluc', nhom: 'Cơ học kết cấu', ten: 'Biểu đồ M, Q dầm', mo: 'Bảng tra sơ đồ dầm cơ bản · phản lực, mômen, lực cắt · cộng tác dụng nhiều tải', tu: 'noi luc bieu do momen luc cat mq dam don gian cong xon ngam khop phan luc so do' },
+    { id: 'taitrong', nhom: 'Bảng tra', ten: 'Tải trọng & tác động', mo: 'Trọng lượng vật liệu · hoạt tải · hệ số tin cậy · gió · cấp hậu quả (TCVN 2737)', tu: 'tai trong tac dong trong luong rieng vat lieu hoat tai he so tin cay vuot tai gio vung gio w0 k(z) cap hau qua tinh tai lop san 2737' },
     { id: 'bangthep', nhom: 'Bảng tra', ten: 'Diện tích cốt thép', mo: 'Diện tích theo số thanh và theo bước rải · trọng lượng kg/m', tu: 'bang tra dien tich thep thanh kg/m trong luong' },
-    { id: 'vatlieu', nhom: 'Bảng tra', ten: 'Bê tông – cốt thép', mo: 'Rb, Rbt, Eb · Rs, Rsc, Rsw, Es theo TCVN 5574:2018', tu: 'vat lieu be tong mac cap ben cot thep rb rs cb400 b20 m250' },
+    { id: 'vatlieu', nhom: 'Bảng tra', ten: 'Bê tông – cốt thép', mo: 'Rb, Rbt, Eb · Rs, Rsc, Rsw, Es, ξR, αR · độ võng, vết nứt giới hạn', tu: 'vat lieu be tong mac cap ben cot thep rb rs cb400 b20 m250 xir alphar do vong khe nut vet nut gioi han' },
     { id: 'donvi', nhom: 'Công cụ', ten: 'Đổi đơn vị', mo: 'Ứng suất, lực, tải phân bố, mômen, chiều dài, diện tích', tu: 'doi don vi quy doi mpa kn kg tan' },
     { id: 'noisuy', nhom: 'Công cụ', ten: 'Nội suy', mo: 'Nội suy tuyến tính 1 chiều và song tuyến tính 2 chiều', tu: 'noi suy tuyen tinh bang tra interpolation' }
   ];
@@ -81,7 +83,8 @@
       trang: 'dam',
       dam: { as: '', B: '250', H: '500', c: '25', vuot: '5', soThanh: {} },
       san: { as: '', h: '100', c: '15', dk: { 6: true, 8: true, 10: true, 12: true, 14: false }, buoc: b, tnD: '8', tnA: '150' },
-      dv: { nhom: 0, gt: '1', tu: 'MPa', sang: 'kN/m2' }, vlDv: 'MPa',
+      dv: { nhom: 0, gt: '1', tu: 'MPa', sang: 'kN/m2' }, vlDv: 'MPa', gh: { L: '6', thap: false },
+      tt: { tab: 'vl', ht: '', gio: { vung: 'II-B', dh: 'B', z: '10', c: '0.8' }, lop: [{ vl: 6, d: '10', n: '1.1' }, { vl: 8, d: '30', n: '1.3' }, { vl: 0, d: '100', n: '1.1' }, { vl: 8, d: '15', n: '1.3' }] },
       ts: { ten: 'S1', l1: '3.6', l2: '7', h: '100', c: '20', be: 'B25', le8: 'CB240-T', gt8: 'CB300-V', g: '4.162', p: '2.6', sd: 9, sdDam: 1, tuDong: true, laDam: false, chon: {}, bang: [] },
       ns1: {}, ns2: {}, bt: { as: '', asS: '' },
       nl: { goi: 'kk', L: '6', tai: [{ loai: 'q', q1: '20', q2: '20', x1: '0', x2: '6' }], mau: 'KK_q', loc: 'all', x: '' }
@@ -497,7 +500,6 @@
     return String(+x.toPrecision(4));
   }
   function dungVatLieu() {
-    noi('vlTim', { v: '' }, 'v', veVatLieu);
     ['vlDv1', 'vlDv2'].forEach(function (id) {
       $(id).innerHTML = '<span class="nhan-dv">Đơn vị</span>' + VL_DV.map(function (d) { return '<button class="chip" data-dv="' + d[0] + '">' + d[2] + '</button>'; }).join('');
       $(id).onclick = function (e) { var c = e.target.closest('[data-dv]'); if (!c) return; S.vlDv = c.dataset.dv; luu(); veVatLieu(); };
@@ -512,24 +514,26 @@
       var r = e.target.closest('tr[data-i]'); if (!r) return;
       var x = L.COT_THEP[+r.dataset.i];
       var u = ' ' + vlHs()[2];
-      chep(x[0] + ': Rs = ' + vlSo(x[1]) + u + ', Rsc = ' + vlSo(x[2]) + u + ', Rsw = ' + vlSo(x[3]) + u + ', Es = ' + vlSo(x[4]) + u, x[0]);
+      chep(x[0] + ': Rs = ' + vlSo(x[1]) + u + ', Rsc = ' + vlSo(x[2]) + u + ', Rsw = ' + vlSo(x[3]) + u + ', Es = ' + vlSo(x[4]) + u + ', ξR = ' + xiR(x).toFixed(3) + ', αR = ' + (xiR(x) * (1 - xiR(x) / 2)).toFixed(3), x[0]);
     });
     veVatLieu();
   }
   function veVatLieu() {
-    var q = boDau($('vlTim').value.trim()).replace(/\s/g, '');
-    function khop(x) { return q && (boDau(x[0]).indexOf(q) >= 0 || boDau(x[1]).indexOf(q) >= 0); }
+    var q = '';
+    function khop() { return false; }
     var u = vlHs()[2], mpa = S.vlDv === 'MPa';
     ['vlDv1', 'vlDv2'].forEach(function (id) { [].forEach.call($(id).querySelectorAll('.chip'), function (c) { c.classList.toggle('on', c.dataset.dv === vlHs()[0]); }); });
     $('bangBT').innerHTML = '<thead><tr><th>STT</th><th>Cấp bền</th><th>Mác</th><th>Rb<br><small>' + u + '</small></th><th>Rbt<br><small>' + u + '</small></th><th>Eb<br><small>' + u + '</small></th></tr></thead><tbody>' +
       L.BE_TONG.map(function (x, i) {
         return '<tr data-i="' + i + '" style="cursor:pointer" class="' + (khop(x) ? 'sang' : '') + '"><td>' + (i + 1) + '</td><td class="ten">' + x[0] + '</td><td>' + x[1] + '</td><td class="num">' + vlSo(x[2]) + '</td><td class="num">' + (mpa ? x[3].toFixed(2).replace(/0$/, '') : vlSo(x[3])) + '</td><td class="num">' + vlSo(x[4]) + '</td></tr>';
       }).join('') + '</tbody>';
-    $('bangCT').innerHTML = '<thead><tr><th>STT</th><th>Loại thép</th><th>Rs<br><small>' + u + '</small></th><th>Rsc<br><small>' + u + '</small></th><th>Rsw<br><small>' + u + '</small></th><th>Es<br><small>' + u + '</small></th></tr></thead><tbody>' +
+    $('bangCT').innerHTML = '<thead><tr><th>STT</th><th>Loại thép</th><th>Rs<br><small>' + u + '</small></th><th>Rsc<br><small>' + u + '</small></th><th>Rsw<br><small>' + u + '</small></th><th>Es<br><small>' + u + '</small></th><th>ξ<sub>R</sub></th><th>α<sub>R</sub></th></tr></thead><tbody>' +
       L.COT_THEP.map(function (x, i) {
-        return '<tr data-i="' + i + '" style="cursor:pointer" class="' + (q && boDau(x[0]).indexOf(q) >= 0 ? 'sang' : '') + '"><td>' + (i + 1) + '</td><td class="ten">' + x[0] + '</td><td class="num">' + vlSo(x[1]) + '</td><td class="num">' + vlSo(x[2]) + '</td><td class="num">' + vlSo(x[3]) + '</td><td class="num">' + vlSo(x[4]) + '</td></tr>';
+        return '<tr data-i="' + i + '" style="cursor:pointer" class="' + (q && boDau(x[0]).indexOf(q) >= 0 ? 'sang' : '') + '"><td>' + (i + 1) + '</td><td class="ten">' + x[0] + '</td><td class="num">' + vlSo(x[1]) + '</td><td class="num">' + vlSo(x[2]) + '</td><td class="num">' + vlSo(x[3]) + '</td><td class="num">' + vlSo(x[4]) + '</td><td class="num r">' + xiR(x).toFixed(3) + '</td><td class="num r">' + (xiR(x) * (1 - xiR(x) / 2)).toFixed(3) + '</td></tr>';
       }).join('') + '</tbody>';
   }
+  // TCVN 5574:2018: ξR = 0,8 / (1 + εs,el / εb2), εs,el = Rs/Es, εb2 = 0,0035; αR = ξR(1 − ξR/2)
+  function xiR(x) { return 0.8 / (1 + x[1] / x[4] / 0.0035); }
 
   /* ================================================================ BẢNG DIỆN TÍCH THÉP */
   var BT_D = L.DK_O.concat([36]), BT_N = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -721,6 +725,7 @@
     else if (t.id === 'vatlieu') bao('Bấm một dòng để sao chép thông số.');
     else if (t.id === 'noiluc' && trangNL) trangNL.ve();
     else if (t.id === 'tinhsan' && trangTS) trangTS.ve();
+    else if (t.id === 'taitrong' && trangTT) trangTT.ve();
   }
 
   /* ================================================================ LƯU / MỞ tệp .chon (cùng định dạng ChonThep) */
@@ -802,16 +807,22 @@
     '<li>Bảng ②: chọn liên kết, nhịp L (m), thêm/bớt tải P (kN), q (kN/m — q₁ ≠ q₂ là tải hình thang/tam giác), M (kN·m). Nhiều tải được cộng tác dụng; sơ đồ siêu tĩnh tính theo phương pháp lực, EI không đổi.</li>' +
     '<li>Quy ước: P, q hướng xuống là dương; M tập trung quay theo chiều kim đồng hồ là dương. Biểu đồ M vẽ về phía thớ căng, Q dương vẽ phía trên. Rê chuột / chạm lên hình hoặc nhập x để tra Q, M tại điểm bất kỳ.</li></ul>' +
     '<h3>' + ic('bangthep') + 'Bảng tra</h3><ul><li>Diện tích cốt thép: nhập As để tô màu ô đầu tiên đạt yêu cầu trên mỗi hàng. Bấm ô để sao chép.</li>' +
-    '<li>Bê tông – cốt thép: Rb, Rbt, Eb, Rs, Rsc, Rsw, Es theo TCVN 5574:2018; gõ B20 hoặc M250 để tìm. Nút <b>Đơn vị</b> đổi cả bảng sang kN/m², T/m² hoặc kG/cm² (1 T = 9,80665 kN).</li></ul>' +
+    '<li>Bê tông – cốt thép: Rb, Rbt, Eb, Rs, Rsc, Rsw, Es theo TCVN 5574:2018; ξ<sub>R</sub>, α<sub>R</sub> tính theo công thức TCVN 5574:2018 (bê tông nặng, ε<sub>b2</sub> = 0,0035). Bảng ③: độ võng và bề rộng vết nứt giới hạn, nhập nhịp để tính f<sub>u</sub>. Nút <b>Đơn vị</b> đổi cả bảng sang kN/m², T/m² hoặc kG/cm² (1 T = 9,80665 kN).</li></ul>' +
+    '<h3>' + ic('taitrong') + 'Tải trọng &amp; tác động</h3><ul>' +
+    '<li>Trọng lượng vật liệu: bảng γ, γ<sub>f</sub> và ô tính tĩnh tải các lớp sàn (chọn vật liệu, nhập chiều dày) → nút đưa g<sup>tt</sup> sang Tính thép sàn.</li>' +
+    '<li>Hoạt tải TCVN 2737:1995: bấm một dòng để chọn, nút đưa p<sup>tt</sup> sang Tính thép sàn. Gió: W<sub>0</sub> theo vùng, k(z) nội suy, W = W<sub>0</sub>·k·c. Có bảng hệ số tin cậy, hệ số tổ hợp, cấp hậu quả.</li>' +
+    '<li>Số liệu tiêu chuẩn để tra nhanh — khi lập hồ sơ hãy đối chiếu với bản tiêu chuẩn đang áp dụng.</li></ul>' +
     '<h3>' + ic('donvi') + 'Công cụ</h3><ul><li>Đổi đơn vị: chọn nhóm (ứng suất, lực, tải phân bố, mômen…), kết quả quy ra mọi đơn vị cùng nhóm. kG = kilogam-lực, T = tấn-lực (g = 9,80665).</li>' +
     '<li>Nội suy 1 chiều có đồ thị kiểm tra; nội suy 2 chiều song tuyến tính theo 4 góc bảng tra.</li></ul>';
 
-  var trangNL = null, trangTS = null;
+  var trangNL = null, trangTS = null, trangTT = null;
   /* ================================================================ KHỞI ĐỘNG */
   function khoiDong() {
     $('phienBan').textContent = 'Phiên bản ' + VERSION;
     $('verChan').textContent = 'Phạm Văn An · 0848 355 888 · v' + VERSION;
     dungNav(); dungDam(); dungSan(); dungVatLieu(); dungBangThep(); dungDonVi(); dungNoiSuy(); dungTep();
+    var api = { S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu, moTrang: function (id) { moTrang(id); } };
+    if (window.TRA_TT) { window.TRA_TT.dungGioiHan(api); trangTT = window.TRA_TT.dungTaiTrong(api); }
     if (window.dungTinhSan) trangTS = window.dungTinhSan({ S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
     if (window.dungNoiLuc) trangNL = window.dungNoiLuc({ S: S, so: so, esc: esc, ic: ic, kt: kt, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
     $('ndHD').innerHTML = HD;

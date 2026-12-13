@@ -200,6 +200,10 @@
     };
 
     tinh();
-    return { ve: tinh };
+    return { ve: function () {
+      $('tsTen').value = T.ten || '';
+      O.forEach(function (p) { if ($(p[0]).value !== String(T[p[1]])) { $(p[0]).value = T[p[1]]; A.danhDau($(p[0])); } });
+      tinh();
+    } };
   };
 })();

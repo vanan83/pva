@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026.12.13.5">
+<link rel="stylesheet" href="styles.css?v=2026.12.13.6">
 </head>
 <body>
 <div id="app">
@@ -260,7 +260,7 @@
           <div class="the">
             <h3><span class="so"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></span>Bê tông <small>TCVN 5574:2018 · bấm dòng để sao chép</small></h3>
             <div class="than">
-              <div class="loc-vl"><div class="o"><label for="vlTim">Tìm cấp bền / mác</label><input id="vlTim" placeholder="vd. B20, M250" style="width:170px;text-align:left"></div><div class="chips dv-vl" id="vlDv1"></div></div>
+              <div class="loc-vl"><div class="chips dv-vl" id="vlDv1"></div></div>
               <div class="khung-bang"><table class="bang tra" id="bangBT"></table></div>
               <div class="ghi luc"><h4><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>Ký hiệu bê tông</h4>
                 <b>Rb</b> cường độ chịu nén tính toán của bê tông<br>
@@ -279,6 +279,26 @@
                 <b>Rsw</b> cường độ chịu kéo tính toán của cốt thép ngang (cốt đai)<br>
                 <b>Es</b> mô đun đàn hồi của cốt thép</div>
             </div>
+          </div>
+          <div class="the gh-the">
+            <h3><span class="so">3</span>Độ võng &amp; bề rộng vết nứt giới hạn</h3>
+            <div class="than">
+              <div class="nhap"><div class="o"><label for="ghL">Nhịp l (m)</label><input id="ghL" inputmode="decimal"></div>
+                <label class="chk-o" style="padding-bottom:10px"><input type="checkbox" id="ghThap"> Phòng cao ≤ 6 m</label></div>
+              <div id="ghKq" style="margin-top:12px"></div>
+              <div id="ghBang"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================== TẢI TRỌNG & TÁC ĐỘNG -->
+      <section class="page" id="p-taitrong">
+        <div class="the">
+          <h3><span class="so">1</span>Tải trọng &amp; tác động <small>TCVN 2737 · bấm dòng để sao chép / chọn</small></h3>
+          <div class="than">
+            <div class="chips tt-tab" id="ttTab"></div>
+            <div id="ttNoi" style="margin-top:14px"></div>
           </div>
         </div>
       </section>
@@ -382,11 +402,12 @@
 </div>
 <div id="toast"></div>
 
-<script src="js/loi.js?v=2026.12.13.5"></script>
-<script src="js/noiluc.js?v=2026.12.13.5"></script>
-<script src="js/trang_noiluc.js?v=2026.12.13.5"></script>
-<script src="js/san.js?v=2026.12.13.5"></script>
-<script src="js/trang_san.js?v=2026.12.13.5"></script>
-<script src="js/app.js?v=2026.12.13.5"></script>
+<script src="js/loi.js?v=2026.12.13.6"></script>
+<script src="js/noiluc.js?v=2026.12.13.6"></script>
+<script src="js/trang_noiluc.js?v=2026.12.13.6"></script>
+<script src="js/san.js?v=2026.12.13.6"></script>
+<script src="js/trang_san.js?v=2026.12.13.6"></script>
+<script src="js/taitrong.js?v=2026.12.13.6"></script>
+<script src="js/app.js?v=2026.12.13.6"></script>
 </body>
 </html>
