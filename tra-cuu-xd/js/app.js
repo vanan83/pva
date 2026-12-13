@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.14.4';
+  var VERSION = '2026.12.14.5';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -39,13 +39,13 @@
     { id: 'san', nhom: 'Kết cấu BTCT', ten: 'Chọn thép sàn', mo: 'Ø và bước a theo As/m · kiểm nhanh · hàm lượng μ · khối lượng thép', tu: 'thep san ban buoc a slab as/m' },
     { id: 'tinhsan', nhom: 'Kết cấu BTCT', ten: 'Tính thép sàn', mo: 'Bản kê 4 cạnh (11 sơ đồ) · bản loại dầm · M → As → Ø, a · bảng nhiều ô', tu: 'tinh san ban ke 4 canh ban loai dam alpha beta so do noi luc momen thep san rcsc tts o san' },
     { id: 'tinhdam', nhom: 'Kết cấu BTCT', ten: 'Tính thép dầm', mo: 'Chữ nhật, chữ T · M → As, gợi ý thép · kiểm tra cắt cốt đai · bảng nhiều dầm', tu: 'tinh thep dam uon cat cot dai chu t chu nhat alpha m xi as yeu cau qb qsw rcbc kiem tra dam btct' },
-    { id: 'noiluc', nhom: 'Cơ học kết cấu', ten: 'Biểu đồ M, Q dầm', mo: 'Bảng tra sơ đồ dầm cơ bản · phản lực, mômen, lực cắt · cộng tác dụng nhiều tải', tu: 'noi luc bieu do momen luc cat mq dam don gian cong xon ngam khop phan luc so do' },
     { id: 'taitrong', nhom: 'Bảng tra', ten: 'Tải trọng & tác động', mo: 'Trọng lượng vật liệu · hoạt tải · hệ số tin cậy · gió · cấp hậu quả (TCVN 2737:2023)', tu: 'tai trong tac dong trong luong rieng vat lieu hoat tai he so tin cay vuot tai gio vung gio w0 k(z) cap hau qua tinh tai lop san 2737' },
     { id: 'bangthep', nhom: 'Bảng tra', ten: 'Diện tích cốt thép', mo: 'Diện tích theo số thanh và theo bước rải · trọng lượng kg/m', tu: 'bang tra dien tich thep thanh kg/m trong luong' },
     { id: 'vatlieu', nhom: 'Bảng tra', ten: 'Bê tông – cốt thép', mo: 'Rb, Rbt, Eb · Rs, Rsc, Rsw, Es, ξR, αR · độ võng, vết nứt giới hạn', tu: 'vat lieu be tong mac cap ben cot thep rb rs cb400 b20 m250 xir alphar do vong khe nut vet nut gioi han' },
     { id: 'neo', nhom: 'Bảng tra', ten: 'Neo & nối thép', mo: 'Chiều dài neo, nối chồng theo TCVN 5574:2018 · bảng tra theo Ø · lớp bảo vệ, khoảng hở', tu: 'neo noi chong thep chieu dai neo l0an llap lan cau tao lop bao ve khoang ho bang 19 10.3.5 10.3.6' },
     { id: 'donvi', nhom: 'Công cụ', ten: 'Đổi đơn vị', mo: 'Ứng suất, lực, tải phân bố, mômen, chiều dài, diện tích', tu: 'doi don vi quy doi mpa kn kg tan' },
-    { id: 'noisuy', nhom: 'Công cụ', ten: 'Nội suy', mo: 'Nội suy tuyến tính 1 chiều và song tuyến tính 2 chiều', tu: 'noi suy tuyen tinh bang tra interpolation' }
+    { id: 'noisuy', nhom: 'Công cụ', ten: 'Nội suy', mo: 'Nội suy tuyến tính 1 chiều và song tuyến tính 2 chiều', tu: 'noi suy tuyen tinh bang tra interpolation' },
+    { id: 'noiluc', nhom: 'Công cụ', ten: 'Biểu đồ M, Q dầm', mo: 'Bảng tra sơ đồ dầm cơ bản · phản lực, mômen, lực cắt · cộng tác dụng nhiều tải', tu: 'noi luc bieu do momen luc cat mq dam don gian cong xon ngam khop phan luc so do' }
   ];
 
   /* ---------------------------------------------------------------- tiện ích */
