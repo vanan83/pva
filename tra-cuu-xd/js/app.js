@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.14.8';
+  var VERSION = '2026.12.14.9';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -727,26 +727,29 @@
       if (t.nhom !== nhom) { if (nhom) h += '</div></div>'; nhom = t.nhom; h += '<div class="hn"><div class="hn-ten">' + esc(nhom) + '</div><div class="hn-luoi">'; }
       h += '<button class="ho" data-p="' + t.id + '" title="' + esc(t.ten + ' — ' + t.mo) + '" style="--c:' + (MAU_IC[t.id] || '#8FB0D8') + '"><span class="ho-ic">' + ic(t.id) + '</span><b>' + esc(NGAN[t.id] || t.ten) + '</b></button>';
     });
+    // ô "Cài app" lấp chỗ trống hàng Công cụ — chỉ hiện trên điện thoại, chưa cài
+    h += '<button class="ho ho-cai" id="hoCai" title="Cách cài thành ứng dụng" style="--c:#F472B6"><span class="ho-ic"><svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M12 7v7.5M9 11.5l3 3 3-3M10.5 18.5h3"/></svg></span><b>Cài app</b></button>';
     h += '</div></div><div class="trong" id="homeTrong" hidden>Không có mục nào khớp. Thử từ khác, ví dụ "dam", "gio", "rb".</div>';
     $('homeLuoi').innerHTML = h;
-    $('homeLuoi').onclick = function (e) { var b = e.target.closest('.ho'); if (b) moTrang(b.dataset.p); };
+    $('homeLuoi').onclick = function (e) { var b = e.target.closest('.ho'); if (!b) return; if (b.id === 'hoCai') { $('hopHD').classList.add('on'); $('ndHD').scrollTop = 0; } else moTrang(b.dataset.p); };
     $('homeTim').addEventListener('input', locHome);
     $('homeTim').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { var b = $('homeLuoi').querySelector('.ho:not([hidden])'); if (b) { this.value = ''; locHome(); this.blur(); moTrang(b.dataset.p); } }
+      if (e.key === 'Enter') { var b = $('homeLuoi').querySelector('.ho[data-p]:not([hidden])'); if (b) { this.value = ''; locHome(); this.blur(); moTrang(b.dataset.p); } }
       if (e.key === 'Escape') { this.value = ''; locHome(); }
     });
     $('homeGan').onclick = function (e) { var b = e.target.closest('[data-p]'); if (b) moTrang(b.dataset.p); };
     $('homeCaiNut').onclick = function () { $('hopHD').classList.add('on'); $('ndHD').scrollTop = 0; };
-    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) $('homeCai').hidden = true;
+    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) { $('homeCai').hidden = true; $('hoCai').classList.add('da-cai'); }
   }
   function locHome() {
     var q = boDau($('homeTim').value.trim()), con = 0;
-    $('homeLuoi').querySelectorAll('.ho').forEach(function (b) {
+    $('hoCai').hidden = !!q;
+    $('homeLuoi').querySelectorAll('.ho[data-p]').forEach(function (b) {
       var t = TRANG.filter(function (x) { return x.id === b.dataset.p; })[0];
       var ok = !q || q.split(/\s+/).every(function (w) { return boDau(t.ten + ' ' + t.mo + ' ' + t.tu + ' ' + t.nhom).indexOf(w) >= 0; });
       b.hidden = !ok; if (ok) con++;
     });
-    $('homeLuoi').querySelectorAll('.hn').forEach(function (n) { n.hidden = !n.querySelector('.ho:not([hidden])'); });
+    $('homeLuoi').querySelectorAll('.hn').forEach(function (n) { n.hidden = !n.querySelector('.ho[data-p]:not([hidden])'); });
     $('homeTrong').hidden = con > 0;
   }
   function veHome() {

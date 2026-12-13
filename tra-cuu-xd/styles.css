@@ -730,3 +730,11 @@ h4.tieu:first-child{margin-top:0}
   .top .btn.nut-home .i{width:22px;height:22px;stroke-width:2.4}
 }
 @media screen{html,body{overflow:hidden}}
+
+/* 14.9: điện thoại — ô "Cài app" ở chỗ trống hàng Công cụ, bỏ thẻ Cài thành ứng dụng to */
+.ho-cai{display:none}
+@media (max-width:860px){
+  .ho-cai{display:flex}
+  .ho-cai.da-cai,.ho-cai[hidden]{display:none}
+  .home-cai{display:none}
+}
