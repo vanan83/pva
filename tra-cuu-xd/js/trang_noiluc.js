@@ -385,7 +385,16 @@
     // ---------- sự kiện
     veLoc(); veGoiChon(); veTai();
     $('nlLoc').onclick = function (e) { var c = e.target.closest('.chip'); if (!c) return; S.nl.loc = c.dataset.l; A.luu(); veLoc(); veMau(); };
-    $('nlMau').onclick = function (e) { var b = e.target.closest('.mtile'); if (b) napMau(b.dataset.m); };
+    $('nlMau').onclick = function (e) {
+      var b = e.target.closest('.mtile'); if (!b) return;
+      napMau(b.dataset.m);
+      // điện thoại: biểu đồ nằm xa bên dưới → tự cuộn tới để thấy ngay kết quả
+      if (window.innerWidth < 860) {
+        var the = $('nlVe').closest('.the');
+        setTimeout(function () { try { the.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { the.scrollIntoView(true); } }, 60);
+        A.toast('Đã nạp: ' + (b.title || ''));
+      }
+    };
     $('nlGoi').onclick = function (e) { var b = e.target.closest('.goi-btn'); if (!b) return; S.nl.goi = b.dataset.g; A.luu(); veGoiChon(); tinh(); };
     var Lcu = so(S.nl.L);
     A.noi('nlL', S.nl, 'L', function () {

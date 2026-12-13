@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2026.12.13.4">
+<link rel="stylesheet" href="styles.css?v=2026.12.13.5">
 </head>
 <body>
 <div id="app">
@@ -160,6 +160,61 @@
         </div>
       </section>
 
+      <!-- ======================================== TÍNH THÉP SÀN (bản kê 4 cạnh / bản loại dầm) -->
+      <section class="page" id="p-tinhsan">
+        <div class="luoi ts-luoi">
+          <div class="cot">
+            <div class="the">
+              <h3><span class="so">1</span>Ô sàn &amp; tải trọng <small>tải tính toán kN/m²</small></h3>
+              <div class="than">
+                <div class="nhap ts-nhap">
+                  <div class="o"><label for="tsTen">Tên ô</label><input id="tsTen" autocomplete="off"></div>
+                  <div class="o"><label for="tsL1">l₁ ngắn (m)</label><input id="tsL1" inputmode="decimal"></div>
+                  <div class="o"><label for="tsL2">l₂ dài (m)</label><input id="tsL2" inputmode="decimal"></div>
+                  <div class="o"><label for="tsH">h (mm)</label><input id="tsH" inputmode="decimal"></div>
+                  <div class="o"><label for="tsC">c (mm)</label><input id="tsC" inputmode="decimal"></div>
+                  <div class="o"><label for="tsG">Tĩnh tải gᵗᵗ</label><input id="tsG" inputmode="decimal"></div>
+                  <div class="o"><label for="tsP">Hoạt tải pᵗᵗ</label><input id="tsP" inputmode="decimal"></div>
+                </div>
+                <div class="nhap ts-vl" style="margin-top:12px">
+                  <div class="o"><label for="tsBe">Bê tông</label><select id="tsBe"></select></div>
+                  <div class="o"><label for="tsLe8">Thép Ø ≤ 8</label><select id="tsLe8"></select></div>
+                  <div class="o"><label for="tsGt8">Thép Ø &gt; 8</label><select id="tsGt8"></select></div>
+                </div>
+              </div>
+            </div>
+            <div class="the">
+              <h3><span class="so">2</span>Sơ đồ liên kết</h3>
+              <div class="than">
+                <div class="ts-loai" id="tsLoai"></div>
+                <div class="ts-tiso" id="tsTiSo"></div>
+                <div id="tsSoDo"></div>
+                <div class="goi">Cạnh đứng = l₁ (ngắn), cạnh ngang = l₂ (dài) · gạch xiên = ngàm · nét đứt = khớp (kê) · không vẽ = tự do.</div>
+              </div>
+            </div>
+          </div>
+          <div class="cot dinh">
+            <div class="the">
+              <h3><span class="so">3</span>Nội lực &amp; cốt thép <small>dải rộng 1 m · TCVN 5574:2018</small></h3>
+              <div class="than">
+                <div class="ts-hinh" id="tsHinh"></div>
+                <div id="tsKq"></div>
+              </div>
+            </div>
+            <div class="the">
+              <h3><span class="so">4</span>Bảng ô sàn <small id="tsSoO"></small></h3>
+              <div class="than">
+                <div class="hang-nut" style="margin-top:0">
+                  <button class="btn pri" id="tsThem"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm vào bảng</button>
+                  <button class="btn" id="tsChepBang"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Chép bảng (Excel)</button>
+                </div>
+                <div id="tsBang" style="margin-top:12px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ======================================== BIỂU ĐỒ M, Q DẦM -->
       <section class="page" id="p-noiluc">
         <div class="luoi nl-luoi">
@@ -205,7 +260,7 @@
           <div class="the">
             <h3><span class="so"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></span>Bê tông <small>TCVN 5574:2018 · bấm dòng để sao chép</small></h3>
             <div class="than">
-              <div class="loc-vl"><div class="o"><label for="vlTim">Tìm cấp bền / mác</label><input id="vlTim" placeholder="vd. B20, M250" style="width:170px;text-align:left"></div></div>
+              <div class="loc-vl"><div class="o"><label for="vlTim">Tìm cấp bền / mác</label><input id="vlTim" placeholder="vd. B20, M250" style="width:170px;text-align:left"></div><div class="chips dv-vl" id="vlDv1"></div></div>
               <div class="khung-bang"><table class="bang tra" id="bangBT"></table></div>
               <div class="ghi luc"><h4><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>Ký hiệu bê tông</h4>
                 <b>Rb</b> cường độ chịu nén tính toán của bê tông<br>
@@ -216,6 +271,7 @@
           <div class="the">
             <h3><span class="so"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><circle cx="12" cy="12" r="8"/><path d="M5 8.5l14 7M5 15.5l14-7"/></svg></span>Cốt thép <small>bấm dòng để sao chép</small></h3>
             <div class="than">
+              <div class="loc-vl"><div class="chips dv-vl" id="vlDv2"></div></div>
               <div class="khung-bang"><table class="bang tra" id="bangCT"></table></div>
               <div class="ghi xanh"><h4><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>Ký hiệu cốt thép</h4>
                 <b>Rs</b> cường độ chịu kéo tính toán của cốt thép<br>
@@ -326,9 +382,11 @@
 </div>
 <div id="toast"></div>
 
-<script src="js/loi.js?v=2026.12.13.4"></script>
-<script src="js/noiluc.js?v=2026.12.13.4"></script>
-<script src="js/trang_noiluc.js?v=2026.12.13.4"></script>
-<script src="js/app.js?v=2026.12.13.4"></script>
+<script src="js/loi.js?v=2026.12.13.5"></script>
+<script src="js/noiluc.js?v=2026.12.13.5"></script>
+<script src="js/trang_noiluc.js?v=2026.12.13.5"></script>
+<script src="js/san.js?v=2026.12.13.5"></script>
+<script src="js/trang_san.js?v=2026.12.13.5"></script>
+<script src="js/app.js?v=2026.12.13.5"></script>
 </body>
 </html>
