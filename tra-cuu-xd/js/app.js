@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.13.9';
+  var VERSION = '2026.12.13.10';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -22,6 +22,8 @@
     hop: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/>',
     tim: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     tinhsan: '<rect x="4.5" y="5.5" width="15" height="13" rx="1"/><path d="M4.5 5.5 2 3M8 5.5 5.5 3M11.5 5.5 9 3M15 5.5 12.5 3M19 5.5 16.5 3" stroke-width="1.2"/><path d="M7.5 9v6.5M12 9v6.5M16.5 9v6.5" stroke-dasharray="1.6 1.6"/>',
+    mui: '<path d="m9.5 6 6 6-6 6"/>',
+    home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
     tinhdam: '<path d="M2.5 8h19v4.5h-19z"/><path d="M4.5 4.5v3.5M8 3v5M11.5 4v4M15 3v5M18.5 4.5v3.5" stroke-width="1.2"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="12" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/><path d="M3.5 14.5h17v6h-17z" opacity=".55"/>',
     taitrong: '<path d="M12 3v9"/><path d="m8.5 8.5 3.5 3.5 3.5-3.5"/><path d="M3 15h18v5H3z"/><path d="M7 15v5M12 15v5M17 15v5" opacity=".5"/>',
     noiluc: '<path d="M3 5.5h18"/><path d="M5 5.5 3 8.5h4zM19 5.5l-2 3h4z" fill="currentColor" fill-opacity="1" stroke-width="1"/><path d="M3 12.5h18" opacity=".4"/><path d="M3 12.5q9 11 18 0"/>'
@@ -29,8 +31,9 @@
   function ic(n, st) { return '<svg class="i" viewBox="0 0 24 24"' + (st ? ' style="' + st + '"' : '') + '>' + IC[n] + '</svg>'; }
 
   // màu icon menu (sáng trên nền xanh đậm, kiểu PVA Design Office)
-  var MAU_IC = { dam: '#FF9F43', san: '#2ED3B7', tinhsan: '#A3E635', tinhdam: '#FFD166', noiluc: '#FF6B8B', bangthep: '#5BD86A', vatlieu: '#FFC83D', donvi: '#4FC3FF', noisuy: '#B18CFF', taitrong: '#FF8A5B' };
+  var MAU_IC = { home: '#7FD3FF', dam: '#FF9F43', san: '#2ED3B7', tinhsan: '#A3E635', tinhdam: '#FFD166', noiluc: '#FF6B8B', bangthep: '#5BD86A', vatlieu: '#FFC83D', donvi: '#4FC3FF', noisuy: '#B18CFF', taitrong: '#FF8A5B' };
   var TRANG = [
+    { id: 'home', nhom: '', ten: 'Trang chủ', mo: 'Chọn mục tra cứu, tính toán · mục dùng gần đây · tiếp tục dầm, ô sàn đang tính', tu: 'trang chu home' },
     { id: 'dam', nhom: 'Kết cấu BTCT', ten: 'Chọn thép dầm', mo: 'Tổ hợp gợi ý · kiểm cấu tạo TCVN 5574:2018 · tự ghép thanh', tu: 'thep dam to hop cot thep doc beam as cau tao' },
     { id: 'san', nhom: 'Kết cấu BTCT', ten: 'Chọn thép sàn', mo: 'Ø và bước a theo As/m · kiểm nhanh · hàm lượng μ · khối lượng thép', tu: 'thep san ban buoc a slab as/m' },
     { id: 'tinhsan', nhom: 'Kết cấu BTCT', ten: 'Tính thép sàn', mo: 'Bản kê 4 cạnh (11 sơ đồ) · bản loại dầm · M → As → Ø, a · bảng nhiều ô', tu: 'tinh san ban ke 4 canh ban loai dam alpha beta so do noi luc momen thep san rcsc tts o san' },
@@ -82,7 +85,7 @@
   function macDinh() {
     var b = {}; L.BUOC_SAN.forEach(function (x) { b[x] = true; });
     return {
-      trang: 'dam',
+      trang: 'home', gan: [],
       dam: { as: '', B: '250', H: '500', c: '25', vuot: '5', soThanh: {} },
       san: { as: '', h: '100', c: '15', dk: { 6: true, 8: true, 10: true, 12: true, 14: false }, buoc: b, tnD: '8', tnA: '150' },
       dv: { nhom: 0, gt: '1', tu: 'MPa', sang: 'kN/m2' }, vlDv: 'MPa', gh: { L: '6', thap: false },
@@ -686,7 +689,7 @@
   function dungNav() {
     var h = '', nhom = '';
     TRANG.forEach(function (t) {
-      if (t.nhom !== nhom) { nhom = t.nhom; h += '<div class="nhom">' + nhom + '</div>'; }
+      if (t.nhom !== nhom) { nhom = t.nhom; if (nhom) h += '<div class="nhom">' + nhom + '</div>'; }
       h += '<button class="navbtn" data-p="' + t.id + '" style="--c:' + (MAU_IC[t.id] || '#8FB0D8') + '">' + ic(t.id) + '<span>' + t.ten + '</span></button>';
     });
     $('nav').innerHTML = h;
@@ -711,9 +714,63 @@
     });
     $('trongTim').style.display = con ? 'none' : 'block';
   }
+  /* ================================================================ TRANG CHỦ: ô icon theo nhóm + gần đây + tiếp tục */
+  function dungHome() {
+    var h = '', nhom = '';
+    TRANG.forEach(function (t) {
+      if (t.id === 'home') return;
+      if (t.nhom !== nhom) { if (nhom) h += '</div></div>'; nhom = t.nhom; h += '<div class="hn"><div class="hn-ten">' + esc(nhom) + '</div><div class="hn-luoi">'; }
+      h += '<button class="ho" data-p="' + t.id + '" style="--c:' + (MAU_IC[t.id] || '#8FB0D8') + '"><span class="ho-ic">' + ic(t.id) + '</span><b>' + esc(t.ten) + '</b><small>' + esc(t.mo) + '</small></button>';
+    });
+    h += '</div></div><div class="trong" id="homeTrong" hidden>Không có mục nào khớp. Thử từ khác, ví dụ "dam", "gio", "rb".</div>';
+    $('homeLuoi').innerHTML = h;
+    $('homeLuoi').onclick = function (e) { var b = e.target.closest('.ho'); if (b) moTrang(b.dataset.p); };
+    $('homeTim').addEventListener('input', locHome);
+    $('homeTim').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { var b = $('homeLuoi').querySelector('.ho:not([hidden])'); if (b) { this.value = ''; locHome(); this.blur(); moTrang(b.dataset.p); } }
+      if (e.key === 'Escape') { this.value = ''; locHome(); }
+    });
+    $('homeGan').onclick = function (e) { var b = e.target.closest('[data-p]'); if (b) moTrang(b.dataset.p); };
+    $('homeTiep').onclick = function (e) {
+      var b = e.target.closest('[data-tiep]'); if (!b) return;
+      var v = b.dataset.tiep.split(':'), ds = v[0] === 'td' ? S.td.bang : S.ts.bang, o = ds && ds[+v[1]];
+      if (!o) return;
+      o = JSON.parse(JSON.stringify(o));
+      Object.keys(o).forEach(function (k) { S[v[0]][k] = o[k]; });
+      luu(); moTrang(v[0] === 'td' ? 'tinhdam' : 'tinhsan'); toast('Đã nạp ' + o.ten);
+    };
+    $('homeCaiNut').onclick = function () { $('hopHD').classList.add('on'); $('ndHD').scrollTop = 0; };
+    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) $('homeCai').hidden = true;
+  }
+  function locHome() {
+    var q = boDau($('homeTim').value.trim()), con = 0;
+    $('homeLuoi').querySelectorAll('.ho').forEach(function (b) {
+      var t = TRANG.filter(function (x) { return x.id === b.dataset.p; })[0];
+      var ok = !q || q.split(/\s+/).every(function (w) { return boDau(t.ten + ' ' + t.mo + ' ' + t.tu + ' ' + t.nhom).indexOf(w) >= 0; });
+      b.hidden = !ok; if (ok) con++;
+    });
+    $('homeLuoi').querySelectorAll('.hn').forEach(function (n) { n.hidden = !n.querySelector('.ho:not([hidden])'); });
+    $('homeTrong').hidden = con > 0;
+  }
+  function veHome() {
+    var gan = (S.gan || []).map(function (id) { return TRANG.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    $('homeGan').innerHTML = gan.length ? gan.map(function (t) {
+      return '<button class="hg" data-p="' + t.id + '" style="--c:' + (MAU_IC[t.id] || '#8FB0D8') + '"><span class="ho-ic">' + ic(t.id) + '</span><span><b>' + esc(t.ten) + '</b><small>' + esc(t.nhom) + '</small></span>' + ic('mui') + '</button>';
+    }).join('') : '<div class="trong">Chưa mở mục nào. Bấm một ô bên cạnh để bắt đầu.</div>';
+    var tiep = [];
+    (S.td.bang || []).forEach(function (o, i) { tiep.push(['td:' + i, 'tinhdam', o.ten, 'Dầm ' + o.b + '×' + o.h + (o.tiet === 't' ? ' chữ T' : '') + ' · M = ' + o.M + ' kN·m']); });
+    (S.ts.bang || []).forEach(function (o, i) { tiep.push(['ts:' + i, 'tinhsan', o.ten, 'Ô sàn ' + o.l1 + ' × ' + o.l2 + ' m · h = ' + o.h]); });
+    tiep = tiep.slice(-6).reverse();
+    $('homeTiep').innerHTML = tiep.length ? tiep.map(function (x) {
+      return '<button class="hg" data-tiep="' + x[0] + '" style="--c:' + MAU_IC[x[1]] + '"><span class="ho-ic">' + ic(x[1]) + '</span><span><b>' + esc(x[2]) + '</b><small>' + esc(x[3]) + '</small></span>' + ic('mui') + '</button>';
+    }).join('') : '<div class="trong">Dầm, ô sàn đã <b>Thêm vào bảng</b> ở trang Tính thép dầm / Tính thép sàn sẽ hiện ở đây để mở lại nhanh.</div>';
+    bao('Bấm một ô để mở · gõ vào ô tìm để lọc nhanh.');
+  }
   function moTrang(id) {
     var t = TRANG.filter(function (x) { return x.id === id; })[0] || TRANG[0];
-    S.trang = t.id; luu();
+    S.trang = t.id;
+    if (t.id !== 'home') { S.gan = [t.id].concat((S.gan || []).filter(function (x) { return x !== t.id; })).slice(0, 5); }
+    luu();
     document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + t.id); });
     $('nav').querySelectorAll('.navbtn').forEach(function (b) { b.classList.toggle('active', b.dataset.p === t.id); });
     $('tieuDe').innerHTML = ic(t.id) + esc(t.ten);
@@ -729,6 +786,7 @@
     else if (t.id === 'noiluc' && trangNL) trangNL.ve();
     else if (t.id === 'tinhsan' && trangTS) trangTS.ve();
     else if (t.id === 'tinhdam' && trangTD) trangTD.ve();
+    else if (t.id === 'home') veHome();
     else if (t.id === 'taitrong' && trangTT) trangTT.ve();
   }
 
@@ -881,7 +939,8 @@
     }, { passive: true });
     window.addEventListener('hashchange', function () { moTrang(location.hash.slice(1)); });
     tinhDam(); tinhSan();
-    moTrang(location.hash.slice(1) || S.trang);
+    dungHome();
+    moTrang(location.hash.slice(1) || 'home');
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       // bản mới cài xong (sw.js mới giành quyền) → tải lại 1 lần để dùng ngay, khỏi phải tự làm mới
       var coSW = !!navigator.serviceWorker.controller, daTai = false;
