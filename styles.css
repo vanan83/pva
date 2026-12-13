@@ -259,6 +259,10 @@ body { overflow-x: clip; }
   .nav a { padding: 6px 8px; font-size: .82rem; }
   .theme-btn { width: 32px; height: 32px; }
 }
+/* menu 3 mục (Phần mềm · TCVN · Tra cứu XD): điện thoại bỏ biểu tượng, máy rất hẹp bỏ chữ "XD" */
+.nav i.ne, .nav i.nx { font-style: normal; }
+@media (max-width: 559px) { .nav i.ne { display: none; } .nav a { padding: 7px 9px; } }
+@media (max-width: 389px) { .nav i.nx { display: none; } .nav a { padding: 6px 8px; font-size: .86rem; } }
 
 /* ---------- quản trị TCVN (#quan-tri) ---------- */
 .contact .ver a { color: inherit; }

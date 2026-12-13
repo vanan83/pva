@@ -231,6 +231,7 @@ SITEMAP = lambda VER: f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{SITE}/</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
   <url><loc>{SITE}/phan-mem/</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
+  <url><loc>{SITE}/tra-cuu-xd/</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
   <url><loc>{URL}</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
   <url><loc>{URL}de-thi-vao-10/</loc><lastmod>{VER[:10].replace('.', '-')}</lastmod></url>
 </urlset>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PVA Tra cứu Xây dựng</title>
+<meta name="description" content="Tra cứu xây dựng: chọn thép dầm, thép sàn theo TCVN 5574:2018, biểu đồ M, Q dầm, thông số vật liệu, đổi đơn vị, nội suy, bảng diện tích cốt thép.">
+<meta name="theme-color" content="#0C3C73">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2026.12.13.3">
+</head>
+<body>
+<div id="app">
+  <!-- ============================================ THANH BÊN -->
+  <aside id="side">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB33F"/><stop offset="1" stop-color="#E5600F"/></linearGradient></defs>
+        <rect width="48" height="48" rx="12" fill="url(#lg)"/>
+        <rect x="13" y="8" width="22" height="32" rx="2.5" fill="#fff"/>
+        <rect x="16.5" y="11.5" width="15" height="25" rx="1" fill="none" stroke="#F08A24" stroke-width="1.4" stroke-dasharray="2.4 1.8"/>
+        <g fill="#1767D8"><circle cx="18.6" cy="33.6" r="2.2"/><circle cx="24" cy="33.6" r="2.2"/><circle cx="29.4" cy="33.6" r="2.2"/><circle cx="18.6" cy="14.4" r="1.6"/><circle cx="29.4" cy="14.4" r="1.6"/></g>
+      </svg>
+      <div><b>PVA Tra cứu XD</b><span>Tổng hợp tra cứu xây dựng</span></div>
+    </div>
+    <div class="tim">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="tim" type="search" placeholder="Tìm mục tra cứu…" autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </div>
+    <nav id="nav"></nav>
+    <div class="trong-tim" id="trongTim">Không có mục nào khớp.</div>
+    <div class="sidefoot">
+      <b>Phạm Văn An</b><br>
+      0848 355 888 · <a href="https://www.pva.edu.vn" target="_blank" rel="noopener">www.pva.edu.vn</a><br>
+      <span id="phienBan"></span>
+    </div>
+  </aside>
+
+  <!-- ============================================ PHẦN CHÍNH -->
+  <div id="main">
+    <header class="top">
+      <button class="btn nhe menu" id="nutMenu" title="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div style="min-width:0">
+        <h1 id="tieuDe"></h1>
+        <p id="moTa"></p>
+      </div>
+      <div class="act">
+        <button class="btn" id="nutMo" title="Mở tệp dự án .chon (đọc được tệp của phần mềm ChonThep)"><svg class="i" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5V17a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17z"/></svg><span>Mở</span></button>
+        <button class="btn" id="nutLuu" title="Lưu số liệu ra tệp .chon"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span>Lưu</span></button>
+        <button class="btn pri" id="nutHD" title="Hướng dẫn sử dụng"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/></svg><span>Hướng dẫn</span></button>
+        <input type="file" id="tepMo" accept=".chon,.json" hidden>
+      </div>
+    </header>
+
+    <main id="noi">
+
+      <!-- ======================================== CHỌN THÉP DẦM -->
+      <section class="page" id="p-dam">
+        <div class="luoi dam-luoi">
+          <div class="cot">
+            <div class="the">
+              <h3><span class="so">1</span>Diện tích thép yêu cầu &amp; tiết diện dầm</h3>
+              <div class="than">
+                <div class="nhap">
+                  <div class="o lon"><label for="dAs">As yêu cầu</label><input id="dAs" inputmode="decimal" autocomplete="off" placeholder="0.00"><span class="dv">cm²</span></div>
+                  <div class="o"><label for="dB">B (mm)</label><input id="dB" inputmode="decimal"></div>
+                  <div class="o"><label for="dH">H (mm)</label><input id="dH" inputmode="decimal"></div>
+                  <div class="o"><label for="dC" title="Lớp bê tông bảo vệ tới mặt thanh thép dọc">c – lớp BV</label><input id="dC" inputmode="decimal"></div>
+                  <div class="o"><label for="dV">Vượt ≤ (%)</label><input id="dV" inputmode="decimal"></div>
+                </div>
+                <div class="mau"><span>Tiết diện hay dùng:</span><div class="chips" id="mauTD"></div></div>
+              </div>
+            </div>
+
+            <div class="the">
+              <h3><span class="so">2</span>Tổ hợp gợi ý <small>đã lọc theo cấu tạo · bấm để xem</small></h3>
+              <div class="than">
+                <div class="dau-bang" id="dauTH" hidden><span>#</span><span>Tổ hợp</span><span>As</span><span>Vượt</span><span>Bố trí</span></div>
+                <div class="ds-th" id="dsTH"></div>
+              </div>
+            </div>
+
+            <div class="the">
+              <h3><span class="so">3</span>Tự ghép thanh <small>bấm ô: +1 thanh · nút đỏ / chuột phải: −1</small></h3>
+              <div class="than">
+                <div class="o-thep" id="oThep"></div>
+                <div class="tong-tu rong2" id="tongTu">
+                  <span class="t" id="tongTuChu">Chưa chọn thanh nào</span>
+                  <button class="btn nho" id="nutLayGY" title="Chép tổ hợp gợi ý đang xem vào bảng để sửa tiếp"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Lấy từ gợi ý</button>
+                  <button class="btn nho do" id="nutXoaTu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>Xoá</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cot dinh">
+            <div class="the">
+              <h3><span class="so">4</span>Tiết diện bố trí thép</h3>
+              <div class="than" id="xemDam"></div>
+            </div>
+            <div class="the">
+              <h3><span class="so">5</span>Điều kiện cấu tạo <small>TCVN 5574:2018</small></h3>
+              <div class="than" id="kiemDam"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================== CHỌN THÉP SÀN -->
+      <section class="page" id="p-san">
+        <div class="luoi san-luoi">
+          <div class="cot">
+            <div class="the">
+              <h3><span class="so">1</span>As yêu cầu trên 1 m bề rộng bản &amp; chiều dày sàn</h3>
+              <div class="than">
+                <div class="nhap">
+                  <div class="o lon"><label for="sAs">As yêu cầu</label><input id="sAs" inputmode="decimal" autocomplete="off" placeholder="0.00"><span class="dv">cm²/m</span></div>
+                  <div class="o"><label for="sH">h sàn (mm)</label><input id="sH" inputmode="decimal"></div>
+                  <div class="o"><label for="sC" title="Lớp bê tông bảo vệ — dùng tính h0 = h − c − Ø/2 và μ">c – lớp BV (mm)</label><input id="sC" inputmode="decimal"></div>
+                </div>
+                <div class="kiem-nhanh">
+                  <div class="tieu"><svg class="i" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Kiểm nhanh một phương án</div>
+                  <div class="o"><label for="tnD">Ø (mm)</label><select id="tnD"></select></div>
+                  <div class="o"><label for="tnA">Bước a (mm)</label><input id="tnA" inputmode="decimal"></div>
+                  <div class="kq" id="tnKq"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="the">
+              <h3><span class="so">2</span>Đường kính &amp; bước thép xét đến</h3>
+              <div class="than">
+                <div class="loc">
+                  <span>Ø</span><div class="chips" id="locD"></div>
+                  <span>a</span><div class="chips" id="locA"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="the">
+              <h3><span class="so">3</span>Phương án <small>As ≥ yêu cầu, xếp theo dư ít nhất · nháy đúp để sao chép</small></h3>
+              <div class="than">
+                <div id="bangSan"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cot dinh">
+            <div class="the">
+              <h3><span class="so">4</span>Mặt cắt dải bản rộng 1 m</h3>
+              <div class="than" id="xemSan"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================== BIỂU ĐỒ M, Q DẦM -->
+      <section class="page" id="p-noiluc">
+        <div class="luoi nl-luoi">
+          <div class="cot">
+            <div class="the">
+              <h3><span class="so">1</span>Sơ đồ tra nhanh <small>bấm để nạp vào bảng tính</small></h3>
+              <div class="than">
+                <div class="chips" id="nlLoc"></div>
+                <div class="nl-mau" id="nlMau"></div>
+              </div>
+            </div>
+            <div class="the">
+              <h3><span class="so">2</span>Liên kết &amp; tải trọng</h3>
+              <div class="than">
+                <div class="nl-goi" id="nlGoi"></div>
+                <div class="nhap" style="margin-top:14px"><div class="o"><label for="nlL">Nhịp L (m)</label><input id="nlL" inputmode="decimal"></div></div>
+                <div id="nlTai"></div>
+                <div class="hang-nut" id="nlThem">
+                  <button class="btn" data-them="P"><span class="tai-loai P nho">P</span>Lực tập trung</button>
+                  <button class="btn" data-them="q"><span class="tai-loai q nho">q</span>Tải phân bố</button>
+                  <button class="btn" data-them="M"><span class="tai-loai M nho">M</span>Mômen</button>
+                </div>
+                <div class="goi">Quy ước: P, q hướng xuống là dương · M tập trung quay theo chiều kim đồng hồ là dương · a, x tính từ đầu trái A.</div>
+              </div>
+            </div>
+          </div>
+          <div class="cot dinh">
+            <div class="the">
+              <h3><span class="so">3</span>Biểu đồ nội lực</h3>
+              <div class="than nl-ve" id="nlVe"></div>
+            </div>
+            <div class="the">
+              <h3><span class="so">4</span>Kết quả</h3>
+              <div class="than" id="nlKq"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================== VẬT LIỆU -->
+      <section class="page" id="p-vatlieu">
+        <div class="luoi vl-luoi">
+          <div class="the">
+            <h3><span class="so"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></span>Bê tông <small>TCVN 5574:2018 · bấm dòng để sao chép</small></h3>
+            <div class="than">
+              <div class="loc-vl"><div class="o"><label for="vlTim">Tìm cấp bền / mác</label><input id="vlTim" placeholder="vd. B20, M250" style="width:170px;text-align:left"></div></div>
+              <div class="khung-bang"><table class="bang tra" id="bangBT"></table></div>
+              <div class="ghi luc"><h4><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>Ký hiệu bê tông</h4>
+                <b>Rb</b> cường độ chịu nén tính toán của bê tông<br>
+                <b>Rbt</b> cường độ chịu kéo tính toán của bê tông<br>
+                <b>Eb</b> mô đun đàn hồi ban đầu của bê tông</div>
+            </div>
+          </div>
+          <div class="the">
+            <h3><span class="so"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px"><circle cx="12" cy="12" r="8"/><path d="M5 8.5l14 7M5 15.5l14-7"/></svg></span>Cốt thép <small>bấm dòng để sao chép</small></h3>
+            <div class="than">
+              <div class="khung-bang"><table class="bang tra" id="bangCT"></table></div>
+              <div class="ghi xanh"><h4><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>Ký hiệu cốt thép</h4>
+                <b>Rs</b> cường độ chịu kéo tính toán của cốt thép<br>
+                <b>Rsc</b> cường độ chịu nén tính toán của cốt thép<br>
+                <b>Rsw</b> cường độ chịu kéo tính toán của cốt thép ngang (cốt đai)<br>
+                <b>Es</b> mô đun đàn hồi của cốt thép</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================== BẢNG DIỆN TÍCH THÉP -->
+      <section class="page" id="p-bangthep">
+        <div class="luoi bt-luoi">
+          <div class="the">
+            <h3><span class="so">1</span>Diện tích cốt thép theo số thanh <small>cm² · bấm ô để sao chép</small></h3>
+            <div class="than">
+              <div class="loc-vl"><div class="o"><label for="btAs">Tô màu ô đạt As ≥ (cm²)</label><input id="btAs" inputmode="decimal" style="width:120px"></div></div>
+              <div class="khung-bang" style="max-height:none"><table class="bang thep" id="bangThep"></table></div>
+            </div>
+          </div>
+          <div class="the">
+            <h3><span class="so">2</span>Diện tích thép sàn theo bước <small>cm²/m · bấm ô để sao chép</small></h3>
+            <div class="than">
+              <div class="loc-vl"><div class="o"><label for="btAsS">Tô màu ô đạt As ≥ (cm²/m)</label><input id="btAsS" inputmode="decimal" style="width:120px"></div></div>
+              <div class="khung-bang" style="max-height:none"><table class="bang thep" id="bangThepSan"></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================== ĐỔI ĐƠN VỊ -->
+      <section class="page" id="p-donvi">
+        <div class="the" style="max-width:980px">
+          <h3><span class="so">1</span>Đổi đơn vị cơ bản trong xây dựng <small>kG = kilogam-lực, T = tấn-lực</small></h3>
+          <div class="than">
+            <div class="chips" id="dvNhom" style="margin-bottom:14px"></div>
+            <div class="doi-hang">
+              <div class="o gt"><label for="dvGt">Giá trị</label><input id="dvGt" inputmode="decimal"></div>
+              <div class="o"><label for="dvTu">Từ</label><select id="dvTu"></select></div>
+              <button class="btn" id="dvDao" title="Đảo chiều" style="height:40px"><svg class="i" viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></button>
+              <div class="o"><label for="dvSang">Sang</label><select id="dvSang"></select></div>
+            </div>
+            <div class="kq-lon cho" id="dvKq"><span class="v">Nhập giá trị</span>
+              <button class="btn nho" id="dvChep"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Sao chép</button></div>
+            <div class="goi" style="margin-top:14px">Giá trị trên quy ra mọi đơn vị cùng nhóm (bấm để sao chép):</div>
+            <div class="dv-ds" id="dvDs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================== NỘI SUY -->
+      <section class="page" id="p-noisuy">
+        <div class="luoi cc-luoi">
+          <div class="the">
+            <h3><span class="so">1</span>Nội suy 1 chiều <small>tuyến tính</small></h3>
+            <div class="than">
+              <div class="ns-luoi">
+                <div class="ns-o"><b>x₁</b><div class="o"><input id="n1x1" inputmode="decimal"></div></div>
+                <div class="ns-o"><b>y₁</b><div class="o"><input id="n1y1" inputmode="decimal"></div></div>
+                <div class="ns-o"><b>x₂</b><div class="o"><input id="n1x2" inputmode="decimal"></div></div>
+                <div class="ns-o"><b>y₂</b><div class="o"><input id="n1y2" inputmode="decimal"></div></div>
+                <div class="ns-o"><b style="color:var(--ink)">x</b><div class="o"><input id="n1x" inputmode="decimal"></div></div>
+              </div>
+              <div class="kq-lon cho" id="ns1Kq"><span class="v">Nhập đủ 5 số</span>
+                <button class="btn nho" data-chep="ns1Kq"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Sao chép</button></div>
+              <div class="do-thi" id="ns1Ve"></div>
+              <div class="cong-thuc">y = y₁ + (x − x₁) · (y₂ − y₁) / (x₂ − x₁)</div>
+            </div>
+          </div>
+          <div class="the">
+            <h3><span class="so">2</span>Nội suy 2 chiều <small>song tuyến tính</small></h3>
+            <div class="than">
+              <div class="ns2">
+                <div class="h">y ╲ x</div>
+                <div class="tx"><b>x₁</b><input id="n2x1" inputmode="decimal"></div>
+                <div class="tx"><b>x₂</b><input id="n2x2" inputmode="decimal"></div>
+                <div class="tx"><b>y₁</b><input id="n2y1" inputmode="decimal"></div>
+                <input id="n2f11" inputmode="decimal" placeholder="f(x₁,y₁)">
+                <input id="n2f21" inputmode="decimal" placeholder="f(x₂,y₁)">
+                <div class="tx"><b>y₂</b><input id="n2y2" inputmode="decimal"></div>
+                <input id="n2f12" inputmode="decimal" placeholder="f(x₁,y₂)">
+                <input id="n2f22" inputmode="decimal" placeholder="f(x₂,y₂)">
+              </div>
+              <div class="nhap" style="margin-top:14px">
+                <div class="ns-o"><b style="color:var(--ink)">x</b><div class="o"><input id="n2x" inputmode="decimal"></div></div>
+                <div class="ns-o"><b style="color:var(--ink)">y</b><div class="o"><input id="n2y" inputmode="decimal"></div></div>
+              </div>
+              <div class="kq-lon cho" id="ns2Kq"><span class="v">Nhập đủ 10 số</span>
+                <button class="btn nho" data-chep="ns2Kq"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Sao chép</button></div>
+              <div class="cong-thuc">f = (1−t)(1−u)·f₁₁ + t(1−u)·f₂₁ + (1−t)u·f₁₂ + tu·f₂₂<br>t = (x − x₁)/(x₂ − x₁) · u = (y − y₁)/(y₂ − y₁)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <div class="status"><span id="bao"></span><span class="ver" id="verChan"></span></div>
+  </div>
+</div>
+
+<!-- hướng dẫn -->
+<div class="nen-mo" id="hopHD">
+  <div class="hop">
+    <header><h2>Hướng dẫn sử dụng</h2><button class="btn nhe" data-dong="hopHD"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="nd" id="ndHD"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="js/loi.js?v=2026.12.13.3"></script>
+<script src="js/noiluc.js?v=2026.12.13.3"></script>
+<script src="js/trang_noiluc.js?v=2026.12.13.3"></script>
+<script src="js/app.js?v=2026.12.13.3"></script>
+</body>
+</html>

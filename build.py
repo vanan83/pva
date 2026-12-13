@@ -113,7 +113,7 @@ page = f'''<!doctype html>
 </defs></svg>
 <header class="top"><div class="wrap top-in">
   <a class="logo" href="../" title="Về trang chủ pva.edu.vn"><img class="lg" src="logo.svg" width="44" height="44" alt="PVA"><span><b>PVA <i>SOFTWARE</i></b><small>Phạm Văn An · Phần mềm kết cấu</small></span></a>
-  <nav class="nav"><a href="#phan-mem" class="on" data-tab="phan-mem">💻 Phần mềm</a><a href="#tcvn" data-tab="tcvn">📘 TCVN</a><a href="#lien-he" class="nav-c">📞 Liên hệ</a></nav>
+  <nav class="nav"><a href="#phan-mem" class="on" data-tab="phan-mem"><i class="ne">💻 </i>Phần mềm</a><a href="#tcvn" data-tab="tcvn"><i class="ne">📘 </i>TCVN</a><a href="tra-cuu-xd/" title="Chọn thép dầm, sàn · biểu đồ M, Q · bảng tra — dùng ngay trên trình duyệt"><i class="ne">🧮 </i>Tra cứu<i class="nx"> XD</i></a><a href="#lien-he" class="nav-c">📞 Liên hệ</a></nav>
   <div class="theme"><button class="theme-btn" id="themeBtn" aria-label="Đổi màu giao diện" aria-expanded="false" title="Đổi màu giao diện">🎨</button>
     <div class="theme-pop" id="themePop" hidden><b>Chọn màu giao diện</b><div class="theme-list">{theme_btns}</div></div></div>
 </div></header>
@@ -175,6 +175,22 @@ DT = os.path.join(OUT, 'lop-toan', 'de-thi-vao-10'); os.makedirs(DT, exist_ok=Tr
 open(os.path.join(DT, 'index.html'), 'w', encoding='utf-8').write(lop_toan.make_dethi(VER, lambda f: os.path.exists(os.path.join(DT, f))))
 AD = os.path.join(OUT, 'lop-toan', lop_toan.ADMIN_DIR); os.makedirs(AD, exist_ok=True)
 open(os.path.join(AD, 'index.html'), 'w', encoding='utf-8').write(lop_toan.make_admin())
+# App "PVA Tra cứu Xây dựng" (nguồn: ../21. TraCuuXD/github-pages, repo riêng vanan83/tracuuxd) → chép nguyên sang tra-cuu-xd/
+import shutil
+TCXD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '21. TraCuuXD', 'github-pages')
+if os.path.isdir(TCXD):
+    dich = os.path.join(OUT, 'tra-cuu-xd')
+    # ghi đè từng tệp (ổ Google Drive hay khoá thư mục nên không xoá cả cây), rồi bỏ tệp không còn trong nguồn
+    shutil.copytree(TCXD, dich, ignore=shutil.ignore_patterns('.git*', '*.bak'), dirs_exist_ok=True)
+    for goc_, _, tep in os.walk(dich):
+        for f in tep:
+            tg = os.path.join(goc_, f)
+            if not os.path.exists(os.path.join(TCXD, os.path.relpath(tg, dich))):
+                try: os.remove(tg)
+                except OSError: print('  không xoá được', tg)
+    print('ok tra-cuu-xd/ (' + str(sum(len(f) for _, _, f in os.walk(dich))) + ' tệp)')
+else:
+    print('BỎ QUA tra-cuu-xd: không thấy', TCXD)
 import trang_chu
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(trang_chu.make(VER, len(SOFT), len(TCVN)))
 open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(lop_toan.SITEMAP(VER))
