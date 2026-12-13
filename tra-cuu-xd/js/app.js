@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.14.6';
+  var VERSION = '2026.12.14.7';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -34,7 +34,7 @@
   // màu icon menu (sáng trên nền xanh đậm, kiểu PVA Design Office)
   var MAU_IC = { home: '#7FD3FF', dam: '#FF9F43', san: '#2ED3B7', tinhsan: '#A3E635', tinhdam: '#FFD166', neo: '#5EEAD4', noiluc: '#FF6B8B', bangthep: '#5BD86A', vatlieu: '#FFC83D', donvi: '#4FC3FF', noisuy: '#B18CFF', taitrong: '#FF8A5B' };
   var TRANG = [
-    { id: 'home', nhom: '', ten: 'Trang chủ', mo: 'Chọn mục tra cứu, tính toán · mục dùng gần đây · tiếp tục dầm, ô sàn đang tính', tu: 'trang chu home' },
+    { id: 'home', nhom: '', ten: 'Trang chủ', mo: 'Chọn mục tra cứu, tính toán · gõ để tìm nhanh', tu: 'trang chu home' },
     { id: 'dam', nhom: 'Kết cấu BTCT', ten: 'Chọn thép dầm', mo: 'Tổ hợp gợi ý · kiểm cấu tạo TCVN 5574:2018 · tự ghép thanh', tu: 'thep dam to hop cot thep doc beam as cau tao' },
     { id: 'san', nhom: 'Kết cấu BTCT', ten: 'Chọn thép sàn', mo: 'Ø và bước a theo As/m · kiểm nhanh · hàm lượng μ · khối lượng thép', tu: 'thep san ban buoc a slab as/m' },
     { id: 'tinhsan', nhom: 'Kết cấu BTCT', ten: 'Tính thép sàn', mo: 'Bản kê 4 cạnh (11 sơ đồ) · bản loại dầm · M → As → Ø, a · bảng nhiều ô', tu: 'tinh san ban ke 4 canh ban loai dam alpha beta so do noi luc momen thep san rcsc tts o san' },
@@ -736,14 +736,6 @@
       if (e.key === 'Escape') { this.value = ''; locHome(); }
     });
     $('homeGan').onclick = function (e) { var b = e.target.closest('[data-p]'); if (b) moTrang(b.dataset.p); };
-    $('homeTiep').onclick = function (e) {
-      var b = e.target.closest('[data-tiep]'); if (!b) return;
-      var v = b.dataset.tiep.split(':'), ds = v[0] === 'td' ? S.td.bang : S.ts.bang, o = ds && ds[+v[1]];
-      if (!o) return;
-      o = JSON.parse(JSON.stringify(o));
-      Object.keys(o).forEach(function (k) { S[v[0]][k] = o[k]; });
-      luu(); moTrang(v[0] === 'td' ? 'tinhdam' : 'tinhsan'); toast('Đã nạp ' + o.ten);
-    };
     $('homeCaiNut').onclick = function () { $('hopHD').classList.add('on'); $('ndHD').scrollTop = 0; };
     if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) $('homeCai').hidden = true;
   }
@@ -762,13 +754,6 @@
     $('homeGan').innerHTML = gan.length ? gan.map(function (t) {
       return '<button class="hg" data-p="' + t.id + '" style="--c:' + (MAU_IC[t.id] || '#8FB0D8') + '"><span class="ho-ic">' + ic(t.id) + '</span><span><b>' + esc(t.ten) + '</b><small>' + esc(t.nhom) + '</small></span>' + ic('mui') + '</button>';
     }).join('') : '<div class="trong">Chưa mở mục nào. Bấm một ô bên cạnh để bắt đầu.</div>';
-    var tiep = [];
-    (S.td.bang || []).forEach(function (o, i) { tiep.push(['td:' + i, 'tinhdam', o.ten, 'Dầm ' + o.b + '×' + o.h + (o.tiet === 't' ? ' chữ T' : '') + ' · M = ' + o.M + ' kN·m']); });
-    (S.ts.bang || []).forEach(function (o, i) { tiep.push(['ts:' + i, 'tinhsan', o.ten, 'Ô sàn ' + o.l1 + ' × ' + o.l2 + ' m · h = ' + o.h]); });
-    tiep = tiep.slice(-6).reverse();
-    $('homeTiep').innerHTML = tiep.length ? tiep.map(function (x) {
-      return '<button class="hg" data-tiep="' + x[0] + '" style="--c:' + MAU_IC[x[1]] + '"><span class="ho-ic">' + ic(x[1]) + '</span><span><b>' + esc(x[2]) + '</b><small>' + esc(x[3]) + '</small></span>' + ic('mui') + '</button>';
-    }).join('') : '<div class="trong">Dầm, ô sàn đã <b>Thêm vào bảng</b> ở trang Tính thép dầm / Tính thép sàn sẽ hiện ở đây để mở lại nhanh.</div>';
     bao('Bấm một ô để mở · gõ vào ô tìm để lọc nhanh.');
   }
   function moTrang(id) {
@@ -842,29 +827,6 @@
     xemSan = { nguon: 'bang', i: 0 };
     veMauTD(); veLoc(); tinhDam(); tinhSan();
   }
-  function dungTep() {
-    $('nutLuu').onclick = function () {
-      var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
-      var ten = 'TraCuuXD_' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + '.chon';
-      var blob = new Blob([JSON.stringify(duLieuTep(), null, 2)], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = ten;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-      toast('Đã lưu ' + ten);
-    };
-    $('nutMo').onclick = function () { $('tepMo').value = ''; $('tepMo').click(); };
-    $('tepMo').onchange = function () {
-      var f = this.files[0]; if (!f) return;
-      var r = new FileReader();
-      r.onload = function () {
-        try { napTep(JSON.parse(r.result)); toast('Đã mở ' + f.name); }
-        catch (e) { alert('Không mở được tệp:\n' + e.message); }
-      };
-      r.readAsText(f, 'utf-8');
-    };
-  }
-
   /* ================================================================ HƯỚNG DẪN */
   var HD_CAI = '<div class="cai-app"><div class="cai-dau">📲 Cài thành ứng dụng trên điện thoại</div>' +
     '<p class="cai-da" hidden>✅ Bạn đang mở bản đã cài — biểu tượng nằm trên màn hình chính, dùng được cả khi không có mạng.</p>' +
@@ -872,8 +834,8 @@
     '<div class="cai-2"><div><b>iPhone, iPad</b> (mở bằng <b>Safari</b>)<ol><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b> — biểu tượng PVA Tra cứu XD hiện trên màn hình chính.</li></ol></div>' +
     '<div><b>Android</b> (mở bằng <b>Chrome</b>)<ol><li>Bấm <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>).</li><li>Bấm <b>Cài đặt</b> — app mở toàn màn hình như ứng dụng thường.</li></ol></div></div>' +
     '<p class="cai-ghi">Máy tính: Chrome/Edge bấm biểu tượng cài ở cuối thanh địa chỉ. Đã cài vẫn tự cập nhật bản mới khi có mạng; tra cứu được cả khi mất mạng.</p></div>';
-  var HD = HD_CAI + '<h3>' + ic('home') + 'Trang chủ</h3><ul><li>Mở app là vào Trang chủ: bấm một ô để vào mục cần dùng, hoặc gõ vào ô tìm (vd. "dầm", "gió", "Rb") rồi Enter. <b>Dùng gần đây</b> giữ 5 mục mở gần nhất; <b>Tiếp tục tính</b> liệt kê dầm, ô sàn đã <b>Thêm vào bảng</b> — bấm để mở lại đúng số liệu. Trên điện thoại, nút ngôi nhà cạnh nút Mở để về Trang chủ.</li></ul>' +
-    '<p>Số liệu tự lưu trên máy này — mở lại app vẫn còn. Nút <b>Lưu</b> xuất tệp <b>.chon</b> chứa số liệu <b>mọi trang</b> (bảng dầm, bảng ô sàn, lớp sàn, tải gió…) để sao lưu hoặc chuyển sang máy khác; phần chọn thép dầm, sàn vẫn đúng định dạng phần mềm ChonThep trên máy tính. Nút <b>Mở</b> đọc lại tệp đó (cả tệp .chon cũ của ChonThep). Ô số gõ dấu phẩy sẽ tự thành dấu chấm. Gõ vào ô <b>Tìm</b> (Ctrl K) để nhảy nhanh tới mục cần tra.</p>' +
+  var HD = HD_CAI + '<h3>' + ic('home') + 'Trang chủ</h3><ul><li>Mở app là vào Trang chủ: bấm một ô để vào mục cần dùng, hoặc gõ vào ô tìm (vd. "dầm", "gió", "Rb") rồi Enter. Máy tính có thêm <b>Dùng gần đây</b> (5 mục mở gần nhất). Trên điện thoại, nút <b>ngôi nhà</b> trên thanh đầu trang luôn hiện để về nhanh Trang chủ.</li></ul>' +
+    '<p>Số liệu tự lưu trên máy này — mở lại app vẫn còn. Ô số gõ dấu phẩy sẽ tự thành dấu chấm. Gõ vào ô <b>Tìm</b> (Ctrl K) để nhảy nhanh tới mục cần tra.</p>' +
     '<h3>' + ic('dam') + 'Chọn thép dầm</h3><ul>' +
     '<li>Nhập <b>As yêu cầu</b> (cm²), B, H, lớp bảo vệ c (tới mặt thanh) và % vượt cho phép — tổ hợp hiện ngay, không cần bấm nút.</li>' +
     '<li>Tổ hợp đã lọc theo cấu tạo TCVN 5574:2018, xếp ưu tiên: không cảnh báo → ít loại đường kính → sát As yêu cầu. Nhãn <b>cảnh báo</b>: đạt nhưng hàm lượng μ ngoài 0,1–2,5% hoặc quá 2 hàng.</li>' +
@@ -922,7 +884,7 @@
   function khoiDong() {
     $('phienBan').textContent = 'Phiên bản ' + VERSION;
     $('verChan').textContent = 'Phạm Văn An · 0848 355 888 · v' + VERSION;
-    dungNav(); dungDam(); dungSan(); dungVatLieu(); dungBangThep(); dungDonVi(); dungNoiSuy(); dungTep();
+    dungNav(); dungDam(); dungSan(); dungVatLieu(); dungBangThep(); dungDonVi(); dungNoiSuy();
     var api = { S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu, moTrang: function (id) { moTrang(id); } };
     if (window.TRA_TT) { window.TRA_TT.dungGioiHan(api); trangTT = window.TRA_TT.dungTaiTrong(api); }
     if (window.dungTinhSan) trangTS = window.dungTinhSan({ S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });

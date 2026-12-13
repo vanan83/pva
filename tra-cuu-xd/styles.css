@@ -720,3 +720,12 @@ h4.tieu:first-child{margin-top:0}
 
 /* 14.6: điện thoại bỏ "Dùng gần đây" cho gọn */
 @media (max-width:860px){ .home-gan{display:none} }
+
+/* 14.7: bỏ Mở/Lưu; thanh đầu luôn hiện trên iPhone (100dvh + tai thỏ), nút Trang chủ nổi rõ */
+#app{height:100vh;height:100dvh}
+@media (max-width:860px){
+  .top{padding-top:calc(9px + env(safe-area-inset-top));flex:0 0 auto}
+  .top .btn.nut-home{background:#fff;border-color:#fff;color:#0C3C73;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .top .btn.nut-home .i{width:21px;height:21px}
+}
+@media screen{html,body{overflow:hidden}}
