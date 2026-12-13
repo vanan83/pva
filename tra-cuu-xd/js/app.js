@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.13.6';
+  var VERSION = '2026.12.13.7';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -34,7 +34,7 @@
     { id: 'san', nhom: 'Kết cấu BTCT', ten: 'Chọn thép sàn', mo: 'Ø và bước a theo As/m · kiểm nhanh · hàm lượng μ · khối lượng thép', tu: 'thep san ban buoc a slab as/m' },
     { id: 'tinhsan', nhom: 'Kết cấu BTCT', ten: 'Tính thép sàn', mo: 'Bản kê 4 cạnh (11 sơ đồ) · bản loại dầm · M → As → Ø, a · bảng nhiều ô', tu: 'tinh san ban ke 4 canh ban loai dam alpha beta so do noi luc momen thep san rcsc tts o san' },
     { id: 'noiluc', nhom: 'Cơ học kết cấu', ten: 'Biểu đồ M, Q dầm', mo: 'Bảng tra sơ đồ dầm cơ bản · phản lực, mômen, lực cắt · cộng tác dụng nhiều tải', tu: 'noi luc bieu do momen luc cat mq dam don gian cong xon ngam khop phan luc so do' },
-    { id: 'taitrong', nhom: 'Bảng tra', ten: 'Tải trọng & tác động', mo: 'Trọng lượng vật liệu · hoạt tải · hệ số tin cậy · gió · cấp hậu quả (TCVN 2737)', tu: 'tai trong tac dong trong luong rieng vat lieu hoat tai he so tin cay vuot tai gio vung gio w0 k(z) cap hau qua tinh tai lop san 2737' },
+    { id: 'taitrong', nhom: 'Bảng tra', ten: 'Tải trọng & tác động', mo: 'Trọng lượng vật liệu · hoạt tải · hệ số tin cậy · gió · cấp hậu quả (TCVN 2737:2023)', tu: 'tai trong tac dong trong luong rieng vat lieu hoat tai he so tin cay vuot tai gio vung gio w0 k(z) cap hau qua tinh tai lop san 2737' },
     { id: 'bangthep', nhom: 'Bảng tra', ten: 'Diện tích cốt thép', mo: 'Diện tích theo số thanh và theo bước rải · trọng lượng kg/m', tu: 'bang tra dien tich thep thanh kg/m trong luong' },
     { id: 'vatlieu', nhom: 'Bảng tra', ten: 'Bê tông – cốt thép', mo: 'Rb, Rbt, Eb · Rs, Rsc, Rsw, Es, ξR, αR · độ võng, vết nứt giới hạn', tu: 'vat lieu be tong mac cap ben cot thep rb rs cb400 b20 m250 xir alphar do vong khe nut vet nut gioi han' },
     { id: 'donvi', nhom: 'Công cụ', ten: 'Đổi đơn vị', mo: 'Ứng suất, lực, tải phân bố, mômen, chiều dài, diện tích', tu: 'doi don vi quy doi mpa kn kg tan' },
@@ -514,7 +514,7 @@
       var r = e.target.closest('tr[data-i]'); if (!r) return;
       var x = L.COT_THEP[+r.dataset.i];
       var u = ' ' + vlHs()[2];
-      chep(x[0] + ': Rs = ' + vlSo(x[1]) + u + ', Rsc = ' + vlSo(x[2]) + u + ', Rsw = ' + vlSo(x[3]) + u + ', Es = ' + vlSo(x[4]) + u + ', ξR = ' + xiR(x).toFixed(3) + ', αR = ' + (xiR(x) * (1 - xiR(x) / 2)).toFixed(3), x[0]);
+      chep(x[0] + ': Rs = ' + vlSo(x[1]) + u + ', Rsc = ' + vlSo(x[2]) + (x[5] ? ' (' + vlSo(x[5]) + ' khi tác dụng ngắn hạn)' : '') + u + ', Rsw = ' + vlSo(x[3]) + u + ', Es = ' + vlSo(x[4]) + u + ', ξR = ' + xiR(x).toFixed(3) + ', αR = ' + (xiR(x) * (1 - xiR(x) / 2)).toFixed(3), x[0]);
     });
     veVatLieu();
   }
@@ -523,13 +523,13 @@
     function khop() { return false; }
     var u = vlHs()[2], mpa = S.vlDv === 'MPa';
     ['vlDv1', 'vlDv2'].forEach(function (id) { [].forEach.call($(id).querySelectorAll('.chip'), function (c) { c.classList.toggle('on', c.dataset.dv === vlHs()[0]); }); });
-    $('bangBT').innerHTML = '<thead><tr><th>STT</th><th>Cấp bền</th><th>Mác</th><th>Rb<br><small>' + u + '</small></th><th>Rbt<br><small>' + u + '</small></th><th>Eb<br><small>' + u + '</small></th></tr></thead><tbody>' +
+    $('bangBT').innerHTML = '<thead><tr><th>STT</th><th>Cấp bền</th><th title="Mác tương đương — tham khảo, không thuộc TCVN 5574:2018">Mác ≈</th><th>Rb<br><small>' + u + '</small></th><th>Rbt<br><small>' + u + '</small></th><th>Eb<br><small>' + u + '</small></th></tr></thead><tbody>' +
       L.BE_TONG.map(function (x, i) {
         return '<tr data-i="' + i + '" style="cursor:pointer" class="' + (khop(x) ? 'sang' : '') + '"><td>' + (i + 1) + '</td><td class="ten">' + x[0] + '</td><td>' + x[1] + '</td><td class="num">' + vlSo(x[2]) + '</td><td class="num">' + (mpa ? x[3].toFixed(2).replace(/0$/, '') : vlSo(x[3])) + '</td><td class="num">' + vlSo(x[4]) + '</td></tr>';
       }).join('') + '</tbody>';
     $('bangCT').innerHTML = '<thead><tr><th>STT</th><th>Loại thép</th><th>Rs<br><small>' + u + '</small></th><th>Rsc<br><small>' + u + '</small></th><th>Rsw<br><small>' + u + '</small></th><th>Es<br><small>' + u + '</small></th><th>ξ<sub>R</sub></th><th>α<sub>R</sub></th></tr></thead><tbody>' +
       L.COT_THEP.map(function (x, i) {
-        return '<tr data-i="' + i + '" style="cursor:pointer" class="' + (q && boDau(x[0]).indexOf(q) >= 0 ? 'sang' : '') + '"><td>' + (i + 1) + '</td><td class="ten">' + x[0] + '</td><td class="num">' + vlSo(x[1]) + '</td><td class="num">' + vlSo(x[2]) + '</td><td class="num">' + vlSo(x[3]) + '</td><td class="num">' + vlSo(x[4]) + '</td><td class="num r">' + xiR(x).toFixed(3) + '</td><td class="num r">' + (xiR(x) * (1 - xiR(x) / 2)).toFixed(3) + '</td></tr>';
+        return '<tr data-i="' + i + '" style="cursor:pointer" class="' + (q && boDau(x[0]).indexOf(q) >= 0 ? 'sang' : '') + '"><td>' + (i + 1) + '</td><td class="ten">' + x[0] + '</td><td class="num">' + vlSo(x[1]) + '</td><td class="num">' + vlSo(x[2]) + (x[5] ? ' <small>(' + vlSo(x[5]) + ')</small>' : '') + '</td><td class="num">' + vlSo(x[3]) + '</td><td class="num">' + vlSo(x[4]) + '</td><td class="num r">' + xiR(x).toFixed(3) + '</td><td class="num r">' + (xiR(x) * (1 - xiR(x) / 2)).toFixed(3) + '</td></tr>';
       }).join('') + '</tbody>';
   }
   // TCVN 5574:2018: ξR = 0,8 / (1 + εs,el / εb2), εs,el = Rs/Es, εb2 = 0,0035; αR = ξR(1 − ξR/2)
@@ -807,10 +807,10 @@
     '<li>Bảng ②: chọn liên kết, nhịp L (m), thêm/bớt tải P (kN), q (kN/m — q₁ ≠ q₂ là tải hình thang/tam giác), M (kN·m). Nhiều tải được cộng tác dụng; sơ đồ siêu tĩnh tính theo phương pháp lực, EI không đổi.</li>' +
     '<li>Quy ước: P, q hướng xuống là dương; M tập trung quay theo chiều kim đồng hồ là dương. Biểu đồ M vẽ về phía thớ căng, Q dương vẽ phía trên. Rê chuột / chạm lên hình hoặc nhập x để tra Q, M tại điểm bất kỳ.</li></ul>' +
     '<h3>' + ic('bangthep') + 'Bảng tra</h3><ul><li>Diện tích cốt thép: nhập As để tô màu ô đầu tiên đạt yêu cầu trên mỗi hàng. Bấm ô để sao chép.</li>' +
-    '<li>Bê tông – cốt thép: Rb, Rbt, Eb, Rs, Rsc, Rsw, Es theo TCVN 5574:2018; ξ<sub>R</sub>, α<sub>R</sub> tính theo công thức TCVN 5574:2018 (bê tông nặng, ε<sub>b2</sub> = 0,0035). Bảng ③: độ võng và bề rộng vết nứt giới hạn, nhập nhịp để tính f<sub>u</sub>. Nút <b>Đơn vị</b> đổi cả bảng sang kN/m², T/m² hoặc kG/cm² (1 T = 9,80665 kN).</li></ul>' +
+    '<li>Bê tông – cốt thép: Rb, Rbt (Bảng 7), Eb (Bảng 10), Rs, Rsc (Bảng 13), Rsw (Bảng 14), Es theo TCVN 5574:2018; số trong ngoặc ở Rsc của CB500-V dùng khi tính với tác dụng ngắn hạn. ξ<sub>R</sub>, α<sub>R</sub> theo công thức (31) với ε<sub>b2</sub> = 0,0035 (bê tông nặng ≤ B60). Bảng ③: độ võng giới hạn theo TCVN 2737:2023 Phụ lục G và vết nứt giới hạn theo TCVN 5574:2018 Bảng 17. Nút <b>Đơn vị</b> đổi cả bảng sang kN/m², T/m² hoặc kG/cm² (1 T = 9,80665 kN).</li></ul>' +
     '<h3>' + ic('taitrong') + 'Tải trọng &amp; tác động</h3><ul>' +
     '<li>Trọng lượng vật liệu: bảng γ, γ<sub>f</sub> và ô tính tĩnh tải các lớp sàn (chọn vật liệu, nhập chiều dày) → nút đưa g<sup>tt</sup> sang Tính thép sàn.</li>' +
-    '<li>Hoạt tải TCVN 2737:1995: bấm một dòng để chọn, nút đưa p<sup>tt</sup> sang Tính thép sàn. Gió: W<sub>0</sub> theo vùng, k(z) nội suy, W = W<sub>0</sub>·k·c. Có bảng hệ số tin cậy, hệ số tổ hợp, cấp hậu quả.</li>' +
+    '<li>Theo TCVN 2737:2023 và QCVN 03:2022/BXD. Hoạt tải theo mã khu vực (A1…L2, Bảng 4, 2, 5): bấm một dòng để chọn, nút đưa p<sup>tt</sup> sang Tính thép sàn. Gió (gió 3 s): W<sub>k</sub> = 0,852·W<sub>0</sub>·k(z<sub>e</sub>)·c·G<sub>f</sub>, γ<sub>f</sub> = 2,1. Có hệ số tin cậy (Bảng 1, 3), hệ số tổ hợp ψ, hệ số giảm φ, cấp hậu quả và γ<sub>n</sub> (Bảng H.1).</li>' +
     '<li>Số liệu tiêu chuẩn để tra nhanh — khi lập hồ sơ hãy đối chiếu với bản tiêu chuẩn đang áp dụng.</li></ul>' +
     '<h3>' + ic('donvi') + 'Công cụ</h3><ul><li>Đổi đơn vị: chọn nhóm (ứng suất, lực, tải phân bố, mômen…), kết quả quy ra mọi đơn vị cùng nhóm. kG = kilogam-lực, T = tấn-lực (g = 9,80665).</li>' +
     '<li>Nội suy 1 chiều có đồ thị kiểm tra; nội suy 2 chiều song tuyến tính theo 4 góc bảng tra.</li></ul>';

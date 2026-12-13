@@ -518,3 +518,13 @@ h4.tieu:first-child{margin-top:0}
   #app{height:auto;display:block} #noi{overflow:visible}
   .the{box-shadow:none;break-inside:avoid}
 }
+
+/* ---------- TẢI TRỌNG theo TCVN 2737:2023 (bản 13.7) ---------- */
+.tt-b b.ma{display:inline-block;min-width:34px;padding:0 5px;margin-right:4px;border-radius:6px;background:#eef3ff;color:#2a4fb0;font-size:12px;text-align:center}
+.tt-b td i{font-style:normal;color:#8a5a00;white-space:nowrap}
+.tt-b.ht td.trai{min-width:170px}
+@media (max-width:600px){
+  .tt-b.ht th:nth-child(3),.tt-b.ht td:nth-child(3){display:none}
+  .tt-b.ht td.trai{min-width:0}
+  .tt-b.ht th,.tt-b.ht td{padding-left:4px;padding-right:4px}
+}
