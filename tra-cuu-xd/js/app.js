@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.14.2';
+  var VERSION = '2026.12.14.3';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -970,7 +970,13 @@
       // bản mới cài xong (sw.js mới giành quyền) → tải lại 1 lần để dùng ngay, khỏi phải tự làm mới
       var coSW = !!navigator.serviceWorker.controller, daTai = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () { if (coSW && !daTai) { daTai = true; location.reload(); } });
-      navigator.serviceWorker.register('sw.js').then(function (r) { r.update && r.update(); }).catch(function () { });
+      navigator.serviceWorker.register('sw.js').then(function (r) {
+        var kiem = function () { try { r.update(); } catch (e) { } };
+        kiem();
+        // tab mở lâu / app chạy nền trên điện thoại: kiểm tra bản mới khi quay lại app và mỗi 30 phút
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') kiem(); });
+        setInterval(kiem, 30 * 60 * 1000);
+      }).catch(function () { });
     }
   }
   khoiDong();
