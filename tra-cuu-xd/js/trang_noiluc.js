@@ -64,7 +64,7 @@
     function soDo(goi, L, tai, g) {
       var sx = (g.X1 - g.X0) / L, X = function (x) { return g.X0 + x * sx; }, s = '', mini = g.mini;
       var qMax = Math.max.apply(null, [1e-9].concat(tai.filter(function (t) { return t.loai === 'q'; }).map(function (t) { return Math.max(Math.abs(t.q1), Math.abs(t.q2)); })));
-      var hq = mini ? 14 : 30;
+      var hq = mini ? 14 : 30, NH = [];
       tai.forEach(function (t) {
         if (t.loai !== 'q') return;
         var a = X(t.x1), b = X(t.x2), h1 = Math.abs(t.q1) / qMax * hq, h2 = Math.abs(t.q2) / qMax * hq, y0 = g.yB - (mini ? 3 : 5);
@@ -76,7 +76,7 @@
         }
         if (!mini) {
           var nhan = Math.abs(t.q1 - t.q2) < 1e-9 ? 'q = ' + fm(t.q1) : 'q = ' + fm(t.q1) + ' → ' + fm(t.q2);
-          s += '<text x="' + (a + b) / 2 + '" y="' + (y0 - Math.max(h1, h2) - 5) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + MAU_TAI.q + '">' + nhan + ' kN/m</text>';
+          NH.push({ x: (a + b) / 2, y: y0 - Math.max(h1, h2) - 5, t: nhan + ' kN/m', m: MAU_TAI.q });
         }
       });
       // dầm
@@ -86,15 +86,27 @@
         if (t.loai === 'P') {
           var len = mini ? 20 : 46, top = g.yB - len - (mini ? 3 : 4);
           s += t.P >= 0 ? muiTen(x, top, x, g.yB - (mini ? 3 : 4), MAU_TAI.P, mini ? 1.4 : 2) : muiTen(x, g.yB - (mini ? 3 : 4), x, top, MAU_TAI.P, mini ? 1.4 : 2);
-          if (!mini) s += '<text x="' + x + '" y="' + (top - 5) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + MAU_TAI.P + '">P = ' + fm(t.P) + ' kN</text>';
+          if (!mini) NH.unshift({ x: x, y: top - 5, t: 'P = ' + fm(t.P) + ' kN', m: MAU_TAI.P });
         } else if (t.loai === 'M') {
           var r = mini ? 8 : 15, a1 = 160 * Math.PI / 180, a2 = 40 * Math.PI / 180;
           var p = 'M' + (r * Math.cos(a1)).toFixed(2) + ' ' + (r * Math.sin(a1)).toFixed(2) + ' A' + r + ' ' + r + ' 0 1 1 ' + (r * Math.cos(a2)).toFixed(2) + ' ' + (r * Math.sin(a2)).toFixed(2);
           var ex = r * Math.cos(a2), ey = r * Math.sin(a2), tx = -Math.sin(a2), ty = Math.cos(a2), hd = mini ? 4 : 6;
           var dau = 'M' + (ex + tx * hd).toFixed(2) + ' ' + (ey + ty * hd).toFixed(2) + 'L' + (ex - ty * hd * 0.55).toFixed(2) + ' ' + (ey + tx * hd * 0.55).toFixed(2) + 'L' + (ex + ty * hd * 0.55).toFixed(2) + ' ' + (ey - tx * hd * 0.55).toFixed(2) + 'z';
           s += '<g transform="translate(' + x + ' ' + g.yB + ')' + (t.M < 0 ? ' scale(-1 1)' : '') + '"><path d="' + p + '" fill="none" stroke="' + MAU_TAI.M + '" stroke-width="' + (mini ? 1.4 : 2) + '"/><path d="' + dau + '" fill="' + MAU_TAI.M + '"/></g>';
-          if (!mini) s += '<text x="' + x + '" y="' + (g.yB + r + 14) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + MAU_TAI.M + '" paint-order="stroke" stroke="#fff" stroke-width="3">M = ' + fm(t.M) + ' kN·m</text>';
+          if (!mini) s += '<text x="' + x + '" y="' + (g.yB + r + 14) + '" text-anchor="middle" font-size="' + FS + '" font-weight="700" fill="' + MAU_TAI.M + '" paint-order="stroke" stroke="#fff" stroke-width="3">M = ' + fm(t.M) + ' kN·m</text>';
         }
+      });
+      // nhãn tải phía trên: nhãn nào đè lên nhãn đã đặt thì đẩy lên một dòng
+      var daDat = [];
+      NH.forEach(function (n) {
+        var w = n.t.length * FS * 0.56, l = Math.max(g.X0 - 30, n.x - w / 2), r = l + w, y = n.y;
+        for (var k = 0; k < 8; k++) {
+          var dung = daDat.some(function (d) { return l < d.r + 4 && r > d.l - 4 && Math.abs(y - d.y) < FS + 2; });
+          if (!dung) break;
+          y -= FS + 3;
+        }
+        daDat.push({ l: l, r: r, y: y });
+        s += '<text x="' + (l + w / 2) + '" y="' + y + '" text-anchor="middle" font-size="' + FS + '" font-weight="700" fill="' + n.m + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + n.t + '</text>';
       });
       var G = NL.GOI[goi];
       s += veGoi(G.trai, g.X0, g.yB, 'trai', mini) + veGoi(G.phai, g.X1, g.yB, 'phai', mini);
@@ -106,6 +118,13 @@
     }
 
     /* ---------------------------------------------------------- biểu đồ lớn */
+    // khung hẹp (điện thoại): hình hẹp hơn + chữ to hơn để vừa màn hình, không phải vuốt ngang
+    var HEP = false, FS = 11.5;
+    function datKhoHinh() {
+      var w = $('nlVe').clientWidth || 640;
+      HEP = w < 560; FS = HEP ? 14 : 11.5;
+      if (HEP) { W = 430; X0 = 50; X1 = 392; } else { W = 660; X0 = 64; X1 = 612; }
+    }
     var W = 660, X0 = 64, X1 = 612, Y = { info: 16, yB: 118, chuoi: 166, tong: 186, q: 268, m: 420 }, HT = 512, BQ = 50, BM = 60;
 
     function veBieuDo(r, goi, L, tai) {
@@ -133,7 +152,7 @@
       // con trỏ tra cứu
       s += '<g id="nlCT" style="display:none" pointer-events="none"><line id="nlCTl" y1="' + (Y.q - BQ - 20) + '" y2="' + (Y.m + BM + 18) + '" stroke="#0C3C73" stroke-dasharray="3 2"/>' +
         '<circle id="nlCTq" r="4" fill="#1767D8" stroke="#fff" stroke-width="1.5"/><circle id="nlCTm" r="4" fill="#C2410C" stroke="#fff" stroke-width="1.5"/></g>';
-      s += '<text id="nlInfo" x="' + W / 2 + '" y="' + Y.info + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="#66768B">Rê chuột (hoặc chạm) lên hình để tra Q, M tại mọi điểm</text>';
+      s += '<text id="nlInfo" x="' + W / 2 + '" y="' + Y.info + '" text-anchor="middle" font-size="' + (FS + 0.5) + '" font-weight="600" fill="#66768B">' + (HEP ? 'Chạm lên hình để tra Q, M' : 'Rê chuột (hoặc chạm) lên hình để tra Q, M tại mọi điểm') + '</text>';
       s += '<rect id="nlBat" x="' + (X0 - 8) + '" y="0" width="' + (X1 - X0 + 16) + '" height="' + HT + '" fill="transparent"/>';
       return s + '</svg>';
     }
@@ -184,9 +203,9 @@
         var dung = dat.some(function (o) { return lx < o.x2 && lx + w > o.x1 && Math.abs(py - o.y) < 13; });
         if (dung) return;
         dat.push({ x1: lx, x2: lx + w, y: py });
-        s += '<text x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" text-anchor="' + anc + '" font-size="11.5" font-weight="700" fill="' + (u.v >= 0 ? mauDuong : mauAm) + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + fm(u.v) + '</text>';
+        s += '<text x="' + px.toFixed(1) + '" y="' + py.toFixed(1) + '" text-anchor="' + anc + '" font-size="' + FS + '" font-weight="700" fill="' + (u.v >= 0 ? mauDuong : mauAm) + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + fm(u.v) + '</text>';
       });
-      if (!coDuong && !coAm) s += '<text x="' + (X0 + X1) / 2 + '" y="' + (y0 - 6) + '" text-anchor="middle" font-size="11.5" fill="#94A3B8">' + ten + ' = 0</text>';
+      if (!coDuong && !coAm) s += '<text x="' + (X0 + X1) / 2 + '" y="' + (y0 - 6) + '" text-anchor="middle" font-size="' + FS + '" fill="#94A3B8">' + ten + ' = 0</text>';
       return s;
     }
 
@@ -205,7 +224,7 @@
         $('nlCTq').setAttribute('cx', px); $('nlCTq').setAttribute('cy', Y.q - q * kQ);
         $('nlCTm').setAttribute('cx', px); $('nlCTm').setAttribute('cy', Y.m + m * kM);
         var info = $('nlInfo');
-        info.textContent = 'x = ' + so3(x) + ' m    Q = ' + fm(q) + ' kN    M = ' + fm(m) + ' kN·m';
+        info.textContent = HEP ? 'x = ' + so3(x) + ' · Q = ' + fm(q) + ' · M = ' + fm(m) : 'x = ' + so3(x) + ' m    Q = ' + fm(q) + ' kN    M = ' + fm(m) + ' kN·m';
         info.setAttribute('fill', '#0C3C73');
       }
       var bat = $('nlBat');
@@ -234,18 +253,40 @@
       }).join('');
     }
     var TRUONG = {
-      P: [['P', 'P (kN)'], ['a', 'a (m)']],
-      M: [['M', 'M (kN·m)'], ['a', 'a (m)']],
-      q: [['q1', 'q₁ (kN/m)'], ['q2', 'q₂ (kN/m)'], ['x1', 'từ x₁ (m)'], ['x2', 'đến x₂ (m)']]
+      P: [['P', 'P (kN)'], ['a', 'Cách A: a (m)']],
+      M: [['M', 'M (kN·m)'], ['a', 'Cách A: a (m)']],
+      q: [['q1', 'q đầu'], ['q2', 'q cuối'], ['x1', 'Từ x (m)'], ['x2', 'Đến x (m)']],
+      qDeu: [['q1', 'q (kN/m)'], ['x1', 'Từ x (m)'], ['x2', 'Đến x (m)']]
     };
+    function laDeu(t) { return t.deu != null ? t.deu : so(t.q1) === so(t.q2); }
+    // hình nhỏ giải thích ý nghĩa các ô của tải phân bố
+    function hinhQ(deu) {
+      var c = MAU_TAI.q, s = '<svg class="q-goi" viewBox="0 0 132 54" aria-hidden="true">';
+      s += '<path d="' + (deu ? 'M22 12H110V30H22Z' : 'M22 24L110 8V30H22Z') + '" fill="' + c + '" fill-opacity=".14" stroke="' + c + '" stroke-width="1.2"/>';
+      [30, 48, 66, 84, 102].forEach(function (x) { var y = deu ? 12 : 24 - (x - 22) * 16 / 88; s += '<path d="M' + x + ' ' + (y + 2) + 'V28" stroke="' + c + '" stroke-width="1"/><path d="M' + (x - 2) + ' 25.5L' + x + ' 29L' + (x + 2) + ' 25.5" fill="none" stroke="' + c + '"/>'; });
+      s += '<rect x="4" y="30" width="124" height="3" fill="#2C3E57"/>';
+      s += '<text x="22" y="' + (deu ? 9 : 21) + '" font-size="8.5" font-weight="700" fill="' + c + '" text-anchor="middle">' + (deu ? '' : 'q đầu') + '</text>';
+      s += '<text x="' + (deu ? 66 : 110) + '" y="' + (deu ? 9 : 6) + '" font-size="8.5" font-weight="700" fill="' + c + '" text-anchor="middle">' + (deu ? 'q' : 'q cuối') + '</text>';
+      s += '<path d="M4 41H22M22 37V45M110 37V45M4 37V45" stroke="#7A8BA3"/><text x="13" y="52" font-size="7.5" fill="#66768B" text-anchor="middle">từ x</text>';
+      s += '<path d="M4 47.5H110" stroke="#7A8BA3" stroke-dasharray="2 2"/><text x="118" y="45" font-size="7.5" fill="#66768B">đến x</text>';
+      s += '<text x="4" y="28" font-size="7.5" font-weight="800" fill="#2C3E57">A</text>';
+      return s + '</svg>';
+    }
     var TEN_TAI = { P: 'Lực tập trung', q: 'Tải phân bố', M: 'Mômen tập trung' };
     function veTai() {
       if (!S.nl.tai.length) { $('nlTai').innerHTML = '<div class="rong" style="margin-top:10px;padding:14px">Chưa có tải — bấm nút bên dưới để thêm.</div>'; return; }
       $('nlTai').innerHTML = S.nl.tai.map(function (t, i) {
-        return '<div class="tai-dong" data-i="' + i + '"><span class="tai-loai ' + t.loai + '" title="' + TEN_TAI[t.loai] + '">' + t.loai + '</span>' +
-          TRUONG[t.loai].map(function (f) {
-            return '<div class="o"><label>' + f[1] + '</label><input data-k="' + f[0] + '" inputmode="decimal" value="' + esc(t[f[0]] == null ? '' : t[f[0]]) + '"></div>';
-          }).join('') + '<button class="btn nhe do xoa" data-xoa="' + i + '" title="Xoá tải này"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg></button></div>';
+        var deu = t.loai === 'q' && laDeu(t), truong = t.loai === 'q' ? TRUONG[deu ? 'qDeu' : 'q'] : TRUONG[t.loai];
+        var dau = '<div class="tai-dau"><span class="tai-loai ' + t.loai + '">' + t.loai + '</span><b>' + TEN_TAI[t.loai] + '</b>' +
+          (t.loai === 'q' ? '<label class="chk"><input type="checkbox" data-deu="' + i + '"' + (deu ? ' checked' : '') + '> Tải đều</label>' : '') +
+          '<button class="btn nhe do xoa" data-xoa="' + i + '" title="Xoá tải này"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg></button></div>';
+        var o = truong.map(function (f) {
+          return '<div class="o"><label>' + f[1] + '</label><input data-k="' + f[0] + '" inputmode="decimal" value="' + esc(t[f[0]] == null ? '' : t[f[0]]) + '"></div>';
+        }).join('');
+        var ghi = t.loai === 'q' ? '<div class="tai-ghi">' + hinhQ(deu) + '<span>Tải tác dụng trên đoạn <b>từ x đến x</b>, đo từ gối A (cả nhịp: 0 → L). ' +
+          (deu ? 'Bỏ chọn <b>Tải đều</b> nếu tải hình thang hoặc tam giác.' : '<b>q đầu</b> tại điểm "từ x", <b>q cuối</b> tại điểm "đến x", đơn vị kN/m (tam giác: một đầu = 0).') + '</span></div>'
+          : '<div class="tai-ghi"><span>' + (t.loai === 'P' ? 'Lực hướng xuống là dương' : 'Quay theo chiều kim đồng hồ là dương') + '; a là khoảng cách từ gối A tới điểm đặt.</span></div>';
+        return '<div class="tai-dong" data-i="' + i + '">' + dau + '<div class="tai-o">' + o + '</div>' + ghi + '</div>';
       }).join('');
       $('nlTai').querySelectorAll('input').forEach(A.danhDau);
     }
@@ -265,6 +306,7 @@
         $('nlKq').innerHTML = '';
         hinh = null; veMau(); return;
       }
+      datKhoHinh();
       $('nlVe').innerHTML = veBieuDo(R, S.nl.goi, d.L, d.tai) +
         '<div class="goi" style="margin-top:4px">Q dương vẽ phía trên trục · M vẽ về phía thớ chịu kéo (M dương — thớ dưới căng — vẽ phía dưới).</div>';
       ganTroChuot(R);
@@ -333,6 +375,7 @@
       S.nl.tai = m.tai(L).map(function (t) {
         var o = { loai: t.loai };
         Object.keys(t).forEach(function (k) { if (k !== 'loai') o[k] = so3(t[k]); });
+        if (t.loai === 'q') o.deu = Math.abs(t.q1 - t.q2) < 1e-12;
         return o;
       });
       $('nlL').value = S.nl.L; A.danhDau($('nlL'));
@@ -362,15 +405,19 @@
       tinh();
     });
     $('nlTai').addEventListener('input', function (e) {
-      var inp = e.target.closest('input'); if (!inp) return;
+      var inp = e.target.closest('input[data-k]'); if (!inp) return;
       if (inp.value.indexOf(',') >= 0) { var p = inp.selectionStart; inp.value = inp.value.replace(/,/g, '.'); try { inp.setSelectionRange(p, p); } catch (er) { } }
       var i = +inp.closest('.tai-dong').dataset.i, t = S.nl.tai[i], k = inp.dataset.k;
-      if (k === 'q1' && so(t.q2) != null && so(t.q2) === so(t.q1)) {   // q đều: sửa q₁ thì q₂ đi theo
-        t.q2 = inp.value; var o2 = inp.closest('.tai-dong').querySelector('[data-k="q2"]'); o2.value = inp.value; A.danhDau(o2);
-      }
+      if (k === 'q1' && laDeu(t)) t.q2 = inp.value;                 // tải đều: q cuối = q đầu
       t[k] = inp.value; A.danhDau(inp); A.luu(); tinh();
     });
     $('nlTai').addEventListener('focusin', function (e) { var i = e.target.closest('input'); if (i) setTimeout(function () { try { i.select(); } catch (er) { } }, 0); });
+    $('nlTai').addEventListener('change', function (e) {
+      var c = e.target.closest('[data-deu]'); if (!c) return;
+      var t = S.nl.tai[+c.dataset.deu]; t.deu = c.checked;
+      if (c.checked) t.q2 = t.q1;
+      A.luu(); veTai(); tinh();
+    });
     $('nlTai').addEventListener('click', function (e) {
       var b = e.target.closest('[data-xoa]'); if (!b) return;
       S.nl.tai.splice(+b.dataset.xoa, 1); A.luu(); veTai(); tinh();
@@ -378,11 +425,16 @@
     $('nlThem').onclick = function (e) {
       var b = e.target.closest('[data-them]'); if (!b) return;
       var L = so(S.nl.L) > 0 ? so(S.nl.L) : 6, k = b.dataset.them;
-      S.nl.tai.push(k === 'P' ? { loai: 'P', P: '50', a: so3(L / 2) } : k === 'M' ? { loai: 'M', M: '40', a: so3(L / 2) } : { loai: 'q', q1: '20', q2: '20', x1: '0', x2: so3(L) });
+      S.nl.tai.push(k === 'P' ? { loai: 'P', P: '50', a: so3(L / 2) } : k === 'M' ? { loai: 'M', M: '40', a: so3(L / 2) } : { loai: 'q', q1: '20', q2: '20', x1: '0', x2: so3(L), deu: true });
       A.luu(); veTai(); tinh();
       var cuoi = $('nlTai').lastElementChild; if (cuoi && cuoi.querySelector) { var ip = cuoi.querySelector('input'); if (ip) ip.focus(); }
     };
     $('nlL').value = S.nl.L;
+    var hepCu = null, hXoay;
+    window.addEventListener('resize', function () {
+      clearTimeout(hXoay);
+      hXoay = setTimeout(function () { var w = $('nlVe').clientWidth; if (!w) return; var h = w < 560; if (h !== hepCu) { hepCu = h; tinh(); } }, 150);
+    });
     tinh();
     return { ve: tinh };
   };

@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.13.3';
+  var VERSION = '2026.12.13.4';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -788,6 +788,13 @@
     dungNav(); dungDam(); dungSan(); dungVatLieu(); dungBangThep(); dungDonVi(); dungNoiSuy(); dungTep();
     if (window.dungNoiLuc) trangNL = window.dungNoiLuc({ S: S, so: so, esc: esc, ic: ic, kt: kt, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
     $('ndHD').innerHTML = HD;
+    // mỗi thẻ một màu nhấn theo số ①②③④⑤ (thẻ không đánh số: theo thứ tự trong trang)
+    document.querySelectorAll('.page').forEach(function (pg) {
+      pg.querySelectorAll('.the').forEach(function (t, i) {
+        var n = parseInt((t.querySelector('h3 .so') || {}).textContent, 10);
+        t.classList.add('m' + ((n > 0 ? n - 1 : i) % 5 + 1));
+      });
+    });
     $('nutHD').onclick = function () { $('hopHD').classList.add('on'); };
     document.querySelectorAll('[data-dong]').forEach(function (b) { b.onclick = function () { $(b.dataset.dong).classList.remove('on'); }; });
     $('hopHD').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
