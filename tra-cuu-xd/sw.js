@@ -1,6 +1,6 @@
 /* PVA Tra cứu Xây dựng — service worker: dùng được khi không có mạng. */
-const CACHE = 'tracuuxd-2026.12.14.12';
-const FILES = ['./', 'index.html', 'styles.css?v=2026.12.14.12', 'js/loi.js?v=2026.12.14.12', 'js/app.js?v=2026.12.14.12', 'js/noiluc.js?v=2026.12.14.12', 'js/trang_noiluc.js?v=2026.12.14.12', 'js/san.js?v=2026.12.14.12', 'js/trang_san.js?v=2026.12.14.12', 'js/taitrong.js?v=2026.12.14.12', 'js/dam_bt.js?v=2026.12.14.12', 'js/trang_tinhdam.js?v=2026.12.14.12', 'js/neo.js?v=2026.12.14.12',
+const CACHE = 'tracuuxd-2026.12.14.13';
+const FILES = ['./', 'index.html', 'styles.css?v=2026.12.14.13', 'js/loi.js?v=2026.12.14.13', 'js/app.js?v=2026.12.14.13', 'js/noiluc.js?v=2026.12.14.13', 'js/trang_noiluc.js?v=2026.12.14.13', 'js/san.js?v=2026.12.14.13', 'js/trang_san.js?v=2026.12.14.13', 'js/taitrong.js?v=2026.12.14.13', 'js/dam_bt.js?v=2026.12.14.13', 'js/trang_tinhdam.js?v=2026.12.14.13', 'js/neo.js?v=2026.12.14.13', 'js/thep.js?v=2026.12.14.13',
   'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

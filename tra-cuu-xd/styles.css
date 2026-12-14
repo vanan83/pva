@@ -758,3 +758,24 @@ h4.tieu:first-child{margin-top:0}
 /* 14.11: vung thanh trang thai iPhone to mau xanh dam, khong mo */
 html{background:#0C3C73}
 @media (max-width:860px){ .top{position:sticky;top:0;background:linear-gradient(100deg,#0C3C73 0%,#1558B8 62%,#2A86EE 100%) #0C3C73} }
+/* 14.13: Kết cấu thép */
+.kt-nhap .o input{width:96px}
+.kt-nhap .o select{min-width:110px}
+.kt-nhap .o.lon select{min-width:220px}
+.kt-dong{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px}
+.kt-dong>span{font-size:12.5px;font-weight:700;color:var(--muted)}
+.kt-tom b.loi,.kt-tom .loi b{color:#C0262D}
+.kt-tom>div.loi{border-left-color:#E11D48}
+.kt-b{margin-bottom:10px}
+.kt-b td.trai{text-align:left;white-space:normal}
+.kt-b tr.nhom-ht td{background:#EEF4FC;color:var(--blue-d);font-weight:700;text-align:left;font-size:12.5px;padding:6px 10px}
+.kt-b tbody tr[data-mac],.kt-b tbody tr[data-d]{cursor:pointer}
+.kt-b td.kt-cot{background:#FFF7E0;font-weight:700}
+.kt-b.kt-d1{max-width:420px}
+@media (max-width:860px){
+  .bang.tra.kt-b td:first-child,.bang.tra.kt-b th:first-child{display:table-cell}
+  .bang.tra.kt-b td{white-space:normal}
+  .kt-nhap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kt-nhap .o input,.kt-nhap .o select,.kt-nhap .o.lon select{width:100%;min-width:0}
+  .kt-nhap .o select{font-size:16px;padding:0 4px}
+}

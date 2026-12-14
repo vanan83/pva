@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.14.12';
+  var VERSION = '2026.12.14.13';
   var goiYCai = function () { };
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
@@ -25,6 +25,10 @@
     tinhsan: '<rect x="4.5" y="5.5" width="15" height="13" rx="1"/><path d="M4.5 5.5 2 3M8 5.5 5.5 3M11.5 5.5 9 3M15 5.5 12.5 3M19 5.5 16.5 3" stroke-width="1.2"/><path d="M7.5 9v6.5M12 9v6.5M16.5 9v6.5" stroke-dasharray="1.6 1.6"/>',
     mui: '<path d="m9.5 6 6 6-6 6"/>',
     neo: '<path d="M3 9h9.5a2.5 2.5 0 0 1 0 5H11"/><path d="M21 15h-9.5a2.5 2.5 0 0 1 0-5H13" opacity=".6"/><path d="M3 6.5v5M21 12.5v5" stroke-width="1.3"/>',
+    ktvl: '<path d="M4.5 4.5h15M4.5 19.5h15" stroke-width="2.6"/><path d="M12 4.5v15" stroke-width="2"/>',
+    kthan: '<path d="M3 15h18v4.5H3zM10.5 3.5h3V15h-3z"/><path d="M10.5 15H7l3.5-3.5zM13.5 15H17l-3.5-3.5z" fill="currentColor" fill-opacity="1" stroke-width="1"/>',
+    ktbl: '<path d="M7 3.5h10l1.8 3.2L17 10H7L5.2 6.7z"/><path d="M9.5 10v10.5h5V10"/><path d="M9.5 13.5h5M9.5 17h5" opacity=".6"/>',
+    ktod: '<path d="M12 6v14" opacity=".35" stroke-dasharray="2 2"/><path d="M12 6q6 7 0 14"/><path d="M12 1.5v4M9.8 3.6 12 5.8l2.2-2.2"/><path d="M7.5 20.5h9"/>',
     home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
     tinhdam: '<path d="M2.5 8h19v4.5h-19z"/><path d="M4.5 4.5v3.5M8 3v5M11.5 4v4M15 3v5M18.5 4.5v3.5" stroke-width="1.2"/><circle cx="6.5" cy="17.5" r="1.6"/><circle cx="12" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/><path d="M3.5 14.5h17v6h-17z" opacity=".55"/>',
     taitrong: '<path d="M12 3v9"/><path d="m8.5 8.5 3.5 3.5 3.5-3.5"/><path d="M3 15h18v5H3z"/><path d="M7 15v5M12 15v5M17 15v5" opacity=".5"/>',
@@ -33,20 +37,24 @@
   function ic(n, st) { return '<svg class="i" viewBox="0 0 24 24"' + (st ? ' style="' + st + '"' : '') + '>' + IC[n] + '</svg>'; }
 
   // màu icon menu (sáng trên nền xanh đậm, kiểu PVA Design Office)
-  var MAU_IC = { home: '#7FD3FF', dam: '#FF9F43', san: '#2ED3B7', tinhsan: '#A3E635', tinhdam: '#FFD166', neo: '#5EEAD4', noiluc: '#FF6B8B', bangthep: '#5BD86A', vatlieu: '#FFC83D', donvi: '#4FC3FF', noisuy: '#B18CFF', taitrong: '#FF8A5B' };
+  var MAU_IC = { home: '#7FD3FF', dam: '#FF9F43', san: '#2ED3B7', tinhsan: '#A3E635', tinhdam: '#FFD166', neo: '#5EEAD4', noiluc: '#FF6B8B', bangthep: '#5BD86A', vatlieu: '#FFC83D', donvi: '#4FC3FF', noisuy: '#B18CFF', taitrong: '#FF8A5B', ktvl: '#60A5FA', kthan: '#FB923C', ktbl: '#C084FC', ktod: '#4ADE80' };
   var TRANG = [
     { id: 'home', nhom: '', ten: 'Trang chủ', mo: 'Chọn mục tra cứu, tính toán · gõ để tìm nhanh', tu: 'trang chu home' },
     { id: 'dam', nhom: 'Kết cấu BTCT', ten: 'Chọn thép dầm', mo: 'Tổ hợp gợi ý · kiểm cấu tạo TCVN 5574:2018 · tự ghép thanh', tu: 'thep dam to hop cot thep doc beam as cau tao' },
     { id: 'san', nhom: 'Kết cấu BTCT', ten: 'Chọn thép sàn', mo: 'Ø và bước a theo As/m · kiểm nhanh · hàm lượng μ · khối lượng thép', tu: 'thep san ban buoc a slab as/m' },
     { id: 'tinhsan', nhom: 'Kết cấu BTCT', ten: 'Tính thép sàn', mo: 'Bản kê 4 cạnh (11 sơ đồ) · bản loại dầm · M → As → Ø, a · bảng nhiều ô', tu: 'tinh san ban ke 4 canh ban loai dam alpha beta so do noi luc momen thep san rcsc tts o san' },
     { id: 'tinhdam', nhom: 'Kết cấu BTCT', ten: 'Tính thép dầm', mo: 'Chữ nhật, chữ T · M → As, gợi ý thép · kiểm tra cắt cốt đai · bảng nhiều dầm', tu: 'tinh thep dam uon cat cot dai chu t chu nhat alpha m xi as yeu cau qb qsw rcbc kiem tra dam btct' },
+    { id: 'ktvl', nhom: 'Kết cấu thép', ten: 'Cường độ thép', mo: 'fy, fu, fyd, fv theo mác và chiều dày · γm, γc · TCVN 5575:2024', tu: 'ket cau thep cuong do thep mac thep fy fu fyd fv gamma m gamma c ss400 q235 q345 s235 s355 cct a36 sm490 5575' },
+    { id: 'kthan', nhom: 'Kết cấu thép', ten: 'Liên kết hàn', mo: 'Đường hàn góc βf, βs, fwf, fws · khả năng chịu lực · hf tối thiểu (TCVN 5575:2024)', tu: 'lien ket han duong han goc doi dau que han e43 e51 hf beta f fwf fws ket cau thep' },
+    { id: 'ktbl', nhom: 'Kết cấu thép', ten: 'Liên kết bu lông', mo: 'Nvb, Ncb, Ntb một bu lông · liên kết ma sát · khoảng cách bố trí (TCVN 5575:2024)', tu: 'bu long bulong lien ket cap do ben 5.6 8.8 10.9 cat ep mat keo ma sat khoang cach bo tri ket cau thep' },
+    { id: 'ktod', nhom: 'Kết cấu thép', ten: 'Ổn định nén (φ)', mo: 'Hệ số φ theo λ̄ và loại tiết diện a, b, c · Bảng D.1 · độ mảnh giới hạn (TCVN 5575:2024)', tu: 'on dinh nen dung tam he so phi do manh quy uoc lambda loai tiet dien a b c bang d.1 do manh gioi han cot thep ket cau thep' },
     { id: 'taitrong', nhom: 'Bảng tra', ten: 'Tải trọng & tác động', mo: 'Trọng lượng vật liệu · hoạt tải · hệ số tin cậy · gió · cấp hậu quả (TCVN 2737:2023)', tu: 'tai trong tac dong trong luong rieng vat lieu hoat tai he so tin cay vuot tai gio vung gio w0 k(z) cap hau qua tinh tai lop san 2737' },
     { id: 'bangthep', nhom: 'Bảng tra', ten: 'Diện tích cốt thép', mo: 'Diện tích theo số thanh và theo bước rải · trọng lượng kg/m', tu: 'bang tra dien tich thep thanh kg/m trong luong' },
     { id: 'vatlieu', nhom: 'Bảng tra', ten: 'Bê tông – cốt thép', mo: 'Rb, Rbt, Eb · Rs, Rsc, Rsw, Es, ξR, αR · độ võng, vết nứt giới hạn', tu: 'vat lieu be tong mac cap ben cot thep rb rs cb400 b20 m250 xir alphar do vong khe nut vet nut gioi han' },
-    { id: 'neo', nhom: 'Bảng tra', ten: 'Neo & nối thép', mo: 'Chiều dài neo, nối chồng theo TCVN 5574:2018 · bảng tra theo Ø · lớp bảo vệ, khoảng hở', tu: 'neo noi chong thep chieu dai neo l0an llap lan cau tao lop bao ve khoang ho bang 19 10.3.5 10.3.6' },
     { id: 'donvi', nhom: 'Công cụ', ten: 'Đổi đơn vị', mo: 'Ứng suất, lực, tải phân bố, mômen, chiều dài, diện tích', tu: 'doi don vi quy doi mpa kn kg tan' },
     { id: 'noisuy', nhom: 'Công cụ', ten: 'Nội suy', mo: 'Nội suy tuyến tính 1 chiều và song tuyến tính 2 chiều', tu: 'noi suy tuyen tinh bang tra interpolation' },
-    { id: 'noiluc', nhom: 'Công cụ', ten: 'Biểu đồ M, Q dầm', mo: 'Bảng tra sơ đồ dầm cơ bản · phản lực, mômen, lực cắt · cộng tác dụng nhiều tải', tu: 'noi luc bieu do momen luc cat mq dam don gian cong xon ngam khop phan luc so do' }
+    { id: 'noiluc', nhom: 'Công cụ', ten: 'Biểu đồ M, Q dầm', mo: 'Bảng tra sơ đồ dầm cơ bản · phản lực, mômen, lực cắt · cộng tác dụng nhiều tải', tu: 'noi luc bieu do momen luc cat mq dam don gian cong xon ngam khop phan luc so do' },
+    { id: 'neo', nhom: 'Công cụ', ten: 'Neo & nối thép', mo: 'Chiều dài neo, nối chồng theo TCVN 5574:2018 · bảng tra theo Ø · lớp bảo vệ, khoảng hở', tu: 'neo noi chong thep chieu dai neo l0an llap lan cau tao lop bao ve khoang ho bang 19 10.3.5 10.3.6' }
   ];
 
   /* ---------------------------------------------------------------- tiện ích */
@@ -720,16 +728,17 @@
   }
   /* ================================================================ TRANG CHỦ: ô icon theo nhóm + gần đây + tiếp tục */
   // tên ngắn trên ô Trang chủ (tên đầy đủ vẫn ở thanh bên và tiêu đề trang)
-  var NGAN = { taitrong: 'Tải trọng', bangthep: 'Diện tích thép', vatlieu: 'Bê tông – thép', noiluc: 'Biểu đồ M,\u00a0Q' };
+  var NGAN = { taitrong: 'Tải trọng', bangthep: 'Diện tích thép', vatlieu: 'Bê tông – thép', noiluc: 'Biểu đồ M,\u00a0Q', ktvl: 'Cường độ thép', kthan: 'Liên kết hàn', ktbl: 'Bu lông', ktod: 'Ổn định nén' };
   function dungHome() {
+    // ô "Cài app" lấp chỗ trống hàng Bảng tra — chỉ hiện trên điện thoại, chưa cài
+    var CAI = '<button class="ho ho-cai" id="hoCai" title="Cách cài thành ứng dụng" style="--c:#F472B6"><span class="ho-ic"><svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M12 7v7.5M9 11.5l3 3 3-3M10.5 18.5h3"/></svg></span><b>Cài app</b></button>';
     var h = '', nhom = '';
     TRANG.forEach(function (t) {
       if (t.id === 'home') return;
-      if (t.nhom !== nhom) { if (nhom) h += '</div></div>'; nhom = t.nhom; h += '<div class="hn"><div class="hn-ten">' + esc(nhom) + '</div><div class="hn-luoi">'; }
+      if (t.nhom !== nhom) { if (nhom === 'Bảng tra') h += CAI; if (nhom) h += '</div></div>'; nhom = t.nhom; h += '<div class="hn"><div class="hn-ten">' + esc(nhom) + '</div><div class="hn-luoi">'; }
       h += '<button class="ho" data-p="' + t.id + '" title="' + esc(t.ten + ' — ' + t.mo) + '" style="--c:' + (MAU_IC[t.id] || '#8FB0D8') + '"><span class="ho-ic">' + ic(t.id) + '</span><b>' + esc(NGAN[t.id] || t.ten) + '</b></button>';
     });
-    // ô "Cài app" lấp chỗ trống hàng Công cụ — chỉ hiện trên điện thoại, chưa cài
-    h += '<button class="ho ho-cai" id="hoCai" title="Cách cài thành ứng dụng" style="--c:#F472B6"><span class="ho-ic"><svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M12 7v7.5M9 11.5l3 3 3-3M10.5 18.5h3"/></svg></span><b>Cài app</b></button>';
+    if (nhom === 'Bảng tra') h += CAI;
     h += '</div></div><div class="trong" id="homeTrong" hidden>Không có mục nào khớp. Thử từ khác, ví dụ "dam", "gio", "rb".</div>';
     $('homeLuoi').innerHTML = h;
     $('homeLuoi').onclick = function (e) { var b = e.target.closest('.ho'); if (!b) return; if (b.id === 'hoCai') { if ($('homeCai').hidden || !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { $('hopHD').classList.add('on'); $('ndHD').scrollTop = 0; } else goiYCai(true); } else moTrang(b.dataset.p); };
@@ -782,6 +791,7 @@
     else if (t.id === 'tinhsan' && trangTS) trangTS.ve();
     else if (t.id === 'tinhdam' && trangTD) trangTD.ve();
     else if (t.id === 'neo' && trangNeo) trangNeo.ve();
+    else if (/^kt/.test(t.id) && trangKT) trangKT.ve(t.id);
     else if (t.id === 'home') veHome();
     else if (t.id === 'taitrong' && trangTT) trangTT.ve();
   }
@@ -863,6 +873,11 @@
     '<li>Chọn bê tông, thép, Ø và thép chịu kéo hay nén. L<sub>0,an</sub> = R<sub>s</sub>·d/(4R<sub>bond</sub>), R<sub>bond</sub> = η₁η₂R<sub>bt</sub> (η₁: trơn 1,5 · kéo nguội có gân 2,0 · cán nóng có gân 2,5; η₂ = 1 khi Ø ≤ 32, 0,9 khi Ø ≥ 36).</li>' +
     '<li>Neo L<sub>an</sub> = α·L<sub>0,an</sub>·A<sub>s,cal</sub>/A<sub>s,ef</sub> (α = 1 kéo, 0,75 nén) ≥ max(0,3L<sub>0,an</sub>; 15d; 200). Nối chồng L<sub>lap</sub> (α = 1,2 kéo khi ≤ 50 % thanh nối, 2,0 khi 100 %, nội suy; 0,9 nén) ≥ max(0,4αL<sub>0,an</sub>; 20d; 250). Kết quả lấy tròn lên 10 mm.</li>' +
     '<li>Bảng tra nhanh cho mọi Ø theo vật liệu đang chọn (đổi mm ↔ theo d); bấm một dòng để xem chi tiết. Thẻ ③: lớp bảo vệ tối thiểu (Bảng 19) và khoảng hở giữa các thanh (10.3.2).</li></ul>' +
+    '<h3>' + ic('ktvl') + 'Kết cấu thép (TCVN 5575:2024)</h3><ul>' +
+    '<li><b>Cường độ thép</b>: chọn mác (thép theo TCVN γ<sub>m</sub> = 1,05; thép nước ngoài SS400, Q235, Q345, A36… γ<sub>m</sub> = 1,10) và chiều dày t → f<sub>y</sub>, f<sub>u</sub>, f<sub>yd</sub> = f<sub>y</sub>/γ<sub>m</sub>, f<sub>v</sub> = 0,58f<sub>y</sub>/γ<sub>m</sub>, ép mặt (Bảng 2, 3, Phụ lục B, M); kèm E, G, ν (B.1) và hệ số điều kiện làm việc γ<sub>c</sub> (Bảng 1).</li>' +
+    '<li><b>Liên kết hàn</b>: hàn góc chịu lực qua trọng tâm — so β<sub>f</sub>f<sub>wf</sub> với β<sub>s</sub>f<sub>ws</sub> để chọn công thức (176) hay (177), L<sub>w</sub> = tổng chiều dài − 10 mm mỗi đoạn; h<sub>f</sub> tối thiểu (Bảng 41), cường độ hàn đối đầu (Bảng 4).</li>' +
+    '<li><b>Liên kết bu lông</b>: N<sub>vb</sub> = f<sub>vb</sub>A<sub>b</sub>n<sub>v</sub>γ<sub>b</sub>γ<sub>c</sub>, N<sub>cb</sub> = f<sub>cb</sub>d<sub>b</sub>Σtγ<sub>b</sub>γ<sub>c</sub> (f<sub>cb</sub> theo Bảng C.5), N<sub>tb</sub> = f<sub>tb</sub>A<sub>bn</sub>γ<sub>c</sub>; nhập lực N để ra số bu lông. Liên kết ma sát V<sub>vb</sub> = f<sub>tb</sub>A<sub>bn</sub>μ/γ<sub>h</sub>; khoảng cách bố trí theo Bảng 43.</li>' +
+    '<li><b>Ổn định nén</b>: λ = μL/i, λ̄ = λ√(f<sub>yd</sub>/E), φ theo công thức (7), (8) với α, β của loại tiết diện a, b, c (Bảng 7); bảng D.1 nguyên văn và độ mảnh giới hạn (Bảng 33, 34). Nhập A, N để kiểm tra N/(φAf<sub>yd</sub>γ<sub>c</sub>) ≤ 1.</li></ul>' +
     '<h3>' + ic('noiluc') + 'Biểu đồ M, Q dầm</h3><ul>' +
     '<li>Bấm một sơ đồ ở bảng ① (dầm đơn giản, công xôn, ngàm – khớp, ngàm – ngàm) để nạp vào bảng tính; có công thức tra bảng kèm giá trị theo số liệu.</li>' +
     '<li>Bảng ②: chọn liên kết, nhịp L (m), thêm/bớt tải P (kN), q (kN/m — q₁ ≠ q₂ là tải hình thang/tam giác), M (kN·m). Nhiều tải được cộng tác dụng; sơ đồ siêu tĩnh tính theo phương pháp lực, EI không đổi.</li>' +
@@ -876,7 +891,7 @@
     '<h3>' + ic('donvi') + 'Công cụ</h3><ul><li>Đổi đơn vị: chọn nhóm (ứng suất, lực, tải phân bố, mômen…), kết quả quy ra mọi đơn vị cùng nhóm. kG = kilogam-lực, T = tấn-lực (g = 9,80665).</li>' +
     '<li>Nội suy 1 chiều có đồ thị kiểm tra; nội suy 2 chiều song tuyến tính theo 4 góc bảng tra.</li></ul>';
 
-  var trangNL = null, trangTS = null, trangTT = null, trangTD = null, trangNeo = null;
+  var trangNL = null, trangTS = null, trangTT = null, trangTD = null, trangNeo = null, trangKT = null;
   /* Tính thép dầm → trang Chọn thép dầm: đưa As (cm²), B, H, c sang rồi mở trang */
   function ganDam(v) {
     S.dam.as = v.as; S.dam.B = v.B; S.dam.H = v.H; S.dam.c = v.c; S.dam.soThanh = {}; luu();
@@ -894,6 +909,7 @@
     if (window.dungTinhSan) trangTS = window.dungTinhSan({ S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
     if (window.dungTinhDam) trangTD = window.dungTinhDam({ S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu, ganDam: ganDam });
     if (window.dungNeo) trangNeo = window.dungNeo({ S: S, L: L, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
+    if (window.dungKetCauThep) trangKT = window.dungKetCauThep({ S: S, so: so, esc: esc, ic: ic, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
     if (window.dungNoiLuc) trangNL = window.dungNoiLuc({ S: S, so: so, esc: esc, ic: ic, kt: kt, noi: noi, danhDau: danhDau, chep: chep, bao: bao, toast: toast, luu: luu });
     $('ndHD').innerHTML = HD;
     (function () {
