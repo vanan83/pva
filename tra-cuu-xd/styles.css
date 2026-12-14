@@ -741,3 +741,6 @@ h4.tieu:first-child{margin-top:0}
 
 /* 14.10: thanh trang thai duoi khong de len vach Home cua iPhone */
 @media (max-width:860px){ .status{padding-bottom:calc(6px + env(safe-area-inset-bottom))} }
+/* 14.11: vung thanh trang thai iPhone to mau xanh dam, khong mo */
+html{background:#0C3C73}
+@media (max-width:860px){ .top{position:sticky;top:0;background:linear-gradient(100deg,#0C3C73 0%,#1558B8 62%,#2A86EE 100%) #0C3C73} }
