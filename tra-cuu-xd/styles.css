@@ -738,3 +738,6 @@ h4.tieu:first-child{margin-top:0}
   .ho-cai.da-cai,.ho-cai[hidden]{display:none}
   .home-cai{display:none}
 }
+
+/* 14.10: thanh trang thai duoi khong de len vach Home cua iPhone */
+@media (max-width:860px){ .status{padding-bottom:calc(6px + env(safe-area-inset-bottom))} }

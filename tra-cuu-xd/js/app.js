@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.14.9';
+  var VERSION = '2026.12.14.10';
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -739,7 +739,7 @@
     });
     $('homeGan').onclick = function (e) { var b = e.target.closest('[data-p]'); if (b) moTrang(b.dataset.p); };
     $('homeCaiNut').onclick = function () { $('hopHD').classList.add('on'); $('ndHD').scrollTop = 0; };
-    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) { $('homeCai').hidden = true; $('hoCai').classList.add('da-cai'); }
+    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) { $('homeCai').hidden = true; var hc = $('hoCai'); hc.title = 'Hướng dẫn sử dụng'; hc.style.setProperty('--c', '#F59E0B'); hc.innerHTML = '<span class="ho-ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><path d="M12 17.6h.01"/></svg></span><b>Hướng dẫn</b>'; }
   }
   function locHome() {
     var q = boDau($('homeTim').value.trim()), con = 0;
