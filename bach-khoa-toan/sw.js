@@ -1,6 +1,6 @@
 /* PVA Bách khoa Toán học — service worker: dùng được khi không có mạng. */
-const CACHE = 'bktoan-2026.12.14.3';
-const V = '?v=2026.12.14.3';
+const CACHE = 'bktoan-2026.12.14.5';
+const V = '?v=2026.12.14.5';
 const DATA = ['so', 'ds', 'hs', 'lg', 'hp', 'dt', 'cm', 'vt', 'kg', 'ox', 'tk', 'xs', 'tt', 'bt'];
 const FONTS = ['AMS-Regular', 'Caligraphic-Bold', 'Caligraphic-Regular', 'Fraktur-Bold', 'Fraktur-Regular', 'Main-Bold', 'Main-BoldItalic', 'Main-Italic', 'Main-Regular', 'Math-BoldItalic', 'Math-Italic', 'SansSerif-Bold', 'SansSerif-Italic', 'SansSerif-Regular', 'Script-Regular', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular', 'Typewriter-Regular'];
 const FILES = ['./', 'index.html', 'styles.css' + V, 'katex/katex.min.css?v=0.16.47', 'katex/katex.min.js?v=0.16.47',
@@ -24,7 +24,7 @@ self.addEventListener('fetch', (e) => {
   }
   // trang chính: ưu tiên mạng để luôn nhận bản mới, mất mạng thì dùng bản đã lưu
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then((res) => { const c = res.clone(); caches.open(CACHE).then((k) => k.put('./', c)); return res; })
+    e.respondWith(fetch(e.request.url, { cache: 'no-cache' }).then((res) => { const c = res.clone(); caches.open(CACHE).then((k) => k.put('./', c)); return res; })
       .catch(() => caches.match('./')));
     return;
   }

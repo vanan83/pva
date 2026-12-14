@@ -26,9 +26,14 @@ mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; 
 
 /* ---------------------------------------------------------------- thanh bên */
 #side { position: fixed; inset: 0 auto 0 0; width: var(--side); background: var(--mat); border-right: 1px solid var(--vien); display: flex; flex-direction: column; z-index: 40; }
-.brand { display: flex; align-items: center; gap: 12px; padding: 18px 18px 14px; color: var(--chu) !important; }
+.brand { display: flex; align-items: center; gap: 10px; margin: 12px 10px 6px; padding: 11px 12px; border-radius: 14px; border: 1px solid var(--vien); background: linear-gradient(135deg, color-mix(in srgb, var(--chinh) 9%, var(--mat)), var(--mat)); color: var(--chu) !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.brand:hover { border-color: var(--chinh); box-shadow: 0 6px 18px color-mix(in srgb, var(--chinh) 22%, transparent); transform: translateY(-1px); }
+.brand:active { transform: none; }
+.brand > div { flex: 1; min-width: 0; }
+.brand > .i { color: var(--mo); width: 18px; height: 18px; flex: none; }
+.brand:hover > .i { color: var(--chinh); }
 .brand img { border-radius: 11px; box-shadow: 0 4px 12px rgba(79, 70, 229, .35); }
-.brand b { display: block; font-size: 16.5px; font-weight: 800; letter-spacing: -.2px; }
+.brand b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
 .brand span { font-size: 12.5px; color: var(--mo); }
 #nav { flex: 1; overflow-y: auto; padding: 4px 10px 16px; scrollbar-width: thin; }
 #nav a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; margin: 1px 0; border-radius: 10px; color: var(--chu2); font-size: 14px; font-weight: 500; }
@@ -68,7 +73,12 @@ mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; 
 .hero { position: relative; overflow: hidden; border-radius: 24px; color: #fff; background: radial-gradient(1200px 400px at 85% -10%, rgba(244, 114, 182, .45), transparent 60%), radial-gradient(800px 380px at 0% 110%, rgba(34, 211, 238, .35), transparent 60%), linear-gradient(135deg, #1e1b4b 0%, #3730a3 42%, #6d28d9 100%); box-shadow: 0 18px 50px rgba(55, 48, 163, .35); }
 .hero-nen { position: absolute; inset: 0; pointer-events: none; }
 .hero-nen span { position: absolute; opacity: .13; font-size: 20px; white-space: nowrap; }
-.hero-luot { position: absolute; top: 22px; right: 24px; z-index: 2; display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 30px; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 13px; white-space: nowrap; }
+.hero-phai { position: absolute; top: 22px; right: 24px; z-index: 2; display: flex; align-items: center; gap: 8px; }
+.nut-kinh { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 30px; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .22); color: #fff !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.nut-kinh:hover { background: rgba(255, 255, 255, .24); }
+.nut-kinh .i { width: 18px; height: 18px; }
+body.trang-chu .top { display: none; }
+.hero-luot { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 30px; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 13px; white-space: nowrap; }
 .hero-luot[hidden] { display: none; }
 .hero-luot .i { width: 17px; height: 17px; opacity: .9; }
 .hero-luot b { font-weight: 800; font-size: 14px; }
@@ -431,7 +441,11 @@ textarea { resize: vertical; }
   #duoi a.giua .i { width: 44px; height: 30px; padding: 5px 12px; border-radius: 12px; background: linear-gradient(135deg, var(--chinh), var(--chinh2)); color: #fff; stroke-width: 2.2; }
   .hero { border-radius: 18px; }
   .hero-trong { padding: 26px 20px 18px; }
-  .hero-luot { position: relative; top: auto; right: auto; margin: 18px 0 -8px 20px; font-size: 12.5px; }
+  body.trang-chu .top { display: flex; }
+  .nut-kinh { display: none; }
+  .hero-phai { position: relative; top: auto; right: auto; margin: 18px 0 -8px 20px; }
+  .hero-phai:not(:has(.hero-luot:not([hidden]))) { display: none; }
+  .hero-luot { font-size: 12.5px; }
   .hero-mo { font-size: 15px; }
   .hero-tim kbd { display: none; }
   .hero-so { grid-template-columns: repeat(2, 1fr); }

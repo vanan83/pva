@@ -1,7 +1,7 @@
 /* PVA Bách khoa Toán học — giao diện: trang chủ, chuyên đề, lớp, trang kiến thức, công cụ, tìm kiếm, đã lưu. */
 (function () {
   'use strict';
-  const VERSION = '2026.12.14.3';
+  const VERSION = '2026.12.14.5';
   // VERSION_NOTE: bản đầu — 14 chuyên đề, mục kiến thức theo SGK Kết nối tri thức 6–12, 26 bảng tra, 14 công cụ tương tác.
   const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
   const esc = BK.esc;
@@ -71,7 +71,7 @@
       `<a href="#/da-luu" data-r="da-luu">${IC.sao}<span>Đã lưu & gần đây</span></a>` +
       `<a href="#/huong-dan" data-r="huong-dan">${IC.hd}<span>Hướng dẫn & cài app</span></a>`;
     $('#phienBan').textContent = 'Phiên bản ' + VERSION.split('.').slice(0, 3).reverse().join('/') + (VERSION.split('.')[3] ? ' (lần ' + VERSION.split('.')[3] + ')' : '');
-    $('#nutToi').innerHTML = S.toi === 'toi' ? IC.trang : IC.toi;
+    $$('#nutToi, #heroToi').forEach((x) => { x.innerHTML = S.toi === 'toi' ? IC.trang : IC.toi; });
     document.documentElement.dataset.theme = S.toi || '';
   }
 
@@ -99,7 +99,11 @@
     $('#noi').innerHTML = `
     <section class="hero">
       <div class="hero-nen" aria-hidden="true">${nenToan()}</div>
-      <div class="hero-luot" id="heroLuot" hidden></div>
+      <div class="hero-phai">
+        <div class="hero-luot" id="heroLuot" hidden></div>
+        <a class="nut-kinh" href="#/huong-dan" title="Hướng dẫn" aria-label="Hướng dẫn"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/></svg></a>
+        <button class="nut-kinh" id="heroToi" title="Giao diện sáng / tối" aria-label="Giao diện sáng / tối">${S.toi === 'toi' ? IC.trang : IC.toi}</button>
+      </div>
       <div class="hero-trong">
         <div class="hero-nhan">${IC.lop} Lớp Toán thầy An – cô Anh</div>
         <h1>Bách khoa toàn thư <span>Toán học</span></h1>
@@ -341,6 +345,7 @@
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     const [a, b] = h.split('/');
     document.body.classList.remove('mo-menu');
+    document.body.classList.toggle('trang-chu', !a);
     if (!a) veHome(); else if (a === 'cd') veCd(b); else if (a === 'lop') veLop(b); else if (a === 'm') veMuc(b); else if (a === 'cong-cu') veCongCu(b); else if (a === 'da-luu') veDaLuu(); else if (a === 'huong-dan') veHuongDan(); else if (a === 'tim') { veHome(); moTim(b || ''); } else ve404();
     const r = !a ? 'home' : a === 'm' ? 'cd/' + (BK.theoMa[b] || {}).cd : a === 'cong-cu' ? 'cong-cu' : h;
     $$('#nav a, #duoi a').forEach((x) => x.classList.toggle('on', x.dataset.r === r));
@@ -356,7 +361,9 @@
   $('#nutMenu').onclick = () => document.body.classList.toggle('mo-menu');
   $('#duoiMenu').onclick = (e) => { e.preventDefault(); document.body.classList.toggle('mo-menu'); };
   $('#mang').onclick = () => document.body.classList.remove('mo-menu');
-  $('#nutToi').onclick = () => { S.toi = S.toi === 'toi' ? '' : 'toi'; luu(); dungKhung(); };
+  function doiToi() { S.toi = S.toi === 'toi' ? '' : 'toi'; luu(); dungKhung(); }
+  $('#nutToi').onclick = doiToi;
+  document.addEventListener('click', (e) => { if (e.target.closest('#heroToi')) doiToi(); });
   $('#timO').addEventListener('input', timNgay);
   $('#timHop').addEventListener('click', (e) => { if (e.target.id === 'timHop') dongTim(); });
   document.addEventListener('keydown', (e) => {
@@ -374,7 +381,7 @@
   // ------------------------------------------------------------------ chạy offline + tự cập nhật
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const coSan = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register('sw.js').then((r) => {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => {
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update().catch(() => {}); });
       setInterval(() => r.update().catch(() => {}), 30 * 60 * 1000);
     }).catch(() => {});
