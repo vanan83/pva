@@ -68,6 +68,11 @@ mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; 
 .hero { position: relative; overflow: hidden; border-radius: 24px; color: #fff; background: radial-gradient(1200px 400px at 85% -10%, rgba(244, 114, 182, .45), transparent 60%), radial-gradient(800px 380px at 0% 110%, rgba(34, 211, 238, .35), transparent 60%), linear-gradient(135deg, #1e1b4b 0%, #3730a3 42%, #6d28d9 100%); box-shadow: 0 18px 50px rgba(55, 48, 163, .35); }
 .hero-nen { position: absolute; inset: 0; pointer-events: none; }
 .hero-nen span { position: absolute; opacity: .13; font-size: 20px; white-space: nowrap; }
+.hero-luot { position: absolute; top: 22px; right: 24px; z-index: 2; display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 30px; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 13px; white-space: nowrap; }
+.hero-luot[hidden] { display: none; }
+.hero-luot .i { width: 17px; height: 17px; opacity: .9; }
+.hero-luot b { font-weight: 800; font-size: 14px; }
+.hero-luot i { width: 1px; height: 14px; background: rgba(255, 255, 255, .3); }
 .hero-trong { position: relative; padding: 44px 44px 26px; max-width: 820px; }
 .hero-nhan { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 30px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); font-size: 13px; font-weight: 600; }
 .hero-nhan .i { width: 17px; height: 17px; }
@@ -426,6 +431,7 @@ textarea { resize: vertical; }
   #duoi a.giua .i { width: 44px; height: 30px; padding: 5px 12px; border-radius: 12px; background: linear-gradient(135deg, var(--chinh), var(--chinh2)); color: #fff; stroke-width: 2.2; }
   .hero { border-radius: 18px; }
   .hero-trong { padding: 26px 20px 18px; }
+  .hero-luot { position: relative; top: auto; right: auto; margin: 18px 0 -8px 20px; font-size: 12.5px; }
   .hero-mo { font-size: 15px; }
   .hero-tim kbd { display: none; }
   .hero-so { grid-template-columns: repeat(2, 1fr); }

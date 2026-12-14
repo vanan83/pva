@@ -1,7 +1,7 @@
 /* PVA Bách khoa Toán học — giao diện: trang chủ, chuyên đề, lớp, trang kiến thức, công cụ, tìm kiếm, đã lưu. */
 (function () {
   'use strict';
-  const VERSION = '2026.12.14.2';
+  const VERSION = '2026.12.14.3';
   // VERSION_NOTE: bản đầu — 14 chuyên đề, mục kiến thức theo SGK Kết nối tri thức 6–12, 26 bảng tra, 14 công cụ tương tác.
   const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
   const esc = BK.esc;
@@ -99,6 +99,7 @@
     $('#noi').innerHTML = `
     <section class="hero">
       <div class="hero-nen" aria-hidden="true">${nenToan()}</div>
+      <div class="hero-luot" id="heroLuot" hidden></div>
       <div class="hero-trong">
         <div class="hero-nhan">${IC.lop} Lớp Toán thầy An – cô Anh</div>
         <h1>Bách khoa toàn thư <span>Toán học</span></h1>
@@ -139,6 +140,7 @@
       <div class="dai-chip">${BK.theoCd.bt.muc.map((m) => `<a class="chip-bang" href="#/m/${m.ma}">${esc(m.ten)}</a>`).join('')}</div>
     </section>`;
     $('#heroTim').onclick = () => moTim('');
+    veLuot();
     $$('.goi-y button').forEach((b) => { b.onclick = () => moTim(b.dataset.q); });
   }
   function nenToan() {
@@ -380,6 +382,26 @@
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (coSan && !daTai) { daTai = true; location.reload(); } });
   }
 
+
+  // ------------------------------------------------------------------ LƯỢT TRUY CẬP (máy chủ Apps Script của pva.edu.vn)
+  // Mỗi máy cộng tối đa 1 lượt / ngày (làm mới trang không cộng thêm). Chưa triển khai máy chủ thì ô đếm tự ẩn.
+  var API_DEM = 'https://script.google.com/macros/s/AKfycbwYV7C4jNhW7FW7OaoOSy6tdjHGSXrBdYUt8PkV8JgzfuXCGoXntu6FuUiPuNJ5aKIv/exec';
+  var luot = null; // var: veHome có thể chạy trước dòng này
+  function veLuot() {
+    const el = $('#heroLuot'); if (!el || !luot) return;
+    const so = (n) => Number(n).toLocaleString('vi-VN');
+    el.innerHTML = `<svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>${so(luot.tong)}</b> lượt truy cập</span><i></i><span>Hôm nay <b>${so(luot.homnay)}</b></span>`;
+    el.hidden = false;
+  }
+  (function demLuot() {
+    if (location.protocol !== 'https:' || !window.fetch) return;
+    const hn = new Date().toLocaleDateString('sv-SE'), moi = S.demNgay !== hn;
+    fetch(API_DEM + '?fn=dem&app=bkt' + (moi ? '&moi=1' : '')).then((r) => r.json()).then((j) => {
+      if (!j || !j.ok || !j.data) return;
+      if (moi) { S.demNgay = hn; luu(); }
+      luot = j.data; veLuot();
+    }).catch(() => {});
+  })();
 
   // ------------------------------------------------------------------ GỢI Ý CÀI APP (điện thoại, máy tính bảng)
   function goiYCai(epHien) {
