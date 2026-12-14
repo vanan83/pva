@@ -94,9 +94,20 @@
       m.noi = boDau(m.phan.filter((s) => s.loai !== 'lq').map((s) => s.tieu + ' ' + s.dong.join(' ')).join(' ').replace(/\\[a-zA-Z]+/g, ' '));
     });
   };
+  // Tóm tắt giữ nguyên công thức $…$ (hiện bằng BK.dong); cắt ~150 ký tự nhìn thấy, không cắt giữa công thức
   function tomTat(s) {
-    s = s.replace(/\$\$?[^$]*\$\$?/g, '…').replace(/\*\*/g, '').replace(/\[\[([^\]|]+)\|?([^\]]*)\]\]/g, (a, b, c) => c || b).replace(/^[-!>]\s*/, '');
-    return s.length > 150 ? s.slice(0, 147).replace(/\s+\S*$/, '') + '…' : s;
+    s = s.replace(/\$\$([^$]*)\$\$/g, '$$$1$').replace(/\*\*/g, '').replace(/\[\[([^\]|]+)\|?([^\]]*)\]\]/g, (a, b, c) => c || b).replace(/^[-!>]\s*/, '');
+    const phan = s.split(/(\$[^$]*\$)/);
+    let out = '', dai = 0;
+    for (const p of phan) {
+      const n = p.startsWith('$') ? Math.ceil((p.length - 2) / 2) : p.length;
+      if (dai + n > 150) {
+        if (!p.startsWith('$')) out += p.slice(0, Math.max(0, 147 - dai)).replace(/\s+\S*$/, '');
+        return out.replace(/[\s,;:(]+$/, '') + '…';
+      }
+      out += p; dai += n;
+    }
+    return out;
   }
 
   // ---------------------------------------------------------------- chữ không dấu (tìm kiếm)

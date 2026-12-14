@@ -1,7 +1,7 @@
 /* PVA Bách khoa Toán học — giao diện: trang chủ, chuyên đề, lớp, trang kiến thức, công cụ, tìm kiếm, đã lưu. */
 (function () {
   'use strict';
-  const VERSION = '2026.12.14.6';
+  const VERSION = '2026.12.14.7';
   // VERSION_NOTE: bản đầu — 14 chuyên đề, mục kiến thức theo SGK Kết nối tri thức 6–12, 26 bảng tra, 14 công cụ tương tác.
   const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
   const esc = BK.esc;
@@ -83,7 +83,7 @@
     return `<a class="the-muc${nho ? ' nho' : ''}" href="#/m/${m.ma}" style="${cdMau(c)}">
       <div class="tm-dau"><span class="ma">${m.ma}</span>${lopChip(m)}${mucChip(m)}${S.fav.includes(m.ma) ? '<span class="sao-on">★</span>' : ''}</div>
       <b>${esc(m.ten)}</b>
-      ${!nho && m.ct0 && m.ct0.length < 90 ? `<div class="tm-ct">${BK.tex(m.ct0)}</div>` : !nho && m.tom ? `<p>${esc(m.tom)}</p>` : ''}
+      ${!nho && m.ct0 && m.ct0.length < 90 ? `<div class="tm-ct">${BK.tex(m.ct0)}</div>` : !nho && m.tom ? `<p>${BK.dong(m.tom)}</p>` : ''}
     </a>`;
   }
 
@@ -127,7 +127,7 @@
     </section>
 
     <section class="khoi-trang hai-cot">
-      ${homNay ? `<div class="the-ngay" style="${cdMau(BK.theoCd[homNay.cd])}"><div class="nhan-nho">${IC.sao} Kiến thức hôm nay</div><a href="#/m/${homNay.ma}"><b>${esc(homNay.ten)}</b></a><div class="ct-to">${BK.tex(homNay.ct0, true)}</div><p>${esc(homNay.tom)}</p><a class="nut nho" href="#/m/${homNay.ma}">Xem đầy đủ ${IC.phai}</a></div>` : ''}
+      ${homNay ? `<div class="the-ngay" style="${cdMau(BK.theoCd[homNay.cd])}"><div class="nhan-nho">${IC.sao} Kiến thức hôm nay</div><a href="#/m/${homNay.ma}"><b>${esc(homNay.ten)}</b></a><div class="ct-to">${BK.tex(homNay.ct0, true)}</div><p>${BK.dong(homNay.tom)}</p><a class="nut nho" href="#/m/${homNay.ma}">Xem đầy đủ ${IC.phai}</a></div>` : ''}
       <div class="the-cu">
         <div class="tieu-khoi nho"><h2>Công cụ tương tác</h2><a href="#/cong-cu">Tất cả ${IC.phai}</a></div>
         <div class="luoi-cu">${['vtlg', 'dothi', 'ptb2', 'tamgiac', 'thongke', 'khoi'].map((k) => { const t = CONGCU[k], c = BK.theoCd[t.cd]; return `<a class="o-cu" href="#/cong-cu/${k}" style="${cdMau(c)}"><span class="cd-ic">${IC[t.cd]}</span><b>${esc(t.ten)}</b></a>`; }).join('')}</div>
