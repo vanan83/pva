@@ -26,7 +26,7 @@ mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; 
 
 /* ---------------------------------------------------------------- thanh bên */
 #side { position: fixed; inset: 0 auto 0 0; width: var(--side); background: var(--mat); border-right: 1px solid var(--vien); display: flex; flex-direction: column; z-index: 40; }
-.brand { display: flex; align-items: center; gap: 10px; margin: 12px 10px 6px; padding: 11px 12px; border-radius: 14px; border: 1px solid var(--vien); background: linear-gradient(135deg, color-mix(in srgb, var(--chinh) 9%, var(--mat)), var(--mat)); color: var(--chu) !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.brand { display: flex; align-items: center; gap: 10px; margin: 12px 10px 6px; padding: 11px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--chinh) 28%, var(--vien)); background: linear-gradient(135deg, color-mix(in srgb, var(--chinh) 20%, var(--mat)), color-mix(in srgb, var(--chinh) 8%, var(--mat))); color: var(--chu) !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
 .brand:hover { border-color: var(--chinh); box-shadow: 0 6px 18px color-mix(in srgb, var(--chinh) 22%, transparent); transform: translateY(-1px); }
 .brand:active { transform: none; }
 .brand > div { flex: 1; min-width: 0; }
