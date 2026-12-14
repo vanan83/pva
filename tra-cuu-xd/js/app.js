@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.14.14';
+  var VERSION = '2026.12.14.15';
   var goiYCai = function () { };
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
@@ -899,6 +899,26 @@
     xem = { nguon: 'goiy', i: 0 }; veMauTD(); tinhDam(); moTrang('dam');
     toast('Đã đưa As = ' + v.as + ' cm², ' + v.B + '×' + v.H + ' sang Chọn thép dầm');
   }
+  /* ================================================================ LƯỢT TRUY CẬP (máy chủ Apps Script của pva.edu.vn, giống Bách khoa Toán)
+     Mỗi máy cộng tối đa 1 lượt / ngày (làm mới trang không cộng thêm). Máy chủ chưa trả số thì ô đếm tự ẩn. */
+  var API_DEM = 'https://script.google.com/macros/s/AKfycbwYV7C4jNhW7FW7OaoOSy6tdjHGSXrBdYUt8PkV8JgzfuXCGoXntu6FuUiPuNJ5aKIv/exec';
+  function demLuot() {
+    if (location.protocol !== 'https:' || !window.fetch) return;
+    var d = new Date(), hn = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), moi = S.demNgay !== hn;
+    fetch(API_DEM + '?fn=dem&app=tcxd' + (moi ? '&moi=1' : '')).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok || !j.data) return;
+      if (moi) { S.demNgay = hn; luu(); }
+      veLuot(j.data);
+    }).catch(function () { });
+  }
+  function veLuot(x) {
+    var el = $('homeLuot'); if (!el) return;
+    var so = function (n) { return Number(n || 0).toLocaleString('vi-VN'); };
+    el.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>' + so(x.tong) + '</b> lượt truy cập</span><i></i><span>Hôm nay <b>' + so(x.homnay) + '</b></span>';
+    el.hidden = false;
+  }
+  window.__veLuot = veLuot;   // để kiểm tra giao diện khi chạy thử
+
   /* ================================================================ KHỞI ĐỘNG */
   function khoiDong() {
     $('phienBan').textContent = 'Phiên bản ' + VERSION;
@@ -973,6 +993,7 @@
     window.addEventListener('hashchange', function () { moTrang(location.hash.slice(1)); });
     tinhDam(); tinhSan();
     dungHome();
+    demLuot();
     try { var bao1 = sessionStorage.getItem('pva_tcxd_bao'); if (bao1) { sessionStorage.removeItem('pva_tcxd_bao'); setTimeout(function () { toast(bao1); }, 300); } } catch (e) { }
     moTrang(location.hash.slice(1) || 'home');
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
