@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.14.13';
+  var VERSION = '2026.12.14.14';
   var goiYCai = function () { };
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
@@ -51,10 +51,10 @@
     { id: 'taitrong', nhom: 'Bảng tra', ten: 'Tải trọng & tác động', mo: 'Trọng lượng vật liệu · hoạt tải · hệ số tin cậy · gió · cấp hậu quả (TCVN 2737:2023)', tu: 'tai trong tac dong trong luong rieng vat lieu hoat tai he so tin cay vuot tai gio vung gio w0 k(z) cap hau qua tinh tai lop san 2737' },
     { id: 'bangthep', nhom: 'Bảng tra', ten: 'Diện tích cốt thép', mo: 'Diện tích theo số thanh và theo bước rải · trọng lượng kg/m', tu: 'bang tra dien tich thep thanh kg/m trong luong' },
     { id: 'vatlieu', nhom: 'Bảng tra', ten: 'Bê tông – cốt thép', mo: 'Rb, Rbt, Eb · Rs, Rsc, Rsw, Es, ξR, αR · độ võng, vết nứt giới hạn', tu: 'vat lieu be tong mac cap ben cot thep rb rs cb400 b20 m250 xir alphar do vong khe nut vet nut gioi han' },
+    { id: 'neo', nhom: 'Bảng tra', ten: 'Neo & nối thép', mo: 'Chiều dài neo, nối chồng theo TCVN 5574:2018 · bảng tra theo Ø · lớp bảo vệ, khoảng hở', tu: 'neo noi chong thep chieu dai neo l0an llap lan cau tao lop bao ve khoang ho bang 19 10.3.5 10.3.6' },
     { id: 'donvi', nhom: 'Công cụ', ten: 'Đổi đơn vị', mo: 'Ứng suất, lực, tải phân bố, mômen, chiều dài, diện tích', tu: 'doi don vi quy doi mpa kn kg tan' },
     { id: 'noisuy', nhom: 'Công cụ', ten: 'Nội suy', mo: 'Nội suy tuyến tính 1 chiều và song tuyến tính 2 chiều', tu: 'noi suy tuyen tinh bang tra interpolation' },
-    { id: 'noiluc', nhom: 'Công cụ', ten: 'Biểu đồ M, Q dầm', mo: 'Bảng tra sơ đồ dầm cơ bản · phản lực, mômen, lực cắt · cộng tác dụng nhiều tải', tu: 'noi luc bieu do momen luc cat mq dam don gian cong xon ngam khop phan luc so do' },
-    { id: 'neo', nhom: 'Công cụ', ten: 'Neo & nối thép', mo: 'Chiều dài neo, nối chồng theo TCVN 5574:2018 · bảng tra theo Ø · lớp bảo vệ, khoảng hở', tu: 'neo noi chong thep chieu dai neo l0an llap lan cau tao lop bao ve khoang ho bang 19 10.3.5 10.3.6' }
+    { id: 'noiluc', nhom: 'Công cụ', ten: 'Biểu đồ M, Q dầm', mo: 'Bảng tra sơ đồ dầm cơ bản · phản lực, mômen, lực cắt · cộng tác dụng nhiều tải', tu: 'noi luc bieu do momen luc cat mq dam don gian cong xon ngam khop phan luc so do' }
   ];
 
   /* ---------------------------------------------------------------- tiện ích */
@@ -730,15 +730,15 @@
   // tên ngắn trên ô Trang chủ (tên đầy đủ vẫn ở thanh bên và tiêu đề trang)
   var NGAN = { taitrong: 'Tải trọng', bangthep: 'Diện tích thép', vatlieu: 'Bê tông – thép', noiluc: 'Biểu đồ M,\u00a0Q', ktvl: 'Cường độ thép', kthan: 'Liên kết hàn', ktbl: 'Bu lông', ktod: 'Ổn định nén' };
   function dungHome() {
-    // ô "Cài app" lấp chỗ trống hàng Bảng tra — chỉ hiện trên điện thoại, chưa cài
+    // ô "Cài app" lấp chỗ trống hàng Công cụ — chỉ hiện trên điện thoại, chưa cài
     var CAI = '<button class="ho ho-cai" id="hoCai" title="Cách cài thành ứng dụng" style="--c:#F472B6"><span class="ho-ic"><svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M12 7v7.5M9 11.5l3 3 3-3M10.5 18.5h3"/></svg></span><b>Cài app</b></button>';
     var h = '', nhom = '';
     TRANG.forEach(function (t) {
       if (t.id === 'home') return;
-      if (t.nhom !== nhom) { if (nhom === 'Bảng tra') h += CAI; if (nhom) h += '</div></div>'; nhom = t.nhom; h += '<div class="hn"><div class="hn-ten">' + esc(nhom) + '</div><div class="hn-luoi">'; }
+      if (t.nhom !== nhom) { if (nhom) h += '</div></div>'; nhom = t.nhom; h += '<div class="hn"><div class="hn-ten">' + esc(nhom) + '</div><div class="hn-luoi">'; }
       h += '<button class="ho" data-p="' + t.id + '" title="' + esc(t.ten + ' — ' + t.mo) + '" style="--c:' + (MAU_IC[t.id] || '#8FB0D8') + '"><span class="ho-ic">' + ic(t.id) + '</span><b>' + esc(NGAN[t.id] || t.ten) + '</b></button>';
     });
-    if (nhom === 'Bảng tra') h += CAI;
+    h += CAI;
     h += '</div></div><div class="trong" id="homeTrong" hidden>Không có mục nào khớp. Thử từ khác, ví dụ "dam", "gio", "rb".</div>';
     $('homeLuoi').innerHTML = h;
     $('homeLuoi').onclick = function (e) { var b = e.target.closest('.ho'); if (!b) return; if (b.id === 'hoCai') { if ($('homeCai').hidden || !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { $('hopHD').classList.add('on'); $('ndHD').scrollTop = 0; } else goiYCai(true); } else moTrang(b.dataset.p); };
