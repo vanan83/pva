@@ -1,7 +1,7 @@
 /* PVA Bách khoa Toán học — giao diện: trang chủ, chuyên đề, lớp, trang kiến thức, công cụ, tìm kiếm, đã lưu. */
 (function () {
   'use strict';
-  const VERSION = '2026.12.14.1';
+  const VERSION = '2026.12.14.2';
   // VERSION_NOTE: bản đầu — 14 chuyên đề, mục kiến thức theo SGK Kết nối tri thức 6–12, 26 bảng tra, 14 công cụ tương tác.
   const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
   const esc = BK.esc;
@@ -283,7 +283,7 @@
     const daCai = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     $('#noi').innerHTML = `<div class="dau-cd" style="--m:#0891b2;--m2:#22d3ee"><span class="cd-ic to">${IC.hd}</span><div><div class="vet"><a href="#/">Trang chủ</a></div><h1>Hướng dẫn sử dụng</h1><p>Dùng trên máy tính, iPad, điện thoại — tra cứu được cả khi không có mạng</p></div></div>
     <section class="phan m-xanh"><h2>Cài thành ứng dụng</h2><div class="than">${daCai ? '<p>✅ Bạn đang dùng bản đã cài.</p>' : `
-      <button class="nut chinh" id="nutCai" ${suKienCai ? '' : 'hidden'}>Cài ngay</button>
+      <button class="nut chinh" id="nutCai" ${suKienCai ? '' : 'hidden'}>Cài ngay</button> <button class="nut" id="nutHdCai">Xem cách cài trên máy này</button>
       <ul class="ds"><li><b>iPhone, iPad (Safari):</b> bấm nút <b>Chia sẻ</b> ⬆ › <b>Thêm vào MH chính</b>.</li><li><b>Android (Chrome):</b> bấm <b>⋮</b> › <b>Cài đặt ứng dụng</b> (hoặc Thêm vào màn hình chính).</li><li><b>Máy tính (Chrome, Edge):</b> bấm biểu tượng cài đặt ở cuối thanh địa chỉ.</li></ul>`}
       <p>Sau lần mở đầu tiên, toàn bộ dữ liệu được lưu trên máy: tra cứu được khi mất mạng.</p></div></section>
     <section class="phan m-cham"><h2>Cách tra cứu</h2><div class="than"><ol class="ds">
@@ -296,6 +296,7 @@
       <li>Bấm <b>In / PDF</b> để in trang kiến thức (tự mở hết lời giải) hoặc lưu thành PDF.</li>
       <li>Bấm biểu tượng ⧉ cạnh công thức để chép mã LaTeX dán vào Word (Equation › LaTeX), MathType, Overleaf.</li></ol></div></section>
     <section class="phan m-xam"><h2>Thông tin</h2><div class="than"><p>Nội dung biên soạn theo chương trình GDPT 2018 và bộ SGK Toán <b>Kết nối tri thức với cuộc sống</b> lớp 6 – 12. Mã mục (DS, GT, LG, HH, DT, CM, VT, KG, OX, XS, TT, BT) giữ nguyên để giáo viên dẫn chiếu khi giảng dạy.</p><p>Phạm Văn An · 0848 355 888 · <a href="https://www.pva.edu.vn" target="_blank" rel="noopener">www.pva.edu.vn</a></p></div></section>`;
+    const hb = $('#nutHdCai'); if (hb) hb.onclick = () => goiYCai(true);
     const b = $('#nutCai'); if (b) b.onclick = async () => { if (!suKienCai) return; suKienCai.prompt(); await suKienCai.userChoice; suKienCai = null; b.hidden = true; };
   }
 
@@ -378,6 +379,37 @@
     let daTai = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (coSan && !daTai) { daTai = true; location.reload(); } });
   }
+
+
+  // ------------------------------------------------------------------ GỢI Ý CÀI APP (điện thoại, máy tính bảng)
+  function goiYCai(epHien) {
+    const ua = navigator.userAgent || '';
+    const daCai = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    const dt = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(ua);
+    if (daCai || (!epHien && (!dt || (S.hoanCai && Date.now() - S.hoanCai < 7 * 864e5)))) return;
+    if ($('#tamCai')) return;
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const trongApp = (ua.match(/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|TikTok|musical_ly|Line\//i) || [])[0];
+    const tenApp = !trongApp ? '' : /zalo/i.test(trongApp) ? 'Zalo' : /insta/i.test(trongApp) ? 'Instagram' : /tiktok|musical/i.test(trongApp) ? 'TikTok' : /line/i.test(trongApp) ? 'Line' : 'Facebook';
+    const chiaSe = '<svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+    let than;
+    if (trongApp) than = `<p>Bạn đang mở trong <b>${tenApp}</b> — trình duyệt này không cài được ứng dụng.</p><ol><li>Bấm <b>•••</b> (hoặc <b>⋮</b>) ở góc trên bên phải.</li><li>Chọn <b>Mở bằng trình duyệt</b> (${ios ? 'Safari' : 'Chrome'}).</li><li>Mở lại trang, bảng hướng dẫn cài sẽ hiện ra.</li></ol><button class="nut chinh" id="tcChep">Chép đường link</button>`;
+    else if (ios) than = `<ol><li>Bấm nút <b>Chia sẻ</b> <span class="k-ic">${chiaSe}</span> ở thanh dưới (iPad: góc trên).</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b> — biểu tượng Bách khoa Toán xuất hiện trên màn hình.</li></ol>`;
+    else than = suKienCai ? `<p>Cài vào máy để mở nhanh như app, tra cứu cả khi <b>không có mạng</b>.</p><button class="nut chinh" id="tcCai">Cài ngay</button>`
+      : `<ol><li>Bấm <b>⋮</b> ở góc trên bên phải trình duyệt.</li><li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li><li>Bấm <b>Cài đặt</b> để xác nhận.</li></ol>`;
+    const el = document.createElement('div');
+    el.id = 'tamCai'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cài ứng dụng');
+    el.innerHTML = `<div class="tc-hop"><button class="tc-dong" aria-label="Đóng">✕</button><div class="tc-dau"><img src="icon-192.png" alt="" width="52" height="52"><div><b>Cài Bách khoa Toán lên máy</b><span>Mở nhanh từ màn hình chính · dùng được khi mất mạng</span></div></div><div class="tc-than">${than}</div><button class="tc-sau">Để sau</button></div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('hien'));
+    const dong = () => { S.hoanCai = Date.now(); luu(); el.classList.remove('hien'); setTimeout(() => el.remove(), 250); };
+    el.querySelector('.tc-dong').onclick = dong; el.querySelector('.tc-sau').onclick = dong;
+    el.onclick = (e) => { if (e.target === el) dong(); };
+    const c = $('#tcCai'); if (c) c.onclick = async () => { suKienCai.prompt(); const r = await suKienCai.userChoice; suKienCai = null; if (r && r.outcome === 'accepted') { el.remove(); } else dong(); };
+    const l = $('#tcChep'); if (l) l.onclick = () => chep(location.href.split('#')[0], 'Đã chép link — dán vào Safari/Chrome');
+  }
+  window.addEventListener('appinstalled', () => { const t = $('#tamCai'); if (t) t.remove(); });
+  setTimeout(() => goiYCai(false), 5000);
 
   // lăn chuột trên ô chọn / ô số: cuộn trang, không đổi giá trị
   document.addEventListener('wheel', (e) => {

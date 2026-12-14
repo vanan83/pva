@@ -146,7 +146,7 @@
   // ============================================================ HÌNH HỌC CƠ BẢN
   H.diemduong = () => {
     let s = '';
-    const a = P(20, 40), b = P(300, 40); s += L(a, b, 's') + D(P(80, 40)) + T(P(80, 40), 'A', -4, -8, 'ten') + T(P(300, 40), 'd', -8, -8, 'ten') + T(P(150, 30), 'Đường thẳng d (không giới hạn hai phía)', 0, 0, 'cap');
+    const a = P(20, 40), b = P(300, 40); s += L(a, b, 's') + D(P(80, 40)) + T(P(80, 40), 'A', -4, -8, 'ten') + T(P(300, 40), 'd', -8, -8, 'ten') + T(P(120, 30), 'Đường thẳng d', 0, 0, 'cap');
     s += L(P(60, 95), P(300, 95), 's') + D(P(60, 95)) + T(P(60, 95), 'O', -16, 5, 'ten') + T(P(300, 95), 'x', -6, -8, 'ten') + T(P(130, 85), 'Tia Ox (gốc O)', 0, 0, 'cap');
     s += L(P(60, 150), P(240, 150), 's') + D(P(60, 150)) + D(P(240, 150)) + T(P(60, 150), 'A', -16, 5, 'ten') + T(P(240, 150), 'B', 8, 5, 'ten') + T(P(110, 140), 'Đoạn thẳng AB', 0, 0, 'cap');
     return S(320, 170, s);
@@ -187,10 +187,11 @@
   H.tgvuongcan = () => { const A = P(80, 185), B = P(80, 40), Cc = P(225, 185); return S(320, 205, tg(A, B, Cc, VG(B, A, Cc, 12) + GB(A, B) + GB(A, Cc) + CG(A, B, Cc, 18) + CG(B, Cc, A, 18) + T(P(180, 70), 'B̂ = Ĉ = 45°', 0, 0, 'cap'))); };
   H.tgtu = () => { const A = P(110, 120), B = P(30, 185), Cc = P(300, 185); return S(320, 205, tg(A, B, Cc, CG(B, A, Cc, 16, 1, 'mk do') + T(A, 'Â > 90°', 30, 0, 'cap'))); };
   H.pytago = () => {
-    const A = P(130, 160), B = P(130, 80), Cc = P(230, 160);
-    const sq = (p, q, c) => { const v = sub(q, p), n = P(v.y, -v.x); return PG([p, q, add(q, n), add(p, n)], c); };
+    const A = P(100, 170), B = P(100, 110), Cc = P(180, 170);
+    const G0 = cen([A, B, Cc]);
+    const sq = (p, q, c) => { const v = sub(q, p); let n = P(v.y, -v.x); const m = mid(p, q); if ((n.x * (G0.x - m.x) + n.y * (G0.y - m.y)) > 0) n = P(-n.x, -n.y); return PG([p, q, add(q, n), add(p, n)], c); };
     // hình vuông dựng ra ngoài
-    return S(330, 270, sq(B, A, 'f2') + sq(A, Cc, 'f3') + sq(Cc, B, 'f4') + PG([A, B, Cc], 'f') + VG(B, A, Cc, 9) + TEN({ A, B, C: Cc }, cen([A, B, Cc])) + T(P(80, 125), 'AB²', 0, 0, 'cap') + T(P(170, 220), 'AC²', 0, 0, 'cap') + T(P(220, 90), 'BC²', 0, 0, 'cap'));
+    return S(290, 262, sq(B, A, 'f2') + sq(A, Cc, 'f3') + sq(Cc, B, 'f4') + PG([A, B, Cc], 'f') + VG(B, A, Cc, 9) + TEN({ A, B, C: Cc }, cen([A, B, Cc])) + T(P(54, 145), 'AB²', 0, 0, 'cap') + T(P(128, 215), 'AC²', 0, 0, 'cap') + T(P(188, 78), 'BC²', 0, 0, 'cap'));
   };
   H.tgbang = () => { const t = (dx, n) => { const A = P(80 + dx, 30), B = P(20 + dx, 160), Cc = P(140 + dx, 160); return PG([A, B, Cc], 'f') + GB(A, B, 1) + GB(B, Cc, 2) + GB(A, Cc, 3) + CG(Cc, B, A, 16) + TEN(n === 1 ? { A, B, C: Cc } : { "A'": A, "B'": B, "C'": Cc }, cen([A, B, Cc])); }; return S(330, 185, t(10, 1) + t(170, 2)); };
   H.tgdongdang = () => { const A = P(70, 70), B = P(20, 170), Cc = P(130, 170); const k = 1.45, o = P(150, 0); const A2 = add(o, P(70 * k - 20, 170 - 100 * k)), B2 = add(o, P(20 * k - 20, 170)), C2 = add(o, P(130 * k - 20, 170)); return S(340, 190, PG([A, B, Cc], 'f') + CG(Cc, B, A, 14) + CG(B, Cc, A, 14, 2) + TEN({ A, B, C: Cc }, cen([A, B, Cc])) + PG([A2, B2, C2], 'f2') + CG(C2, B2, A2, 14) + CG(B2, C2, A2, 14, 2) + TEN({ "A'": A2, "B'": B2, "C'": C2 }, cen([A2, B2, C2]))); };
@@ -229,8 +230,8 @@
   const O0 = P(160, 115), R0 = 85;
   H.duongtron = () => { const A = tren(O0, R0, 160), B = tren(O0, R0, 340), M = tren(O0, R0, 60), N = tren(O0, R0, 120 - 90); const K = tren(O0, R0, 230), Q = tren(O0, R0, 290); return S(320, 230, C(O0, R0, 'f s') + L(A, B, 's2') + L(K, Q, 's3') + L(O0, M, 'd') + D(O0) + D(A) + D(B) + D(M) + T(O0, 'O', -4, 16, 'ten') + T(A, 'A', -14, 0, 'ten') + T(B, 'B', 6, 6, 'ten') + T(mid(O0, M), 'R', 6, 0, 'canh') + T(P(120, 228), 'AB: đường kính · dây cung dưới', -40, 0, 'cap')); };
   H.daycung = () => { const A = tren(O0, R0, 200), B = tren(O0, R0, 340), Hh = mid(A, B); return S(320, 220, C(O0, R0, 'f s') + L(A, B, 's2') + L(O0, Hh, 's3') + VG(O0, Hh, B, 7) + L(O0, B, 'd') + GB(A, Hh) + GB(Hh, B) + D(O0) + T(O0, 'O', -4, -8, 'ten') + T(A, 'A', -14, 4, 'ten') + T(B, 'B', 6, 4, 'ten') + T(Hh, 'H', -4, 16, 'ten') + T(mid(O0, Hh), 'd', 5, 0, 'canh')); };
-  H.vtdtdt = () => { const c = (x, d, ten) => { const O = P(x, 85), r = 38; return C(O, r, 'f s') + D(O) + L(P(x - 52, 85 + d), P(x + 52, 85 + d), 's2') + T(P(x - 40, 150), ten, 0, 0, 'cap'); }; return S(340, 165, c(55, 15, 'd < R: 2 điểm') + c(170, 38, 'd = R: tiếp xúc') + c(285, 55, 'd > R: không chung')); };
-  H.vt2dt = () => { const c = (x, d, ten) => C(P(x - d / 2, 80), 30, 'f s') + C(P(x + d / 2, 80), 22, 'f2 s2') + T(P(x - 42, 140), ten, 0, 0, 'cap nho'); return S(340, 150, c(45, 34, 'cắt nhau') + c(130, 52, 'tiếp xúc ngoài') + c(215, 8, 'tiếp xúc trong') + c(295, 70, 'ngoài nhau')); };
+  H.vtdtdt = () => { const c = (x, d, ten) => { const O = P(x, 85), r = 38; return C(O, r, 'f s') + D(O) + L(P(x - 52, 85 + d), P(x + 52, 85 + d), 's2') + T(P(x - 40, 150), ten, 0, 0, 'cap'); }; return S(340, 165, c(55, 15, 'd < R: cắt') + c(170, 38, 'd = R: tiếp xúc') + c(282, 55, 'd > R: rời nhau')); };
+  H.vt2dt = () => { const c = (x, d, ten) => C(P(x - d / 2, 80), 30, 'f s') + C(P(x + d / 2, 80), 22, 'f2 s2') + T(P(x - 42, 140), ten, 0, 0, 'cap nho'); return S(380, 150, c(45, 34, 'cắt nhau') + c(138, 52, 'tiếp xúc ngoài') + c(228, 8, 'tiếp xúc trong') + c(318, 62, 'ngoài nhau')); };
   H.tieptuyen = () => { const A = tren(O0, R0, 60), u = unit(sub(A, O0)), v = P(-u.y, u.x); return S(320, 220, C(O0, R0, 'f s') + L(O0, A, 's3') + L(add(A, mul(v, 120)), sub(A, mul(v, 110)), 's2') + VG(O0, A, add(A, mul(v, 60)), 8) + D(O0) + D(A) + T(O0, 'O', -4, 16, 'ten') + T(A, 'A', 6, -8, 'ten') + T(P(10, 215), 'Tiếp tuyến tại A vuông góc với bán kính OA', 0, 0, 'cap')); };
   H.haitieptuyen = () => { const O = P(110, 110), R = 60, M = P(300, 110); const d = len(sub(M, O)), a = Math.acos(R / d) * 180 / Math.PI; const A = tren(O, R, a), B = tren(O, R, -a); return S(330, 220, C(O, R, 'f s') + L(M, A, 's2') + L(M, B, 's2') + L(O, M, 'd') + L(O, A, 's3') + L(O, B, 's3') + VG(O, A, M, 7) + VG(O, B, M, 7) + GB(M, A) + GB(M, B) + D(O) + D(M) + TEN({ O, M, A, B }, P(200, 110))); };
   H.goctam = () => { const A = tren(O0, R0, 150), B = tren(O0, R0, 40); return S(320, 220, C(O0, R0, 'f s') + cung(O0, R0, 40, 150, 's2 day') + L(O0, A, 's3') + L(O0, B, 's3') + CG(B, O0, A, 18, 1, 'mk do') + D(O0) + TEN({ A, B }, O0) + T(O0, 'O', -4, 18, 'ten') + T(P(150, 215), 'Góc ở tâm AOB = số đo cung AB', -120, 0, 'cap')); };
@@ -254,7 +255,7 @@
     return S(330, 245, s);
   };
   H.daulg = () => { const O = P(160, 110); let s = C(O, 90, 's') + L(P(40, 110), P(280, 110), 'truc') + L(P(160, 10), P(160, 210), 'truc'); const g = [['I', '+ + + +', 60, 50], ['II', '+ − − −', 60, 130], ['III', '− − + +', 60, 230], ['IV', '− + − −', 60, 310]]; g.forEach(([n, d, r, a]) => { const p = tren(O, 52, a); s += T(p, 'Góc ' + n, -22, -8, 'cap') + T(p, d, -26, 8, 'so dam'); }); return S(320, 225, s + T(P(10, 222), 'Thứ tự dấu: sin cos tan cot', 0, 0, 'cap')); };
-  H.tslggocnhon = () => { const A = P(40, 180), B = P(280, 180), Cc = P(280, 40); return S(320, 205, PG([A, B, Cc], 'f') + VG(A, B, Cc, 10) + CG(B, A, Cc, 30, 1, 'mk do') + T(A, 'α', 36, -6, 'cap do') + T(mid(B, Cc), 'cạnh đối', 6, 0, 'cap') + T(mid(A, B), 'cạnh kề', -20, 18, 'cap') + T(mid(A, Cc), 'cạnh huyền', -70, -6, 'cap') + TEN({ A, B, C: Cc }, cen([A, B, Cc]))); };
+  H.tslggocnhon = () => { const A = P(20, 180), B = P(240, 180), Cc = P(240, 40); return S(320, 205, PG([A, B, Cc], 'f') + VG(A, B, Cc, 10) + CG(B, A, Cc, 30, 1, 'mk do') + T(A, 'α', 36, -6, 'cap do') + T(mid(B, Cc), 'cạnh đối', 6, 0, 'cap') + T(mid(A, B), 'cạnh kề', -20, 18, 'cap') + T(mid(A, Cc), 'cạnh huyền', -70, -6, 'cap') + TEN({ A, B, C: Cc }, cen([A, B, Cc]))); };
   H.sincos = () => H.veDoThi([{ f: 'sin(x)', nhan: 'y = sin x' }, { f: 'cos(x)', nhan: 'y = cos x' }], { x0: -7, x1: 7, y0: -1.6, y1: 1.6, w: 360, h: 200 });
   H.tancot = () => H.veDoThi([{ f: 'tan(x)', nhan: 'y = tan x' }], { x0: -5, x1: 5, y0: -4, y1: 4, dung: [-Math.PI / 2, Math.PI / 2, -3 * Math.PI / 2, 3 * Math.PI / 2] });
 
@@ -290,7 +291,9 @@
   const K3 = (x, y, z, o = P(90, 190), k = 0.5) => P(o.x + x + y * k * 0.72, o.y - z - y * k * 0.72);
   const canh = (a, b, an) => L(a, b, an ? 'd' : 's');
   H.hop = (a) => {
-    const [x, y, z] = (a || '170,120,100').split(',').map(Number);
+    let [x, y, z] = (a || '170,120,100').split(',').map(Number);
+    // nhận cả kích thước thật (vd 4,2.5,2): quy về khung ~170 px, giữ tỉ lệ
+    const m = Math.max(x, y * 0.75, z * 1.15) || 1, k = 165 / m; x *= k; y *= k; z *= k;
     const p = (i, j, k) => K3(i * x, j * y, k * z, P(40, 200));
     const A = p(0, 0, 0), B = p(1, 0, 0), Cc = p(1, 1, 0), D2 = p(0, 1, 0), A1 = p(0, 0, 1), B1 = p(1, 0, 1), C1 = p(1, 1, 1), D1 = p(0, 1, 1);
     return S(330, 215, PG([A1, B1, C1, D1], 'f') + PG([A, B, B1, A1], 'f2') + canh(A, B) + canh(B, Cc) + canh(Cc, D2, 1) + canh(D2, A, 1) + canh(A1, B1) + canh(B1, C1) + canh(C1, D1) + canh(D1, A1) + canh(A, A1) + canh(B, B1) + canh(Cc, C1) + canh(D2, D1, 1) + L(A, C1, 's2 mong') + TEN({ A, B, C: Cc, D: D2, "A'": A1, "B'": B1, "C'": C1, "D'": D1 }, mid(A, C1)) + T(mid(A, B), 'a', 0, 16, 'canh') + T(mid(B, Cc), 'b', 8, 8, 'canh') + T(mid(B, B1), 'c', 6, 0, 'canh'));
@@ -308,7 +311,7 @@
   H.giaotuyen = () => { const P1 = [P(20, 140), P(220, 140), P(300, 80), P(100, 80)], P2 = [P(120, 20), P(200, 20), P(200, 160), P(120, 160)]; return S(330, 190, PG(P1, 'f2') + PG([P(140, 30), P(200, 50), P(200, 160), P(140, 140)], 'f3') + L(P(140, 110), P(200, 110), 's2 day') + T(P(205, 112), 'giao tuyến', 0, 0, 'cap do') + T(P(30, 135), '(P)', 0, 0, 'ten') + T(P(150, 45), '(Q)', 0, 0, 'ten')); };
   H.dtvgmp = () => { const a = P(30, 170), b = P(230, 170), c = P(300, 90), d = P(100, 90), O = P(165, 130); return S(330, 200, PG([a, b, c, d], 'f2') + L(O, P(165, 15), 's2') + L(O, P(80, 130), 's') + L(O, P(230, 112), 's') + VG(P(165, 30), O, P(80, 130), 8) + VG(P(165, 30), O, P(230, 112), 8) + D(O) + T(P(165, 15), 'd', 8, 6, 'ten') + T(P(40, 165), '(P)', 0, 0, 'ten') + T(P(10, 196), 'd ⊥ hai đường cắt nhau trong (P) ⇒ d ⊥ (P)', 0, 0, 'cap')); };
   H.gocdtmp = () => { const a = P(30, 170), b = P(230, 170), c = P(300, 90), d = P(100, 90), A = P(90, 130), M = P(220, 40), Hh = P(220, 130); return S(330, 200, PG([a, b, c, d], 'f2') + L(A, M, 's2') + L(M, Hh, 'd') + L(A, Hh, 's3') + VG(M, Hh, A, 7) + CG(Hh, A, M, 26, 1, 'mk do') + D(A) + D(M) + D(Hh) + T(A, 'A', -14, 4, 'ten') + T(M, 'M', 6, 0, 'ten') + T(Hh, 'H', 6, 12, 'ten') + T(P(10, 196), 'Góc giữa d và (P) là góc MAH (H là hình chiếu của M)', 0, 0, 'cap')); };
-  H.nhidien = () => { const A = P(60, 150), B = P(250, 150), Q1 = P(130, 40), O = P(160, 150); return S(330, 200, PG([P(20, 150), P(290, 150), P(320, 190), P(50, 190)], 'f2') + PG([P(20, 150), P(290, 150), P(240, 40), P(-30, 40)], 'f3') + L(P(20, 150), P(290, 150), 's day') + L(O, P(200, 185), 's2') + L(O, P(110, 45), 's2') + CG(P(200, 185), O, P(110, 45), 22, 1, 'mk do') + T(P(290, 150), 'Δ', 6, 4, 'ten') + T(P(10, 20), 'Hai tia cùng vuông góc với cạnh Δ', 0, 0, 'cap')); };
+  H.nhidien = () => { const A = P(60, 150), B = P(250, 150), Q1 = P(130, 40), O = P(160, 150); return S(360, 200, '<g transform="translate(34,0)">' + PG([P(20, 150), P(290, 150), P(320, 190), P(50, 190)], 'f2') + PG([P(20, 150), P(290, 150), P(240, 40), P(-30, 40)], 'f3') + L(P(20, 150), P(290, 150), 's day') + L(O, P(200, 185), 's2') + L(O, P(110, 45), 's2') + CG(P(200, 185), O, P(110, 45), 22, 1, 'mk do') + T(P(290, 150), 'Δ', 6, 4, 'ten') + T(P(10, 20), 'Hai tia cùng vuông góc với cạnh Δ', 0, 0, 'cap') + '</g>'); };
   H.kccheo = () => { const a1 = P(30, 60), a2 = P(300, 60), b1 = P(60, 190), b2 = P(280, 110), M = P(170, 60), N = P(170, 150); return S(330, 205, L(a1, a2, 's') + L(b1, b2, 's') + L(M, N, 's2') + VG(a2, M, N, 7) + D(M) + D(N) + T(a1, 'a', 0, -6, 'ten') + T(b1, 'b', -12, 0, 'ten') + T(M, 'M', -4, -8, 'ten') + T(N, 'N', 6, 14, 'ten') + T(P(10, 200), 'MN: đoạn vuông góc chung của a và b', 0, 0, 'cap')); };
   H.oxyz = () => { const O = P(130, 130); return S(320, 220, MT(O, P(290, 130), 'truc') + MT(O, P(130, 10), 'truc') + MT(O, P(40, 210), 'truc') + T(P(290, 130), 'y', -4, -8, 'ten') + T(P(130, 10), 'z', 8, 6, 'ten') + T(P(40, 210), 'x', -12, 0, 'ten') + T(O, 'O', -14, -4, 'ten') + L(P(90, 170), P(230, 170), 'd') + L(P(230, 170), P(270, 130), 'd') + L(P(230, 170), P(230, 70), 'd') + D(P(230, 70), 'do') + T(P(230, 70), 'M(x;y;z)', 6, -4, 'ten')); };
   H.matcau = () => H.cau();

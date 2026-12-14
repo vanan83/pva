@@ -51,6 +51,7 @@ mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; 
 .top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 28px; background: color-mix(in srgb, var(--nen) 82%, transparent); backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid color-mix(in srgb, var(--vien) 70%, transparent); }
 .o-tim { flex: 1; max-width: 620px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--vien); background: var(--mat); border-radius: 12px; color: var(--mo); text-align: left; box-shadow: var(--bong); transition: border-color .15s; }
 .o-tim:hover { border-color: var(--chinh); }
+.o-tim { min-width: 0; }
 .o-tim span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nut-tron { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; border: 1px solid var(--vien); background: var(--mat); color: var(--chu2); flex: none; }
 .nut-tron:hover { color: var(--chinh); border-color: var(--chinh); }
@@ -373,6 +374,23 @@ textarea { resize: vertical; }
 .tk-chu em { display: block; font-style: normal; font-size: 12.5px; color: var(--mo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tim-chan { display: flex; gap: 16px; padding: 9px 18px; border-top: 1px solid var(--vien); font-size: 12px; color: var(--mo); }
 .tim-chan kbd { margin-right: 3px; }
+/* bảng gợi ý cài app */
+#tamCai { position: fixed; inset: 0; z-index: 110; display: flex; align-items: flex-end; justify-content: center; background: rgba(15, 23, 42, 0); transition: background .25s; padding: 0 10px max(10px, env(safe-area-inset-bottom)); }
+#tamCai.hien { background: rgba(15, 23, 42, .45); }
+.tc-hop { position: relative; width: 100%; max-width: 460px; background: var(--mat); color: var(--chu); border-radius: 22px; padding: 18px 18px 12px; box-shadow: 0 -10px 40px rgba(0, 0, 0, .3); transform: translateY(110%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+#tamCai.hien .tc-hop { transform: none; }
+.tc-dong { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--mat2); color: var(--mo); font-size: 15px; cursor: pointer; }
+.tc-dau { display: flex; gap: 12px; align-items: center; padding-right: 36px; }
+.tc-dau img { border-radius: 14px; box-shadow: 0 6px 16px rgba(55, 48, 163, .35); flex: none; }
+.tc-dau b { display: block; font-size: 17px; }
+.tc-dau span { display: block; font-size: 13px; color: var(--mo); margin-top: 2px; }
+.tc-than { font-size: 15px; margin: 14px 0 6px; }
+.tc-than p { margin: 0 0 10px; }
+.tc-than ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.tc-than .nut { width: 100%; justify-content: center; margin-top: 12px; }
+.k-ic { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--chinh) 14%, transparent); color: var(--chinh); vertical-align: middle; }
+.k-ic .i { width: 18px; height: 18px; stroke-width: 2.2; }
+.tc-sau { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 0; background: none; color: var(--mo); font: inherit; font-size: 14px; cursor: pointer; }
 #bao { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 30px); opacity: 0; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 14px; z-index: 120; transition: all .2s; pointer-events: none; box-shadow: var(--bong2); }
 #bao.hien { opacity: 1; transform: translate(-50%, 0); }
 
@@ -399,6 +417,7 @@ textarea { resize: vertical; }
   .top { padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); gap: 8px; }
   .o-tim { padding: 9px 12px; }
   .o-tim kbd { display: none; }
+  .brand-nho { min-width: 0; }
   #noi { padding: 16px 14px 96px; }
   .chan { padding-bottom: 96px; }
   #duoi { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: color-mix(in srgb, var(--mat) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--vien); padding: 6px 6px max(6px, env(safe-area-inset-bottom)); }
@@ -444,6 +463,13 @@ textarea { resize: vertical; }
   .luoi-cu { grid-template-columns: 1fr 1fr; }
   .tac-vu .nut span { font-size: 13px; }
   .hang .o { flex: 1 1 90px; }
+}
+@media (max-width: 560px) {
+  .top a[href="#/huong-dan"] { display: none; } /* Hướng dẫn vẫn có trong menu */
+  .o-tim { padding: 9px 11px; gap: 7px; }
+}
+@media (max-width: 440px) {
+  .brand-nho b { display: none; }
 }
 @media (max-width: 380px) {
   .brand-nho b { display: none; }
