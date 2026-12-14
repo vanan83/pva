@@ -1,6 +1,27 @@
-/* Chuyên đề TỌA ĐỘ KHÔNG GIAN Oxyz — OX01–OX12 */
+/* Chuyên đề TỌA ĐỘ KHÔNG GIAN Oxyz — OX01–OX13 */
 BK.nap('ox', String.raw`
 @@ Vectơ và tọa độ trong không gian
+@OX13 | Vectơ trong không gian | 12 | CB | vecto khong gian, quy tac hinh hop, trong tam tu dien, tich vo huong khong gian, goc giua hai vecto | Vectors in space
+# Khái niệm
+Vectơ trong không gian được định nghĩa như trong mặt phẳng: đoạn thẳng có hướng. Các phép **cộng, trừ, nhân với một số** và **tích vô hướng** giữ nguyên định nghĩa và tính chất (quy tắc ba điểm, quy tắc hình bình hành…).
+# Công thức
+Quy tắc hình hộp (ABCD.A'B'C'D') :: \vt{AB}+\vt{AD}+\vt{AA'}=\vt{AC'}
+Trung điểm I của AB :: \vt{MA}+\vt{MB}=2\vt{MI}
+Trọng tâm G của tứ diện ABCD :: \vt{GA}+\vt{GB}+\vt{GC}+\vt{GD}=\vec0
+Tích vô hướng :: \vec a\cdot\vec b=|\vec a|\cdot|\vec b|\cos(\vec a,\vec b)
+# Ví dụ
+? Cho hình hộp $ABCD.A'B'C'D'$. Chứng minh $\vt{AB}+\vt{B'C'}+\vt{DD'}=\vt{AC'}$.
+$\vt{B'C'}=\vt{BC}$, $\vt{DD'}=\vt{CC'}$ nên tổng bằng $\vt{AB}+\vt{BC}+\vt{CC'}=\vt{AC'}$.
+? Tứ diện đều $ABCD$ cạnh $a$. Tính $\vt{AB}\cdot\vt{AC}$.
+Góc $BAC=60^\circ$ nên $\vt{AB}\cdot\vt{AC}=a\cdot a\cdot\cos60^\circ=\dfrac{a^2}2$.
+? Hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính góc giữa $\vt{AC}$ và $\vt{A'D}$.
+Gắn $A(0;0;0)$, $C(a;a;0)$, $A'(0;0;a)$, $D(0;a;0)$: $\vt{AC}=(a;a;0)$, $\vt{A'D}=(0;a;-a)$. $\cos=\dfrac{a^2}{a\sqrt2\cdot a\sqrt2}=\dfrac12$, góc bằng $60^\circ$.
+# Lỗi sai
+- Dùng quy tắc hình bình hành cho ba vectơ không đồng phẳng (phải dùng **quy tắc hình hộp**).
+- Nhầm góc giữa hai vectơ (từ $0^\circ$ đến $180^\circ$) với góc giữa hai đường thẳng (từ $0^\circ$ đến $90^\circ$).
+# Liên quan
+OX01, OX02, OX03, VT04, VT09
+
 @OX01 | Hệ trục tọa độ Oxyz; tọa độ điểm, vectơ | 12 | CB | he truc Oxyz, toa do diem khong gian, toa do vecto, i j k | Coordinate system Oxyz
 # Khái niệm
 Hệ trục $Oxyz$ gồm ba trục $Ox, Oy, Oz$ đôi một vuông góc, vectơ đơn vị $\vec i,\vec j,\vec k$. $\vec u=x\vec i+y\vec j+z\vec k\iff\vec u=(x;y;z)$; tọa độ điểm $M$ là tọa độ $\overrightarrow{OM}$.

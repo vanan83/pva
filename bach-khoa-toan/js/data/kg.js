@@ -1,4 +1,4 @@
-/* Chuyên đề HÌNH HỌC KHÔNG GIAN — KH01–KH10 (hình khối), KG01–KG18 */
+/* Chuyên đề HÌNH HỌC KHÔNG GIAN — KH01–KH10 (hình khối), KG01–KG20 */
 BK.nap('kg', String.raw`
 @@ Các hình khối trong thực tiễn
 @KH01 | Hình lập phương | 7 | CB | hinh lap phuong, the tich lap phuong, dien tich xung quanh, duong cheo | Cube
@@ -368,6 +368,37 @@ $BC\perp AB$, $BC\perp SB$ ⇒ góc là $\widehat{SBA}$, $\tan=\dfrac{SA}{AB}=1$
 # Liên quan
 KG11, KG12
 
+@KG19 | Hình lăng trụ đứng, lăng trụ đều, hình chóp đều | 11 | CB | lang tru dung, lang tru deu, hinh chop deu, chan duong cao, tam day, hinh hop chu nhat | Right prisms and regular pyramids
+# Khái niệm
+- **Hình lăng trụ đứng**: cạnh bên vuông góc với mặt đáy; các mặt bên là hình chữ nhật; chiều cao bằng cạnh bên.
+- **Hình lăng trụ đều**: lăng trụ đứng có đáy là đa giác đều.
+- **Hình hộp đứng**: lăng trụ đứng có đáy là hình bình hành; **hình hộp chữ nhật**: đáy là hình chữ nhật; **hình lập phương**: mọi mặt là hình vuông.
+- **Hình chóp đều**: đáy là đa giác đều và chân đường cao trùng với **tâm của đáy**.
+# Tính chất
+- Hình chóp đều có các cạnh bên bằng nhau, các mặt bên là những tam giác cân bằng nhau.
+- Các cạnh bên tạo với đáy các góc bằng nhau; các mặt bên tạo với đáy các góc bằng nhau.
+- Tâm đáy của chóp tam giác đều là trọng tâm tam giác đáy; của chóp tứ giác đều là giao điểm hai đường chéo hình vuông.
+# Công thức
+Đường chéo hình hộp chữ nhật :: d=\sqrt{a^2+b^2+c^2}
+Tâm đến đỉnh đáy, tam giác đều cạnh a :: OA=\frac{a\sqrt3}3
+Tâm đến đỉnh đáy, hình vuông cạnh a :: OA=\frac{a\sqrt2}2
+Chiều cao hình chóp đều :: h=SO=\sqrt{SA^2-OA^2}
+# Hình
+chop
+langtru
+# Ví dụ
+? Hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $a$, cạnh bên $a\sqrt2$. Tính chiều cao.
+$OA=\dfrac{a\sqrt2}2$; $h=\sqrt{2a^2-\dfrac{a^2}2}=\dfrac{a\sqrt6}2$.
+? Hình chóp tam giác đều có cạnh đáy $a$, cạnh bên $2a$. Tính chiều cao.
+$OA=\dfrac{a\sqrt3}3$; $h=\sqrt{4a^2-\dfrac{a^2}3}=\dfrac{a\sqrt{33}}3$.
+? Hình hộp chữ nhật có kích thước $3$, $4$, $12$. Tính độ dài đường chéo.
+$d=\sqrt{9+16+144}=13$.
+# Lỗi sai
+- Cho rằng hình chóp đều có cạnh bên bằng cạnh đáy (chỉ đúng với tứ diện đều).
+- Lấy chân đường cao của chóp tam giác đều là trung điểm một cạnh thay vì trọng tâm đáy.
+# Liên quan
+KG02, KG07, KG17, KG18, KH08
+
 @@ Khoảng cách và thể tích
 @KG15 | Khoảng cách từ điểm đến mặt phẳng | 11 | VD | khoang cach tu diem den mat phang, duong cao, doi diem, ti so khoang cach | Point-to-plane distance
 # Phương pháp
@@ -428,4 +459,20 @@ langtru
 khoi
 # Liên quan
 KH03, KG17, BT18
+
+@KG20 | Hình chóp cụt đều và thể tích | 11 | CB | chop cut deu, the tich chop cut, hai day dong dang, mat ben hinh thang can | Regular frustum
+# Khái niệm
+Cắt hình chóp đều bởi một mặt phẳng song song với đáy, phần nằm giữa mặt cắt và đáy là **hình chóp cụt đều**. Hai đáy là hai đa giác đều đồng dạng nằm trên hai mặt phẳng song song; các mặt bên là những **hình thang cân** bằng nhau.
+# Công thức
+Thể tích (S, S' là diện tích hai đáy, h là chiều cao) :: V=\frac h3\left(S+S'+\sqrt{SS'}\right)
+# Ví dụ
+? Hình chóp cụt tứ giác đều có cạnh đáy lớn $4$, cạnh đáy nhỏ $2$, chiều cao $3$. Tính thể tích.
+$S=16$, $S'=4$, $\sqrt{SS'}=8$. $V=\dfrac33(16+4+8)=28$.
+? Một chậu cây hình chóp cụt tứ giác đều, miệng chậu là hình vuông cạnh $60$ cm, đáy chậu cạnh $40$ cm, cao $30$ cm. Chậu chứa được bao nhiêu lít đất?
+$S=3600$, $S'=1600$, $\sqrt{SS'}=2400$; $V=\dfrac{30}3\cdot7600=76\,000\ \text{cm}^3=76$ lít.
+# Lỗi sai
+- Tính $V=\dfrac{S+S'}2\cdot h$ (công thức trung bình hai đáy — sai).
+- Quên hệ số $\dfrac h3$, dùng $h$ như lăng trụ.
+# Liên quan
+KG17, KG19, KH07
 `);

@@ -1,4 +1,4 @@
-/* Chuyên đề TOÁN THỰC TẾ — TT01–TT17 */
+/* Chuyên đề TOÁN THỰC TẾ — TT01–TT18 */
 BK.nap('tt', String.raw`
 @@ Lập phương trình, tỉ lệ, phần trăm
 @TT01 | Giải bài toán bằng cách lập phương trình | 8,9 | CB | giai bai toan bang cach lap phuong trinh, dat an, dieu kien cua an, toan chuyen dong, toan nang suat | Word problems with equations
@@ -117,6 +117,28 @@ $100\cdot1{,}01^{10}\approx110{,}5$ triệu người.
 $\left(\dfrac12\right)^3=12{,}5\%$.
 # Liên quan
 DS35, GT03
+
+@TT18 | Mô hình mũ – lôgarit: độ pH, độ Richter, decibel | 11 | VD | do pH, do richter, dong dat, decibel, cuong do am, thang logarit | Logarithmic scales: pH, Richter, decibel
+# Khái niệm
+Nhiều đại lượng trong thực tế biến thiên rất rộng nên được đo bằng **thang lôgarit**: tăng 1 đơn vị trên thang ứng với **gấp 10 lần** đại lượng gốc.
+# Công thức
+Độ pH :: \text{pH}=-\log\left[\text{H}^+\right]
+Độ lớn động đất (thang Richter) :: M=\log\frac A{A_0}
+Mức cường độ âm :: L=10\log\frac I{I_0}\ (\text{dB}),\qquad I_0=10^{-12}\ \text{W/m}^2
+# Ví dụ
+? Dung dịch có nồng độ $\left[\text{H}^+\right]=10^{-3}$ mol/L. Tính độ pH.
+$\text{pH}=-\log10^{-3}=3$ (môi trường axit).
+? Trận động đất $8$ độ Richter có biên độ gấp bao nhiêu lần trận $6$ độ?
+$M_1-M_2=\log\dfrac{A_1}{A_2}=2$ nên $\dfrac{A_1}{A_2}=10^2=100$ lần.
+? Âm thanh $80$ dB có cường độ gấp bao nhiêu lần âm thanh $50$ dB?
+$10\log\dfrac{I_1}{I_2}=30$ nên $\dfrac{I_1}{I_2}=10^3=1000$ lần.
+? Cường độ âm tăng gấp đôi thì mức cường độ âm tăng bao nhiêu?
+$\Delta L=10\log2\approx3{,}01$ dB.
+# Lỗi sai
+- Nghĩ tăng 1 độ Richter là mạnh gấp đôi (thực ra biên độ gấp 10 lần).
+- Cộng trực tiếp mức cường độ âm: hai nguồn 60 dB không tạo ra 120 dB (chỉ khoảng 63 dB).
+# Liên quan
+DS34, DS35, TT08, DS42
 
 @@ Đo đạc và hình học thực tế
 @TT09 | Đo chiều cao, khoảng cách gián tiếp | 8,9 | CB | do chieu cao, bong nang, goc nang, cay, toa nha, be rong song, tam giac dong dang | Indirect measurement

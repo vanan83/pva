@@ -1,7 +1,7 @@
 /* PVA Bách khoa Toán học — giao diện: trang chủ, chuyên đề, lớp, trang kiến thức, công cụ, tìm kiếm, đã lưu. */
 (function () {
   'use strict';
-  const VERSION = '2026.12.14.7';
+  const VERSION = '2026.12.14.8';
   // VERSION_NOTE: bản đầu — 14 chuyên đề, mục kiến thức theo SGK Kết nối tri thức 6–12, 26 bảng tra, 14 công cụ tương tác.
   const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
   const esc = BK.esc;
@@ -10,6 +10,14 @@
   const luu = () => { try { localStorage.setItem(KHO, JSON.stringify(S)); } catch (e) { /* bộ nhớ đầy */ } };
 
   BK.docHet();
+
+  // ------------------------------------------------------------------ mục hay ra trong đề thi
+  const HAY_THI = {
+    '10': 'DS13 DS17 DS18 DS19 DS21 DS22 DS25 DS28 DS29 GT03 TT01 TT04 LG17 LG18 HH26 DT06 DT07 DT09 DT13 DT14 CM20 CM22 CM24 KH05 KH06 KH09 XS06',
+    'thpt': 'GT13 GT14 GT15 GT16 GT17 GT18 GT23 GT24 GT19 GT20 GT21 GT22 DS32 DS33 DS34 DS35 DS43 DS44 LG13 KG13 KG14 KG15 KG16 KG17 KG18 KG19 OX05 OX06 OX07 OX08 OX09 OX11 OX13 XS13 XS23 XS24 XS25 XS26 TT13 TT14 TT15',
+  };
+  const THI_TEN = { '10': 'Thi vào lớp 10', 'thpt': 'Thi tốt nghiệp THPT' };
+  Object.keys(HAY_THI).forEach((k) => { HAY_THI[k] = HAY_THI[k].split(' ').map((x) => BK.theoMa[x]).filter(Boolean); HAY_THI[k].forEach((m) => { m.thi = k; }); });
 
   // ------------------------------------------------------------------ biểu tượng
   const sv = (p, vb = '0 0 24 24') => `<svg class="i" viewBox="${vb}" aria-hidden="true">${p}</svg>`;
@@ -68,6 +76,7 @@
       BK.cd.map((c) => `<a href="#/cd/${c.id}" data-r="cd/${c.id}" style="${cdMau(c)}"><span class="nav-ic">${IC[c.id]}</span><span>${esc(c.ten)}</span><em>${c.muc.length}</em></a>`).join('') +
       `<div class="nav-nhom">Tiện ích</div>` +
       `<a href="#/cong-cu" data-r="cong-cu">${IC.cu}<span>Công cụ tương tác</span><em>${BK.congCu.length}</em></a>` +
+      `<a href="#/hay-thi/${S.lop && S.lop < 10 ? '10' : 'thpt'}" data-r="hay-thi">${IC.lop}<span>Hay ra đề thi</span><em>${HAY_THI['10'].length + HAY_THI.thpt.length}</em></a>` +
       `<a href="#/da-luu" data-r="da-luu">${IC.sao}<span>Đã lưu & gần đây</span></a>` +
       `<a href="#/huong-dan" data-r="huong-dan">${IC.hd}<span>Hướng dẫn & cài app</span></a>`;
     $('#phienBan').textContent = 'Phiên bản ' + VERSION.split('.').slice(0, 3).reverse().join('/') + (VERSION.split('.')[3] ? ' (lần ' + VERSION.split('.')[3] + ')' : '');
@@ -81,9 +90,9 @@
   function theMuc(m, nho) {
     const c = BK.theoCd[m.cd];
     return `<a class="the-muc${nho ? ' nho' : ''}" href="#/m/${m.ma}" style="${cdMau(c)}">
-      <div class="tm-dau"><span class="ma">${m.ma}</span>${lopChip(m)}${mucChip(m)}${S.fav.includes(m.ma) ? '<span class="sao-on">★</span>' : ''}</div>
+      <div class="tm-dau"><span class="ma">${m.ma}</span>${lopChip(m)}${mucChip(m)}${m.thi ? '<span class="chip-thi">Hay thi</span>' : ''}${S.fav.includes(m.ma) ? '<span class="sao-on">★</span>' : ''}</div>
       <b>${esc(m.ten)}</b>
-      ${!nho && m.ct0 && m.ct0.length < 90 ? `<div class="tm-ct">${BK.tex(m.ct0)}</div>` : !nho && m.tom ? `<p>${BK.dong(m.tom)}</p>` : ''}
+      ${!nho && m.ct0 && m.ct0.length < 90 && !/\\text/.test(m.ct0) ? `<div class="tm-ct">${BK.tex(m.ct0)}</div>` : !nho && m.tom ? `<p>${BK.dong(m.tom)}</p>` : ''}
     </a>`;
   }
 
@@ -91,7 +100,7 @@
   function veHome() {
     datTieuDe('');
     const tong = BK.muc.length, ct = BK.muc.reduce((s, m) => s + m.nhomCt, 0), vd = BK.muc.reduce((s, m) => s + m.soVd, 0);
-    const homNay = (() => { const ds = BK.muc.filter((m) => m.ct0 && m.cd !== 'bt' && m.ct0.length < 80); const d = new Date(); const k = (d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % ds.length; return ds[k]; })();
+    const homNay = chonHomNay(0);
     const goiY = ['Pythagore', 'Delta', 'Hằng đẳng thức', 'Đạo hàm', 'Công thức lượng giác', 'Tích phân', 'Tổ hợp', 'Góc nội tiếp', 'Thể tích hình chóp', 'Phương sai'];
     const lopDem = (n) => BK.muc.filter((m) => m.lop.includes(n)).length;
     const gan = S.gan.map((x) => BK.theoMa[x]).filter(Boolean).slice(0, 6);
@@ -118,7 +127,13 @@
 
     <section class="khoi-trang">
       <div class="tieu-khoi"><h2>Tra cứu theo lớp</h2><p>Chỉ hiện kiến thức có trong chương trình của lớp đó</p></div>
-      <div class="luoi-lop">${[6, 7, 8, 9, 10, 11, 12].map((n) => `<a class="o-lop ${n < 10 ? 'thcs' : 'thpt'}" href="#/lop/${n}"><span>Lớp</span><b>${n}</b><em>${lopDem(n)} mục</em></a>`).join('')}</div>
+      <div class="lop-toi"><span>${IC.lop} Lớp của tôi:</span>${[6, 7, 8, 9, 10, 11, 12].map((n) => `<button class="chip${S.lop === n ? ' on' : ''}" data-lt="${n}">${n}</button>`).join('')}<button class="chip${S.lop ? '' : ' on'}" data-lt="0">Chưa chọn</button><em>${S.lop ? `Ưu tiên kiến thức lớp ${S.lop} khi tìm kiếm, lọc chuyên đề và gợi ý mỗi ngày` : 'Chọn lớp để app ưu tiên kiến thức của lớp bạn'}</em></div>
+      <div class="luoi-lop">${[6, 7, 8, 9, 10, 11, 12].map((n) => `<a class="o-lop ${n < 10 ? 'thcs' : 'thpt'}${S.lop === n ? ' cua-toi' : ''}" href="#/lop/${n}">${S.lop === n ? '<i>Lớp của tôi</i>' : ''}<span>Lớp</span><b>${n}</b><em>${lopDem(n)} mục</em></a>`).join('')}</div>
+    </section>
+
+    <section class="khoi-trang">
+      <div class="tieu-khoi"><h2>Ôn thi – kiến thức hay ra đề</h2><p>Tổng hợp theo cấu trúc đề những năm gần đây</p></div>
+      <div class="luoi-thi">${['10', 'thpt'].map((k) => `<a class="o-thi t${k}" href="#/hay-thi/${k}"><span class="cd-ic">${IC.lop}</span><div><b>${THI_TEN[k]}</b><p>${HAY_THI[k].length} mục kiến thức thường gặp · ${k === '10' ? 'lớp 9' : 'lớp 11 – 12'}</p></div>${IC.phai}</a>`).join('')}</div>
     </section>
 
     <section class="khoi-trang">
@@ -127,7 +142,7 @@
     </section>
 
     <section class="khoi-trang hai-cot">
-      ${homNay ? `<div class="the-ngay" style="${cdMau(BK.theoCd[homNay.cd])}"><div class="nhan-nho">${IC.sao} Kiến thức hôm nay</div><a href="#/m/${homNay.ma}"><b>${esc(homNay.ten)}</b></a><div class="ct-to">${BK.tex(homNay.ct0, true)}</div><p>${BK.dong(homNay.tom)}</p><a class="nut nho" href="#/m/${homNay.ma}">Xem đầy đủ ${IC.phai}</a></div>` : ''}
+      ${homNay ? `<div class="the-ngay" id="theNgay" style="${cdMau(BK.theoCd[homNay.cd])}">${theNgay(homNay)}</div>` : ''}
       <div class="the-cu">
         <div class="tieu-khoi nho"><h2>Công cụ tương tác</h2><a href="#/cong-cu">Tất cả ${IC.phai}</a></div>
         <div class="luoi-cu">${['vtlg', 'dothi', 'ptb2', 'tamgiac', 'thongke', 'khoi'].map((k) => { const t = CONGCU[k], c = BK.theoCd[t.cd]; return `<a class="o-cu" href="#/cong-cu/${k}" style="${cdMau(c)}"><span class="cd-ic">${IC[t.cd]}</span><b>${esc(t.ten)}</b></a>`; }).join('')}</div>
@@ -145,8 +160,43 @@
     </section>`;
     $('#heroTim').onclick = () => moTim('');
     veLuot();
+    $$('.lop-toi .chip').forEach((b) => { b.onclick = () => { S.lop = +b.dataset.lt; luu(); dungKhung(); dinhTuyen(); bao(S.lop ? 'Đã chọn lớp ' + S.lop : 'Đã bỏ chọn lớp'); }; });
+    ganDoiNgay();
     $$('.goi-y button').forEach((b) => { b.onclick = () => moTim(b.dataset.q); });
   }
+  // Kiến thức hôm nay: đổi theo ngày, ưu tiên lớp của tôi; nút "Mục khác" xoay vòng
+  let lechNgay = 0;
+  function chonHomNay(lech) {
+    let ds = BK.muc.filter((m) => m.ct0 && m.cd !== 'bt' && m.ct0.length < 80);
+    if (S.lop) { const t = ds.filter((m) => m.lop.includes(S.lop)); if (t.length >= 5) ds = t; }
+    const d = new Date(); const k = (d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate() + lech * 7) % ds.length;
+    return ds[k];
+  }
+  function theNgay(m) {
+    const vd = m.phan.find((s) => s.loai === 'vd'); const i = vd ? vd.dong.findIndex((l) => l.startsWith('?')) : -1;
+    const de = i >= 0 ? vd.dong[i].replace(/^\?\s*/, '') : '', giai = i >= 0 ? vd.dong.slice(i + 1).filter((l) => !l.startsWith('?')) : [];
+    const het = giai.length ? vd.dong.slice(i + 1).findIndex((l) => l.startsWith('?')) : -1; const giai1 = het >= 0 ? vd.dong.slice(i + 1, i + 1 + het) : giai;
+    return `<div class="nhan-nho">${IC.sao} Kiến thức hôm nay<span>${esc(BK.theoCd[m.cd].ten)} · ${BK.lopChu(m.lop)}</span></div>
+      <a href="#/m/${m.ma}"><b>${esc(m.ten)}</b></a><div class="ct-to">${BK.tex(m.ct0, true)}</div><p>${BK.dong(m.tom)}</p>
+      ${de ? `<div class="ngay-vd"><div><span class="vd-so">Ví dụ</span>${BK.dong(de)}</div>${giai1.length ? `<details><summary>Xem lời giải</summary><div class="vd-giai">${BK.khoi(giai1)}</div></details>` : ''}</div>` : ''}
+      <div class="ngay-nut"><a class="nut nho" href="#/m/${m.ma}">Xem đầy đủ ${IC.phai}</a><button class="nut nho phu" id="ngayKhac">${IC.gio} Mục khác</button></div>`;
+  }
+  function ganDoiNgay() {
+    const b = $('#ngayKhac'); if (!b) return;
+    b.onclick = () => { lechNgay++; const m = chonHomNay(lechNgay), el = $('#theNgay'); el.setAttribute('style', cdMau(BK.theoCd[m.cd])); el.innerHTML = theNgay(m); ganDoiNgay(); };
+  }
+
+  // ------------------------------------------------------------------ HAY RA ĐỀ THI
+  function veHayThi(k) {
+    if (!HAY_THI[k]) k = 'thpt';
+    datTieuDe('Hay ra đề – ' + THI_TEN[k]);
+    const ds = HAY_THI[k];
+    $('#noi').innerHTML = `
+      <div class="dau-cd lop ${k === '10' ? 'thcs' : 'thpt'}"><span class="so-lop">${IC.lop}</span><div><div class="vet"><a href="#/">Trang chủ</a> › Ôn thi</div><h1>Kiến thức hay ra đề: ${THI_TEN[k]}</h1><p>${ds.length} mục thường gặp trong đề ${k === '10' ? 'tuyển sinh vào lớp 10 (kiến thức lớp 9)' : 'thi tốt nghiệp THPT (kiến thức lớp 11 – 12)'}, xếp theo chuyên đề. Mục có nhãn <span class="chip-thi">Hay thi</span> cũng được đánh dấu ở mọi trang.</p></div></div>
+      <div class="loc-lop">${['10', 'thpt'].map((x) => `<a class="chip${x === k ? ' on' : ''}" href="#/hay-thi/${x}">${THI_TEN[x]}</a>`).join('')}</div>
+      ${BK.cd.map((c) => { const ms = ds.filter((m) => m.cd === c.id); return ms.length ? `<section class="nhom-cd"><h2 style="${cdMau(c)}"><span class="cd-ic nho">${IC[c.id]}</span>${esc(c.ten)}<em>${ms.length}</em></h2><div class="luoi-muc">${ms.map((m) => theMuc(m)).join('')}</div></section>` : ''; }).join('')}`;
+  }
+
   function nenToan() {
     const ct = ['a^2+b^2=c^2', '\\Delta=b^2-4ac', '\\sin^2x+\\cos^2x=1', "(x^n)'=nx^{n-1}", '\\int_a^b f(x)\\,dx', 'C_n^k=\\frac{n!}{k!(n-k)!}', 'e^{i\\pi}+1=0', 'S=\\pi R^2', 'V=\\frac13Sh', '\\log_a(xy)=\\log_ax+\\log_ay', '\\vec a\\cdot\\vec b', 'u_n=u_1q^{n-1}'];
     const vt = [[4, 12], [62, 8], [80, 40], [18, 62], [50, 70], [86, 76], [34, 30], [70, 22], [8, 86], [44, 90], [92, 56], [26, 44]];
@@ -193,7 +243,7 @@
       <header class="dau-bai">
         <div class="vet"><a href="#/">Trang chủ</a> › <a href="#/cd/${c.id}">${esc(c.ten)}</a>${m.nhom ? ' › ' + esc(m.nhom) : ''}</div>
         <div class="tieu-bai"><span class="cd-ic to">${IC[c.id]}</span><div><h1>${esc(m.ten)}</h1>
-          <div class="meta"><span class="ma">${m.ma}</span>${m.lop.length > 3 && /–/.test(BK.lopChu(m.lop)) ? `<span class="chip-lop">${BK.lopChu(m.lop)}</span>` : m.lop.map((n) => `<a class="chip-lop" href="#/lop/${n}">Lớp ${n}</a>`).join('')}<span class="chip-muc ${m.muc}">${BK.MUC_DO[m.muc] || m.muc}</span>${m.en ? `<span class="en">${esc(m.en)}</span>` : ''}</div></div></div>
+          <div class="meta"><span class="ma">${m.ma}</span>${m.lop.length > 3 && /–/.test(BK.lopChu(m.lop)) ? `<span class="chip-lop">${BK.lopChu(m.lop)}</span>` : m.lop.map((n) => `<a class="chip-lop" href="#/lop/${n}">Lớp ${n}</a>`).join('')}<span class="chip-muc ${m.muc}">${BK.MUC_DO[m.muc] || m.muc}</span>${m.thi ? `<a class="chip-thi" href="#/hay-thi/${m.thi}">Hay ra đề ${m.thi === '10' ? 'thi vào 10' : 'thi THPT'}</a>` : ''}${m.en ? `<span class="en">${esc(m.en)}</span>` : ''}</div></div></div>
         <div class="tac-vu">
           <button class="nut ${daLuu ? 'on' : ''}" id="nutLuu">${IC.sao}<span>${daLuu ? 'Đã lưu' : 'Lưu'}</span></button>
           <button class="nut" id="nutIn">${IC.in}<span>In / PDF</span></button>
@@ -318,6 +368,7 @@
   function timNgay() {
     const q = $('#timO').value.trim();
     kq = q ? BK.tim(q, 40) : S.gan.map((x) => BK.theoMa[x]).filter(Boolean).slice(0, 8);
+    if (q && S.lop) kq = kq.filter((m) => m.lop.includes(S.lop)).concat(kq.filter((m) => !m.lop.includes(S.lop)));
     chon = 0;
     const ccKq = q ? BK.congCu.filter((k) => BK.boDau(CONGCU[k].ten + ' ' + CONGCU[k].mo).includes(BK.boDau(q))) : [];
     $('#timKq').innerHTML = (q ? '' : kq.length ? '<div class="tk-nhom">Xem gần đây</div>' : '<div class="tk-trong">Gõ tên kiến thức, định lý, công thức… (có dấu hoặc không dấu)</div>') +
@@ -346,8 +397,8 @@
     const [a, b] = h.split('/');
     document.body.classList.remove('mo-menu');
     document.body.classList.toggle('trang-chu', !a);
-    if (!a) veHome(); else if (a === 'cd') veCd(b); else if (a === 'lop') veLop(b); else if (a === 'm') veMuc(b); else if (a === 'cong-cu') veCongCu(b); else if (a === 'da-luu') veDaLuu(); else if (a === 'huong-dan') veHuongDan(); else if (a === 'tim') { veHome(); moTim(b || ''); } else ve404();
-    const r = !a ? 'home' : a === 'm' ? 'cd/' + (BK.theoMa[b] || {}).cd : a === 'cong-cu' ? 'cong-cu' : h;
+    if (!a) veHome(); else if (a === 'cd') veCd(b); else if (a === 'lop') veLop(b); else if (a === 'm') veMuc(b); else if (a === 'cong-cu') veCongCu(b); else if (a === 'da-luu') veDaLuu(); else if (a === 'huong-dan') veHuongDan(); else if (a === 'hay-thi') veHayThi(b); else if (a === 'tim') { veHome(); moTim(b || ''); } else ve404();
+    const r = !a ? 'home' : a === 'm' ? 'cd/' + (BK.theoMa[b] || {}).cd : a === 'cong-cu' ? 'cong-cu' : a === 'hay-thi' ? 'hay-thi' : h;
     $$('#nav a, #duoi a').forEach((x) => x.classList.toggle('on', x.dataset.r === r));
     window.scrollTo(0, 0);
   }

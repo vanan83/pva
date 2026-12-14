@@ -1,4 +1,4 @@
-/* Chuyên đề ĐẠI SỐ — DS15–DS23, DS25–DS37, DS41 */
+/* Chuyên đề ĐẠI SỐ — DS15–DS23, DS25–DS37, DS41–DS44 */
 BK.nap('ds', String.raw`
 @@ Đa thức và biểu thức
 @DS15 | Đơn thức | 7,8 | CB | don thuc, bac cua don thuc, he so, phan bien, don thuc dong dang, thu gon | Monomial
@@ -518,6 +518,35 @@ $0{,}2727\dots=\dfrac{27}{100}+\dfrac{27}{100^2}+\dots=\dfrac{\frac{27}{100}}{1-
 DS31, DS32, TT06, TT08
 
 @@ Mũ – Lôgarit – Nhị thức Newton
+@DS42 | Lũy thừa với số mũ thực | 11 | CB | luy thua, so mu nguyen, so mu huu ti, so mu thuc, can bac n, tinh chat luy thua | Powers with real exponents
+# Khái niệm
+- Số mũ nguyên: $a^n=a\cdot a\cdots a$ ($n$ thừa số); $a^0=1$, $a^{-n}=\dfrac1{a^n}$ (với $a\ne0$).
+- **Căn bậc $n$** của $b$ là số $a$ thỏa $a^n=b$. Với $n$ lẻ, mọi số thực có đúng một căn bậc $n$; với $n$ chẵn, chỉ số $b\ge0$ mới có căn bậc $n$.
+- Số mũ hữu tỉ: $a^{\frac mn}=\sqrt[n]{a^m}$ với $a>0$.
+- Số mũ thực: $a^\alpha=\lim a^{r_n}$, trong đó $(r_n)$ là dãy số hữu tỉ dần tới $\alpha$ ($a>0$).
+# Công thức
+Nhân, chia cùng cơ số :: a^\alpha\cdot a^\beta=a^{\alpha+\beta},\qquad\frac{a^\alpha}{a^\beta}=a^{\alpha-\beta}
+Lũy thừa của lũy thừa :: \left(a^\alpha\right)^\beta=a^{\alpha\beta}
+Lũy thừa của tích, thương :: (ab)^\alpha=a^\alpha b^\alpha,\qquad\left(\frac ab\right)^\alpha=\frac{a^\alpha}{b^\alpha}
+Căn thức :: \sqrt[n]{ab}=\sqrt[n]a\cdot\sqrt[n]b,\qquad\sqrt[n]{a^m}=a^{\frac mn},\qquad\sqrt[m]{\sqrt[n]a}=\sqrt[mn]a
+# Tính chất
+- Với $a>1$: $a^\alpha>a^\beta\iff\alpha>\beta$.
+- Với $0<a<1$: $a^\alpha>a^\beta\iff\alpha<\beta$ (đổi chiều).
+- Với $0<a<b$ và $\alpha>0$: $a^\alpha<b^\alpha$.
+# Ví dụ
+? Tính $8^{\frac23}+16^{-\frac34}$.
+$8^{\frac23}=\left(2^3\right)^{\frac23}=4$; $16^{-\frac34}=\left(2^4\right)^{-\frac34}=2^{-3}=\dfrac18$. Tổng bằng $\dfrac{33}8$.
+? Rút gọn $P=\dfrac{a^{\sqrt3+1}\cdot a^{2-\sqrt3}}{\left(a^{\sqrt2-2}\right)^{\sqrt2+2}}$ với $a>0$.
+Tử bằng $a^3$; mẫu bằng $a^{(\sqrt2-2)(\sqrt2+2)}=a^{-2}$. Vậy $P=a^5$.
+? So sánh $\left(\dfrac23\right)^{\sqrt2}$ và $\left(\dfrac23\right)^{1{,}4}$.
+Cơ số $\dfrac23<1$ và $\sqrt2>1{,}4$ nên $\left(\dfrac23\right)^{\sqrt2}<\left(\dfrac23\right)^{1{,}4}$.
+# Lỗi sai
+- $a^\alpha+a^\beta=a^{\alpha+\beta}$ (sai — chỉ đúng cho **tích**).
+- $\left(a^\alpha\right)^\beta=a^{\alpha^\beta}$ (sai — đúng là $a^{\alpha\beta}$).
+- Viết $(-8)^{\frac13}$: lũy thừa với số mũ không nguyên chỉ xét khi cơ số **dương** (dù $\sqrt[3]{-8}=-2$ vẫn có nghĩa).
+# Liên quan
+DS34, DS35, BT14
+
 @DS34 | Lôgarit | 11 | CB | logarit, log, ln, lg, quy tac logarit, doi co so, logarit thap phan, logarit tu nhien | Logarithm
 # Khái niệm
 Với $a>0,\ a\ne1,\ b>0$: số $\alpha$ thỏa $a^\alpha=b$ gọi là **lôgarit cơ số $a$ của $b$**, kí hiệu $\log_ab$.
@@ -577,6 +606,68 @@ $2^{-x}>2^3\iff -x>3\iff x<-3$.
 - Đặt $t=a^x$ mà không loại $t\le0$.
 # Liên quan
 DS34, DS12, TT06, TT08
+
+@DS43 | Phương pháp giải phương trình mũ và lôgarit | 11 | VD | phuong trinh mu, phuong trinh logarit, dat an phu, logarit hoa, mu hoa, dua ve cung co so | Solving exponential and logarithmic equations
+# Khái niệm
+Phương trình mũ chứa ẩn ở số mũ, phương trình lôgarit chứa ẩn trong biểu thức dưới dấu lôgarit. Mục này gom các **phương pháp giải** thường gặp, nối tiếp phần lý thuyết ở [[DS35]].
+# Công thức
+Cùng cơ số (mũ) :: a^{f(x)}=a^{g(x)}\iff f(x)=g(x)
+Cùng cơ số (lôgarit) :: \log_af(x)=\log_ag(x)\iff f(x)=g(x)>0
+Lôgarit hóa :: a^{f(x)}=b^{g(x)}\iff f(x)=g(x)\log_ab
+Mũ hóa :: \log_af(x)=g(x)\iff f(x)=a^{g(x)}
+# Phương pháp
+- **Đưa về cùng cơ số**: viết $4=2^2$, $\dfrac19=3^{-2}$, $\sqrt5=5^{\frac12}$…
+- **Đặt ẩn phụ**: $t=a^x$ (điều kiện $t>0$) hoặc $t=\log_ax$; giải phương trình theo $t$ rồi trả về $x$.
+- **Gộp cơ số**: $2^x\cdot3^x=6^x$, $\dfrac{4^x}{2^x}=2^x$.
+- **Lôgarit hóa** hai vế khi hai cơ số khác nhau; **mũ hóa** khi có $\log_af(x)=g(x)$.
+- **Dùng tính đơn điệu**: nếu một vế đồng biến, vế kia nghịch biến (hoặc hằng số) thì phương trình có không quá một nghiệm — đoán nghiệm rồi kết luận.
+- Với phương trình lôgarit: luôn đặt **điều kiện** trước, giải xong **đối chiếu**.
+# Ví dụ
+? Giải $4^x-3\cdot2^x+2=0$.
+Đặt $t=2^x>0$: $t^2-3t+2=0\iff t=1$ hoặc $t=2$. Vậy $x=0$ hoặc $x=1$.
+? Giải $3^{2x+1}-10\cdot3^x+3=0$.
+Đặt $t=3^x>0$: $3t^2-10t+3=0\iff t=3$ hoặc $t=\dfrac13$. Vậy $x=1$ hoặc $x=-1$.
+? Giải $2^x\cdot3^{x-1}=12$.
+$\dfrac{6^x}3=12\iff6^x=36\iff x=2$.
+? Giải $\log_2^2x-3\log_2x+2=0$.
+Điều kiện $x>0$. Đặt $t=\log_2x$: $t^2-3t+2=0\iff t=1$ hoặc $t=2$, nên $x=2$ hoặc $x=4$.
+? Giải $\log_3(x+1)+\log_3(x+3)=1$.
+Điều kiện $x>-1$. $(x+1)(x+3)=3\iff x^2+4x=0\iff x=0$ hoặc $x=-4$. Đối chiếu: nhận $x=0$.
+? Giải $3^x+4^x=5^x$.
+Chia hai vế cho $5^x$: $\left(\dfrac35\right)^x+\left(\dfrac45\right)^x=1$. Vế trái nghịch biến, $x=2$ thỏa ($\tfrac9{25}+\tfrac{16}{25}=1$) nên $x=2$ là nghiệm duy nhất.
+# Lỗi sai
+- Đặt $t=a^x$ nhưng quên điều kiện $t>0$, nhận cả nghiệm $t\le0$.
+- Nhầm $\log_2^2x=\left(\log_2x\right)^2$ với $\log_2x^2=2\log_2|x|$.
+- Không đặt điều kiện, nhận nghiệm làm biểu thức dưới lôgarit âm.
+# Liên quan
+DS35, DS34, DS44, DS42
+
+@DS44 | Bất phương trình mũ và lôgarit | 11 | VD | bat phuong trinh mu, bat phuong trinh logarit, doi chieu, co so nho hon 1 | Exponential and logarithmic inequalities
+# Khái niệm
+Giải giống phương trình mũ, lôgarit, nhưng khi bỏ cơ số phải xét **cơ số lớn hơn hay nhỏ hơn 1** để giữ hay đổi chiều bất đẳng thức.
+# Công thức
+Mũ, a > 1 :: a^{f(x)}>a^{g(x)}\iff f(x)>g(x)
+Mũ, 0 < a < 1 :: a^{f(x)}>a^{g(x)}\iff f(x)<g(x)
+Lôgarit, a > 1 :: \log_af(x)>\log_ag(x)\iff f(x)>g(x)>0
+Lôgarit, 0 < a < 1 :: \log_af(x)>\log_ag(x)\iff0<f(x)<g(x)
+Dạng cơ bản (a > 1, b > 0) :: a^x>b\iff x>\log_ab,\qquad\log_ax>b\iff x>a^b
+# Ví dụ
+? Giải $2^{x^2-x}\le4$.
+$x^2-x\le2\iff x^2-x-2\le0\iff-1\le x\le2$.
+? Giải $\left(\dfrac13\right)^{2x-1}>\left(\dfrac13\right)^{x+2}$.
+Cơ số nhỏ hơn 1 nên đổi chiều: $2x-1<x+2\iff x<3$.
+? Giải $\log_2(x-1)\le3$.
+$0<x-1\le8\iff1<x\le9$.
+? Giải $\log_{0{,}5}(2x+1)>\log_{0{,}5}(x+3)$.
+Cơ số nhỏ hơn 1: $0<2x+1<x+3\iff-\dfrac12<x<2$.
+? Giải $4^x-5\cdot2^x+4<0$.
+Đặt $t=2^x>0$: $t^2-5t+4<0\iff1<t<4\iff0<x<2$.
+# Lỗi sai
+- Cơ số $0<a<1$ mà **không đổi chiều**.
+- Với lôgarit cơ số lớn hơn 1, chỉ viết $f(x)>g(x)$ mà quên $g(x)>0$.
+- Giải bất phương trình theo $t$ xong quên điều kiện $t>0$.
+# Liên quan
+DS35, DS43, DS26, BT14
 
 @DS36 | Nhị thức Newton | 10 | CB | nhi thuc newton, khai trien, tam giac pascal, so hang tong quat, he so | Binomial theorem
 # Khái niệm

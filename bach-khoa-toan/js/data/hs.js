@@ -1,4 +1,4 @@
-/* Chuyên đề HÀM SỐ & GIẢI TÍCH — GT01–GT22 */
+/* Chuyên đề HÀM SỐ & GIẢI TÍCH — GT01–GT26 */
 BK.nap('hs', String.raw`
 @@ Hàm số và đồ thị
 @GT01 | Hàm số – Tập xác định, tập giá trị | 8,10 | CB | ham so, tap xac dinh, tap gia tri, do thi ham so, dong bien, nghich bien | Function, domain, range
@@ -397,6 +397,63 @@ cuctri
 # Liên quan
 GT17, GT14
 
+@GT23 | Đọc bảng biến thiên và đồ thị của đạo hàm | 12 | VD | do thi f', bang xet dau dao ham, doc bang bien thien, nghiem boi, so diem cuc tri | Reading the derivative's graph and variation table
+# Khái niệm
+Đề thi thường **không cho công thức** của $f$ mà cho bảng xét dấu $f'(x)$, bảng biến thiên của $f$ hoặc đồ thị $y=f'(x)$, rồi hỏi về tính đơn điệu, cực trị, giá trị lớn nhất – nhỏ nhất hay số nghiệm.
+# Phương pháp
+- Đồ thị $y=f'(x)$ nằm **phía trên** trục $Ox$ trên khoảng nào thì $f$ **đồng biến** trên khoảng đó; nằm phía dưới thì $f$ nghịch biến.
+- Điểm cực trị của $f$ là điểm mà $f'$ **đổi dấu** (đồ thị $f'$ cắt xuyên qua $Ox$). Điểm đồ thị $f'$ chỉ **tiếp xúc** $Ox$ không phải cực trị.
+- $f'$ đổi dấu từ $+$ sang $-$: **cực đại**; từ $-$ sang $+$: **cực tiểu**.
+- Cho $f'(x)$ dạng tích: nghiệm **bội lẻ** làm $f'$ đổi dấu, nghiệm **bội chẵn** thì không.
+- So sánh $f(a)$, $f(b)$ khi chỉ có đồ thị $f'$: dùng $f(b)-f(a)=\displaystyle\int_a^bf'(x)\,dx$ (so diện tích phần trên và dưới trục).
+- Số nghiệm của $f(x)=m$: kẻ đường ngang $y=m$ trên bảng biến thiên, đếm số giao điểm.
+# Công thức
+Dấu đạo hàm và đơn điệu :: f'(x)>0\ \forall x\in(a;b)\Rightarrow f\ \text{đồng biến trên }(a;b)
+Chênh lệch giá trị :: f(b)-f(a)=\int_a^bf'(x)\,dx
+# Ví dụ
+? Cho $f'(x)=x(x-1)^2(x+2)$. Hàm số $f$ có bao nhiêu điểm cực trị?
+$x=0$, $x=-2$ là nghiệm đơn (đổi dấu); $x=1$ là nghiệm kép (không đổi dấu). Vậy $f$ có **2** điểm cực trị.
+? Cho $f'(x)=(x^2-1)(x-2)^3$. Hàm số $f$ nghịch biến trên những khoảng nào?
+Xét dấu: $f'<0$ trên $(-\infty;-1)$ và $(1;2)$; $f'>0$ trên $(-1;1)$ và $(2;+\infty)$. Vậy $f$ nghịch biến trên $(-\infty;-1)$ và $(1;2)$.
+? Bảng xét dấu: $f'(x)<0$ trên $(-\infty;-1)$, $f'(x)>0$ trên $(-1;3)$, $f'(x)<0$ trên $(3;+\infty)$. Tìm điểm cực đại, cực tiểu của $f$.
+$f'$ đổi dấu từ $-$ sang $+$ tại $x=-1$: cực tiểu. Đổi từ $+$ sang $-$ tại $x=3$: cực đại.
+? Hàm bậc ba $f$ có cực đại $f(-1)=4$, cực tiểu $f(1)=0$ và $\lim_{x\to+\infty}f(x)=+\infty$. Tìm $m$ để $f(x)=m$ có ba nghiệm phân biệt.
+Đường $y=m$ cắt đồ thị tại 3 điểm khi nằm giữa hai giá trị cực trị: $0<m<4$.
+# Lỗi sai
+- Đọc đồ thị của $f'$ như đồ thị của $f$ (ví dụ thấy đồ thị đi lên lại kết luận $f$ đồng biến).
+- Thấy $f'(x_0)=0$ là kết luận ngay $x_0$ là điểm cực trị.
+- Đếm cả nghiệm bội chẵn của $f'$ khi đếm số cực trị.
+# Liên quan
+GT13, GT14, GT17, GT18, GT24
+
+@GT24 | Bài toán chứa tham số m: đơn điệu, cực trị | 12 | VD | tham so m, dong bien tren R, co hai cuc tri, ba cuc tri, ham bac ba, ham trung phuong | Parameter problems: monotonicity and extrema
+# Khái niệm
+Các câu hỏi "tìm $m$ để hàm số đồng biến / nghịch biến / có cực trị" đều đưa về điều kiện về **dấu của đạo hàm** $y'$.
+# Công thức
+Bậc ba đồng biến trên R :: y=ax^3+bx^2+cx+d\ \text{đồng biến trên }\R\iff a>0,\ b^2-3ac\le0
+Bậc ba có hai cực trị :: b^2-3ac>0\quad(a\ne0)
+Phân thức bậc nhất / bậc nhất :: y=\frac{ax+b}{cx+d}\ \text{đồng biến trên từng khoảng xác định}\iff ad-bc>0
+Trùng phương :: y=ax^4+bx^2+c\ \text{có ba cực trị}\iff ab<0;\quad\text{một cực trị}\iff ab\ge0
+# Phương pháp
+- Đơn điệu trên cả $\R$: dùng điều kiện của tam thức $y'$ (hệ số $a$ và biệt thức).
+- Đơn điệu trên một khoảng $K$: **cô lập** $m$, đưa về $m\ge g(x)$ hoặc $m\le g(x)$ với mọi $x\in K$, rồi so sánh với giá trị lớn nhất / nhỏ nhất của $g$ trên $K$.
+- Hệ số của $x^3$ (hoặc $x^4$) chứa $m$: phải xét riêng trường hợp hệ số bằng $0$.
+# Ví dụ
+? Tìm $m$ để $y=x^3-3x^2+mx+1$ đồng biến trên $\R$.
+$y'=3x^2-6x+m\ge0$ với mọi $x$ $\iff\Delta'=9-3m\le0\iff m\ge3$.
+? Tìm $m$ để $y=\dfrac{x+m}{x+1}$ đồng biến trên từng khoảng xác định.
+$ad-bc=1\cdot1-m\cdot1=1-m>0\iff m<1$.
+? Tìm $m$ để $y=x^4-2mx^2+3$ có ba điểm cực trị.
+$ab=1\cdot(-2m)<0\iff m>0$.
+? Tìm $m$ để $y=x^3-3x^2-mx+2$ đồng biến trên $(0;+\infty)$.
+$y'=3x^2-6x-m\ge0$ với mọi $x>0$ $\iff m\le3x^2-6x$ với mọi $x>0$. Hàm $g(x)=3x^2-6x$ nhỏ nhất bằng $-3$ tại $x=1$, nên $m\le-3$.
+# Lỗi sai
+- Đồng biến trên $\R$ lại đòi $y'>0$ (phải là $y'\ge0$, dấu bằng chỉ xảy ra tại hữu hạn điểm).
+- Với hàm phân thức lại cho $ad-bc\ge0$: khi $ad-bc=0$ hàm số là hằng.
+- Quên trường hợp hệ số cao nhất chứa $m$ bằng $0$.
+# Liên quan
+GT13, GT14, GT04, GT05, GT23
+
 @@ Nguyên hàm – Tích phân
 @GT19 | Nguyên hàm | 12 | CB | nguyen ham, bang nguyen ham, ho nguyen ham, tich phan bat dinh, F'(x)=f(x) | Antiderivative
 # Khái niệm
@@ -424,6 +481,32 @@ $F(x)=e^x+\sin x+C$; $F(0)=1+C=3\Rightarrow C=2$.
 # Liên quan
 GT10, GT20, BT12
 
+@GT25 | Phương pháp đổi biến số và tích phân từng phần | 12 | NC | doi bien so, tich phan tung phan, nguyen ham tung phan, dat u dv, nhat lo nhi da | Substitution and integration by parts
+# Khái niệm
+Sách Kết nối tri thức lớp 12 chỉ yêu cầu tìm nguyên hàm, tích phân bằng **bảng nguyên hàm cơ bản**. Hai phương pháp dưới đây là **mở rộng**, hay gặp ở đề đánh giá năng lực và bài nâng cao.
+# Công thức
+Đổi biến số :: \int_a^bf\big(u(x)\big)u'(x)\,dx=\int_{u(a)}^{u(b)}f(t)\,dt
+Từng phần (tích phân) :: \int_a^bu\,dv=uv\Big|_a^b-\int_a^bv\,du
+Từng phần (nguyên hàm) :: \int u\,dv=uv-\int v\,du
+# Phương pháp
+- **Đổi biến**: khi thấy cả biểu thức $u(x)$ lẫn đạo hàm $u'(x)$ trong biểu thức dưới dấu tích phân, đặt $t=u(x)$, $dt=u'(x)\,dx$ và **đổi cận**.
+- **Từng phần**: dùng cho tích "đa thức × mũ", "đa thức × lượng giác", "đa thức × lôgarit".
+- Thứ tự ưu tiên chọn $u$: **"Nhất lô, nhì đa, tam lượng, tứ mũ"** (lôgarit → đa thức → lượng giác → mũ); phần còn lại là $dv$.
+# Ví dụ
+? Tính $\displaystyle\int_0^12x(x^2+1)^3\,dx$.
+Đặt $t=x^2+1$, $dt=2x\,dx$; cận $0\to1$ thành $1\to2$. $\displaystyle\int_1^2t^3\,dt=\dfrac{t^4}4\Big|_1^2=\dfrac{15}4$.
+? Tính $\displaystyle\int_0^1xe^x\,dx$.
+Đặt $u=x$, $dv=e^xdx$: $=xe^x\Big|_0^1-\displaystyle\int_0^1e^xdx=e-(e-1)=1$.
+? Tính $\displaystyle\int_1^e\ln x\,dx$.
+Đặt $u=\ln x$, $dv=dx$: $=x\ln x\Big|_1^e-\displaystyle\int_1^edx=e-(e-1)=1$.
+? Tìm $\displaystyle\int x\cos x\,dx$.
+Đặt $u=x$, $dv=\cos x\,dx$: $=x\sin x-\displaystyle\int\sin x\,dx=x\sin x+\cos x+C$.
+# Lỗi sai
+- Đổi biến nhưng **quên đổi cận** (hoặc đổi cận rồi lại thay $x$ trở lại).
+- Chọn $u$ ngược (ví dụ $u=e^x$, $dv=x\,dx$) làm tích phân mới khó hơn.
+# Liên quan
+GT19, GT20, BT12
+
 @GT20 | Tích phân | 12 | CB | tich phan, cong thuc Newton-Leibniz, tinh chat tich phan, doi bien, tung phan | Definite integral
 # Khái niệm
 Nếu $F$ là một nguyên hàm của $f$ liên tục trên $[a;b]$ thì $\displaystyle\int_a^bf(x)\,dx=F(b)-F(a)$ (công thức **Newton – Leibniz**).
@@ -448,6 +531,29 @@ $=2\cdot5-3\cdot2=4$.
 - Tích phân của tích bằng tích các tích phân (sai).
 # Liên quan
 GT19, GT21, BT12
+
+@GT26 | Tích phân hàm chứa dấu giá trị tuyệt đối, hàm từng khúc | 12 | VD | tich phan tri tuyet doi, ham tung khuc, ham cho boi nhieu cong thuc, tach can | Integrals of absolute values and piecewise functions
+# Khái niệm
+Không có công thức nguyên hàm trực tiếp cho $|f(x)|$ hay cho hàm số được cho bởi nhiều công thức: phải **tách đoạn** tại những điểm đổi công thức rồi dùng tính chất chèn cận.
+# Công thức
+Chèn cận :: \int_a^bf(x)\,dx=\int_a^cf(x)\,dx+\int_c^bf(x)\,dx
+Trị tuyệt đối (f ≥ 0 trên [a;c], f ≤ 0 trên [c;b]) :: \int_a^b|f(x)|\,dx=\int_a^cf(x)\,dx-\int_c^bf(x)\,dx
+# Phương pháp
+- Giải $f(x)=0$ trên $[a;b]$, lập bảng xét dấu, bỏ dấu giá trị tuyệt đối trên từng đoạn.
+- Hàm từng khúc: tách cận tại điểm nối, mỗi đoạn dùng đúng công thức của đoạn đó.
+- Nếu $f$ không đổi dấu trên $[a;b]$ thì $\displaystyle\int_a^b|f(x)|\,dx=\left|\int_a^bf(x)\,dx\right|$.
+# Ví dụ
+? Tính $\displaystyle\int_0^3|x-1|\,dx$.
+$=\displaystyle\int_0^1(1-x)\,dx+\int_1^3(x-1)\,dx=\dfrac12+2=\dfrac52$.
+? Tính $\displaystyle\int_{-1}^2|x^2-1|\,dx$.
+$x^2-1\le0$ trên $[-1;1]$, $\ge0$ trên $[1;2]$: $=\displaystyle\int_{-1}^1(1-x^2)\,dx+\int_1^2(x^2-1)\,dx=\dfrac43+\dfrac43=\dfrac83$.
+? Cho $f(x)=x^2$ khi $x\le1$ và $f(x)=2x-1$ khi $x>1$. Tính $\displaystyle\int_0^2f(x)\,dx$.
+$=\displaystyle\int_0^1x^2\,dx+\int_1^2(2x-1)\,dx=\dfrac13+2=\dfrac73$.
+# Lỗi sai
+- Viết $\displaystyle\int_a^b|f(x)|\,dx=\left|\int_a^bf(x)\,dx\right|$ khi $f$ đổi dấu trên $[a;b]$.
+- Tách cận nhưng dùng nhầm công thức của đoạn bên cạnh.
+# Liên quan
+GT20, GT21, DS24
 
 @GT21 | Ứng dụng tích phân: diện tích, thể tích | 12 | CB | dien tich hinh phang, the tich khoi tron xoay, quang duong, tich phan ung dung | Area and volume by integration
 # Công thức
