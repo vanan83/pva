@@ -1,4 +1,5 @@
-# Trang chủ pva.edu.vn → index.html (build.py gọi make). Hai lựa chọn: Phần mềm xây dựng (phan-mem/) và Luyện thi Toán học (lop-toan/).
+# Trang chủ pva.edu.vn → index.html (build.py gọi make). Bốn ô 2×2: trái = Tra cứu xây dựng (tra-cuu-xd/) trên, Phần mềm xây dựng (phan-mem/) dưới;
+# phải = Bách khoa Toán học (bach-khoa-toan/) trên, Luyện thi Toán học (lop-toan/) dưới.
 import html, json
 e = html.escape
 
@@ -29,12 +30,29 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:34
 h1{margin:14px 0 8px;font-size:clamp(1.75rem,4.4vw,2.9rem);line-height:1.15;letter-spacing:-.5px}
 h1 span{background:linear-gradient(90deg,#67e8f9,#fde68a 55%,#86efac);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro p{margin:0;color:var(--mut);font-size:1.06rem}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:860px){.cards{grid-template-columns:1fr;gap:20px}}
+.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"xd bk" "pm lt";gap:22px 26px}
+.c3{grid-area:xd}.c1{grid-area:pm}.c4{grid-area:bk}.c2{grid-area:lt}
+@media(max-width:860px){.cards{grid-template-columns:1fr;grid-template-areas:"xd" "pm" "bk" "lt";gap:16px}}
 .card{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;text-decoration:none;isolation:isolate;
 border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.75);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
 .card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 40px 80px -30px rgba(0,0,0,.85);border-color:rgba(255,255,255,.32);outline:none}
 .c1{background:linear-gradient(150deg,#0b4f8a,#0e7490 55%,#0a3d66)}
 .c2{background:linear-gradient(150deg,#14532d,#1f7a3f 55%,#0f3d22)}
+.c3{background:linear-gradient(150deg,#172554,#1d4ed8 58%,#0c4a6e)}
+.c4{background:linear-gradient(150deg,#2e1065,#6d28d9 58%,#312e81)}
+.c3::before{background:radial-gradient(circle at 15% 50%,rgba(147,197,253,.30),transparent 45%)}
+.c4::before{background:radial-gradient(circle at 15% 50%,rgba(221,214,254,.30),transparent 45%)}
+.ngang{flex-direction:row}.ngang .vis{width:170px;height:auto;flex:none}
+.card:not(.ngang) .vis{height:132px}.card:not(.ngang) .mos{grid-template-columns:repeat(4,52px);gap:12px}.card:not(.ngang) .mos img{width:52px;height:52px;border-radius:13px;padding:5px}.card:not(.ngang) .mos img:nth-child(even){transform:translateY(12px)}
+.card:not(.ngang) .body{padding:12px 26px 22px}.card:not(.ngang) .chips{margin-bottom:16px}
+.app{width:92px;height:92px;border-radius:26px;box-shadow:0 18px 36px -12px rgba(0,0,0,.65),0 0 0 6px rgba(255,255,255,.10);transition:transform .5s;position:relative;z-index:1}
+.card:hover .app{transform:rotate(-6deg) scale(1.08)}
+.ky{position:absolute;font:italic 700 1.35rem Georgia,serif;pointer-events:none}.c3 .ky{color:rgba(191,219,254,.42)}.c4 .ky{color:rgba(221,214,254,.45)}
+.ngang .body{padding:20px 24px 20px 0}.ngang .body h2{margin:4px 0 6px}.ngang .body p{margin-bottom:10px}.ngang .chips{margin-bottom:14px}
+.c3 .lab{color:#bfdbfe}.c4 .lab{color:#ddd6fe}
+.c3 .go{background:#bfdbfe;color:#1e3a8a}.c4 .go{background:#ddd6fe;color:#4c1d95}
+.c3 .go i{background:#1e3a8a;color:#bfdbfe}.c4 .go i{background:#4c1d95;color:#ddd6fe}
+.moi{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#fde047;color:#422006;font-size:.68rem;letter-spacing:.5px;vertical-align:2px}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none}
 .c1::before{background:radial-gradient(circle at 85% 15%,rgba(165,243,252,.22),transparent 45%)}
 .c2::before{background:radial-gradient(circle at 85% 15%,rgba(253,230,138,.22),transparent 45%)}
@@ -68,9 +86,13 @@ h1{font-size:1.38rem;margin:12px 0 2px}.intro p{font-size:.9rem}
 .cards{gap:12px}.body p,.chips,.lab{display:none}.card{border-radius:20px}
 .vis{height:116px}.mos{grid-template-columns:repeat(4,42px);gap:9px}.mos img{width:42px;height:42px;border-radius:11px;padding:4px}.mos img:nth-child(even){transform:translateY(10px)}
 
-.body{padding:10px 14px 14px}.body h2{font-size:1.25rem;margin:0 0 10px;text-align:center}.go{padding:11px 14px;font-size:.98rem;border-radius:13px}.go i{width:30px;height:30px}
+.body{padding:10px 14px 14px}.body h2{font-size:1.25rem;margin:0 0 10px;text-align:center}
+.ngang .vis{width:92px}.app{width:58px;height:58px;border-radius:16px;box-shadow:0 10px 20px -8px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.1)}.ky{display:none}.ngang .body{padding:12px 14px 14px 0}.ngang .body h2{text-align:left;font-size:1.12rem;margin:0 0 8px}.ngang .go{font-size:.92rem;white-space:nowrap}
+.card:not(.ngang) .vis{height:116px}.card:not(.ngang) .mos{grid-template-columns:repeat(4,42px);gap:9px}.card:not(.ngang) .mos img{width:42px;height:42px;border-radius:11px;padding:4px}.card:not(.ngang) .mos img:nth-child(even){transform:translateY(10px)}.card:not(.ngang) .body{padding:10px 14px 14px}.go{padding:11px 14px;font-size:.98rem;border-radius:13px}.go i{width:30px;height:30px}
 footer{padding:8px 0 14px;font-size:.8rem}footer nav{gap:4px 12px}}
-@media(min-width:701px) and (max-height:960px){main{padding:10px 0 8px}.intro{margin-bottom:18px}h1{margin:8px 0 4px;font-size:clamp(1.75rem,3.6vw,2.5rem)}.vis{height:172px}.mos{grid-template-columns:repeat(4,54px);gap:12px}.mos img{width:54px;height:54px;border-radius:14px;padding:5px}.mos img:nth-child(even){transform:translateY(12px)}.body{padding:14px 24px 20px}.body h2{margin:4px 0 6px}.body p{margin:0 0 10px;font-size:.95rem;line-height:1.5}.chips{margin-bottom:14px;gap:6px}.chips span{padding:3px 10px;font-size:.8rem}.go{padding:11px 16px}.go i{width:30px;height:30px}footer{padding:6px 0 12px;font-size:.85rem}.top{padding:10px 0}}
+@media(min-width:701px) and (max-height:960px){main{padding:10px 0 8px}.intro{margin-bottom:18px}h1{margin:8px 0 4px;font-size:clamp(1.75rem,3.6vw,2.5rem)}.vis{height:172px}.mos{grid-template-columns:repeat(4,54px);gap:12px}.mos img{width:54px;height:54px;border-radius:14px;padding:5px}.mos img:nth-child(even){transform:translateY(12px)}.body{padding:14px 24px 20px}.body h2{margin:4px 0 6px}.body p{margin:0 0 10px;font-size:.95rem;line-height:1.5}.chips{margin-bottom:14px;gap:6px}.chips span{padding:3px 10px;font-size:.8rem}.go{padding:11px 16px}.go i{width:30px;height:30px}footer{padding:6px 0 12px;font-size:.85rem}.top{padding:10px 0}
+.ngang .vis{width:150px}.app{width:80px;height:80px;border-radius:20px}.ngang .body{padding:14px 22px 16px 0}.ngang .body p{font-size:.92rem}.cards{gap:14px 22px}
+.card:not(.ngang) .vis{height:118px}.card:not(.ngang) .mos{grid-template-columns:repeat(4,44px);gap:10px}.card:not(.ngang) .mos img{width:44px;height:44px;border-radius:11px;padding:4px}.card:not(.ngang) .mos img:nth-child(even){transform:translateY(9px)}.card:not(.ngang) .body{padding:8px 24px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 '''
 
@@ -80,7 +102,7 @@ if(h==='#toan-hoc')location.replace('lop-toan/');
 else if(/^#(phan-mem|tcvn|lien-he|quan-tri)$/.test(h))location.replace('phan-mem/'+h);})();'''
 
 
-def make(VER, n_soft=20, n_std=4):
+def make(VER, n_soft=20, n_std=4, n_bk=0):
     ld = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'PVA – Phạm Văn An', 'url': SITE + '/', 'logo': SITE + '/favicon.png',
           'telephone': '+84848355888', 'sameAs': [YT, FB]}
     mos = ''.join(f'<img src="logos/{k}.webp?v={VER}" width="64" height="64" alt="" loading="eager" decoding="async">' for k in ICONS)
@@ -89,8 +111,8 @@ def make(VER, n_soft=20, n_std=4):
 <html lang="vi" translate="no" class="notranslate"><head>
 <meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PVA – Phần mềm xây dựng & Luyện thi Toán học | Phạm Văn An</title>
-<meta name="description" content="PVA – Phạm Văn An: phần mềm thiết kế kết cấu theo TCVN cho kỹ sư xây dựng, và Lớp toán Thầy An luyện thi vào 10, THPT Quốc gia tại Hòa Xuân, Đà Nẵng.">
+<title>PVA – Phần mềm, Tra cứu xây dựng & Toán học | Phạm Văn An</title>
+<meta name="description" content="PVA – Phạm Văn An: phần mềm thiết kế kết cấu và tra cứu xây dựng theo TCVN cho kỹ sư; Bách khoa toàn thư Toán học lớp 6–12 và Lớp toán Thầy An luyện thi vào 10, THPT Quốc gia tại Hòa Xuân, Đà Nẵng.">
 <link rel="canonical" href="{SITE}/">
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE}/"><meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="PVA – Phần mềm xây dựng & Luyện thi Toán học"><meta property="og:description" content="Phần mềm kết cấu theo TCVN · Lớp toán Thầy An – luyện thi vào 10 và THPT Quốc gia.">
@@ -107,18 +129,32 @@ def make(VER, n_soft=20, n_std=4):
     <h1>Bạn muốn tìm <span>điều gì</span> hôm nay?</h1>
     <p>Chọn một lĩnh vực bên dưới để bắt đầu.</p></div>
   <div class="cards">
+    <a class="card c3 ngang" href="tra-cuu-xd/">
+      <div class="vis"><span class="ky" style="left:12%;top:14%">Ø</span><span class="ky" style="right:12%;top:20%">M</span><span class="ky" style="left:16%;bottom:14%">Q</span><span class="ky" style="right:10%;bottom:12%">kN</span><img class="app" src="tra-cuu-xd/icon.svg" width="104" height="104" alt="Tra cứu xây dựng"></div>
+      <div class="body"><span class="lab">PVA Tra cứu</span><h2>Tra cứu xây dựng</h2>
+        <p>Chọn thép dầm, sàn, biểu đồ M, Q, tải trọng TCVN 2737:2023, vật liệu TCVN 5574:2018 – dùng ngay trên trình duyệt.</p>
+        <div class="chips"><span>Chọn thép</span><span>Nội lực M, Q</span><span>Không cần cài</span></div>
+        <span class="go">Mở tra cứu xây dựng <i>→</i></span></div>
+    </a>
+    <a class="card c4 ngang" href="bach-khoa-toan/">
+      <div class="vis"><span class="ky" style="left:12%;top:14%">π</span><span class="ky" style="right:12%;top:18%">∑</span><span class="ky" style="left:14%;bottom:14%">√x</span><span class="ky" style="right:12%;bottom:12%">∫</span><img class="app" src="bach-khoa-toan/icon.svg" width="104" height="104" alt="Bách khoa Toán học"></div>
+      <div class="body"><span class="lab">Bách khoa toàn thư<span class="moi">MỚI</span></span><h2>Tra cứu Toán học</h2>
+        <p>Định nghĩa, công thức, hình minh họa, ví dụ giải chi tiết cho Toán lớp 6 → 12 theo SGK Kết nối tri thức.</p>
+        <div class="chips"><span>Lớp 6 → 12</span>{f'<span>{n_bk} mục</span>' if n_bk else ''}<span>Dùng offline</span></div>
+        <span class="go">Mở tra cứu Toán học <i>→</i></span></div>
+    </a>
     <a class="card c1" href="phan-mem/">
       <div class="vis"><div class="mos">{mos}</div></div>
       <div class="body"><span class="lab">PVA Software</span><h2>Phần mềm xây dựng</h2>
-        <p>Phần mềm thiết kế kết cấu cho kỹ sư: sàn, dầm, cột, móng, tải trọng gió – tính theo TCVN 5574:2018, TCVN 2737:2023, TCVN 10304:2025.</p>
-        <div class="chips"><span>{n_soft} phần mềm</span><span>Tiêu chuẩn TCVN</span><span>Video hướng dẫn</span><span>Tải dùng thử</span></div>
+        <p>Thiết kế kết cấu sàn, dầm, cột, móng, tải trọng gió theo TCVN 5574:2018, 2737:2023, 10304:2025.</p>
+        <div class="chips"><span>{n_soft} phần mềm</span><span>Tiêu chuẩn TCVN</span><span>Tải dùng thử</span></div>
         <span class="go">Vào trang phần mềm <i>→</i></span></div>
     </a>
     <a class="card c2" href="lop-toan/">
       <div class="vis"><span class="sym" style="left:7%;top:12%">√x</span><span class="sym" style="right:7%;bottom:12%">∞</span><div class="mos">{mos2}</div></div>
       <div class="body"><span class="lab">Lớp toán Thầy An</span><h2>Luyện thi Toán học</h2>
-        <p>Toán lớp 6 → 12, ôn thi vào lớp 10 và tốt nghiệp THPT tại Hòa Xuân, Đà Nẵng. Nhóm nhỏ, kèm 1 – 1, có app luyện Toán và đề thi thử kèm đáp án.</p>
-        <div class="chips"><span>Lớp 6 → 12</span><span>Đề thi thử vào 10</span><span>App luyện Toán THCS · THPT</span></div>
+        <p>Toán 6 → 12, ôn thi vào 10 và tốt nghiệp THPT tại Hòa Xuân, Đà Nẵng – nhóm nhỏ, kèm 1 – 1.</p>
+        <div class="chips"><span>Lớp 6 → 12</span><span>Đề thi thử vào 10</span><span>App luyện Toán</span></div>
         <span class="go">Vào trang Toán học <i>→</i></span></div>
     </a>
   </div>

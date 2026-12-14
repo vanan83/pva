@@ -175,24 +175,31 @@ DT = os.path.join(OUT, 'lop-toan', 'de-thi-vao-10'); os.makedirs(DT, exist_ok=Tr
 open(os.path.join(DT, 'index.html'), 'w', encoding='utf-8').write(lop_toan.make_dethi(VER, lambda f: os.path.exists(os.path.join(DT, f))))
 AD = os.path.join(OUT, 'lop-toan', lop_toan.ADMIN_DIR); os.makedirs(AD, exist_ok=True)
 open(os.path.join(AD, 'index.html'), 'w', encoding='utf-8').write(lop_toan.make_admin())
-# App "PVA Tra cứu Xây dựng" (nguồn: ../21. TraCuuXD/github-pages, repo riêng vanan83/tracuuxd) → chép nguyên sang tra-cuu-xd/
-import shutil
-TCXD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '21. TraCuuXD', 'github-pages')
-if os.path.isdir(TCXD):
-    dich = os.path.join(OUT, 'tra-cuu-xd')
+# Các app tĩnh có repo riêng → chép nguyên vào web: Tra cứu XD (vanan83/tracuuxd), Bách khoa Toán (vanan83/bachkhoatoan)
+import shutil, re as _re
+GOC = os.path.dirname(os.path.abspath(__file__))
+def chep_app(nguon, ten):
+    if not os.path.isdir(nguon):
+        print('BỎ QUA', ten + '/: không thấy', nguon); return
+    dich = os.path.join(OUT, ten)
     # ghi đè từng tệp (ổ Google Drive hay khoá thư mục nên không xoá cả cây), rồi bỏ tệp không còn trong nguồn
-    shutil.copytree(TCXD, dich, ignore=shutil.ignore_patterns('.git*', '*.bak'), dirs_exist_ok=True)
+    shutil.copytree(nguon, dich, ignore=shutil.ignore_patterns('.git*', '*.bak', '.nojekyll'), dirs_exist_ok=True)
     for goc_, _, tep in os.walk(dich):
         for f in tep:
             tg = os.path.join(goc_, f)
-            if not os.path.exists(os.path.join(TCXD, os.path.relpath(tg, dich))):
+            if not os.path.exists(os.path.join(nguon, os.path.relpath(tg, dich))):
                 try: os.remove(tg)
                 except OSError: print('  không xoá được', tg)
-    print('ok tra-cuu-xd/ (' + str(sum(len(f) for _, _, f in os.walk(dich))) + ' tệp)')
-else:
-    print('BỎ QUA tra-cuu-xd: không thấy', TCXD)
+    print('ok ' + ten + '/ (' + str(sum(len(f) for _, _, f in os.walk(dich))) + ' tệp)')
+chep_app(os.path.join(GOC, '..', '21. TraCuuXD', 'github-pages'), 'tra-cuu-xd')
+BKT = os.path.join(GOC, '..', '22. Tracuutoanhoc', 'github-pages')
+chep_app(BKT, 'bach-khoa-toan')
+N_BK = 0  # số mục kiến thức của Bách khoa (đếm dòng @MÃ trong js/data)
+if os.path.isdir(os.path.join(BKT, 'js', 'data')):
+    for f in os.listdir(os.path.join(BKT, 'js', 'data')):
+        N_BK += len(_re.findall(r'^@[A-Z]{2}\d', open(os.path.join(BKT, 'js', 'data', f), encoding='utf-8').read(), _re.M))
 import trang_chu
-open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(trang_chu.make(VER, len(SOFT), len(TCVN)))
+open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(trang_chu.make(VER, len(SOFT), len(TCVN), N_BK))
 open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(lop_toan.SITEMAP(VER))
 open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(lop_toan.ROBOTS)
 print('ok lop-toan/index.html, sitemap.xml, robots.txt')
