@@ -514,6 +514,18 @@ textarea { resize: vertical; }
 @media (max-width: 560px) {
   .top a[href="#/huong-dan"] { display: none; } /* Hướng dẫn vẫn có trong menu */
   .o-tim { padding: 9px 11px; gap: 7px; }
+  /* tiêu đề khối: mô tả xuống dòng dưới thay vì bóp tiêu đề */
+  .tieu-khoi:not(:has(> a)) { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .tieu-khoi h2 { font-size: 19px; }
+  .tieu-khoi p { font-size: 13px; }
+  /* ô lớp: THCS 4 ô một hàng, THPT 3 ô một hàng — không chừa chỗ trống */
+  .luoi-lop { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .o-lop.thcs { grid-column: span 3; }
+  .o-lop.thpt { grid-column: span 4; }
+  /* đầu trang & trang kiến thức: bỏ biểu tượng lớn để tiêu đề đủ chỗ */
+  .dau-cd > .cd-ic.to, .dau-cd > .so-lop, .tieu-bai > .cd-ic.to { display: none; }
+  .dau-cd h1 { font-size: 22px; }
+  .tieu-bai h1 { font-size: 24px; }
 }
 @media (max-width: 440px) {
   .brand-nho b { display: none; }

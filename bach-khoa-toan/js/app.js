@@ -1,7 +1,7 @@
 /* PVA Bách khoa Toán học — giao diện: trang chủ, chuyên đề, lớp, trang kiến thức, công cụ, tìm kiếm, đã lưu. */
 (function () {
   'use strict';
-  const VERSION = '2026.12.14.9';
+  const VERSION = '2026.12.14.10';
   // VERSION_NOTE: bản đầu — 14 chuyên đề, mục kiến thức theo SGK Kết nối tri thức 6–12, 26 bảng tra, 14 công cụ tương tác.
   const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
   const esc = BK.esc;
