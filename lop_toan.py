@@ -14,7 +14,9 @@ GVIET = 'https://g.page/r/CR6tgy8DIF47EBM/review'           # viết đánh giá
 # Máy chủ Apps Script của PVA (thư mục apps-script) – nhận xét phụ huynh; quản trị ở lop-toan/0848355888/
 API = 'https://script.google.com/macros/s/AKfycbwYV7C4jNhW7FW7OaoOSy6tdjHGSXrBdYUt8PkV8JgzfuXCGoXntu6FuUiPuNJ5aKIv/exec'
 ADMIN_DIR = '0848355888'
-APPS = [('Luyện Toán THCS', 'Toán 6 → 9 · 101 dạng bài', 'https://vanan83.github.io/toanthcs/', 'toanthcs', 'Luyen_Toan_THCS.pdf'),
+# logo: tên trong logos/ (không ghi đuôi = .svg); hướng dẫn: tệp trong huong-dan/ hoặc link đầy đủ
+APPS = [('Bé vui học Tiểu học', 'Lớp 1 → 5 · Toán, Tiếng Việt, Tiếng Anh', 'https://vanan83.github.io/hoclop1/', 'tieuhoc.webp', 'https://vanan83.github.io/hoclop1/huong-dan/'),
+        ('Luyện Toán THCS', 'Toán 6 → 9 · 101 dạng bài', 'https://vanan83.github.io/toanthcs/', 'toanthcs', 'Luyen_Toan_THCS.pdf'),
         ('Luyện Toán THPT', 'Toán 10 → 12 · 79 dạng bài', 'https://vanan83.github.io/toanthpt/', 'toanthpt', 'Luyen_Toan_THPT.pdf')]
 INSTALL = 'Cai_app_len_dien_thoai.pdf'   # trong thư mục huong-dan/ ở gốc trang
 # Cách B: đề mới bỏ vào thư mục Drive công khai → trang tự hiện. DRIVE_FOLDER = ID thư mục (để trống = tắt).
@@ -193,8 +195,8 @@ def make(VER):
   <div class="quote">“Học Toán không phải học thuộc cách làm. Khi các em hiểu bản chất, điểm số sẽ tự đến.”<br><small>— Thầy An</small></div>
 </div></div></section>
 
-<section id="app"><div class="wrap"><h2 class="sh"><i>📱</i>Học cùng app luyện Toán</h2><p class="sub">Học sinh của lớp được cấp tài khoản để luyện thêm ở nhà: câu hỏi theo đúng bài trong sách giáo khoa Kết nối tri thức, mỗi câu có lời giải, thầy theo dõi tiến bộ từng em; lớp in được đề kiểm tra trắc nghiệm + tự luận.</p>
-  <div class="grid">{''.join(f'<div class="card app"><img src="../logos/{k}.svg?v={VER}" alt=""><div><h3>{e(n)}</h3><p>{e(d)}</p></div><div class="aacts"><a class="btn b1" href="{u}" target="_blank" rel="noopener">▶ Mở app</a><a class="btn b6" href="../huong-dan/{hd}?v={VER}" target="_blank" rel="noopener">📘 Hướng dẫn</a></div></div>' for n, d, u, k, hd in APPS)}</div>
+<section id="app"><div class="wrap"><h2 class="sh"><i>📱</i>Học cùng app</h2><p class="sub">Học sinh lớp 6 → 12 của lớp được cấp tài khoản Luyện Toán để luyện thêm ở nhà: câu hỏi theo đúng bài trong sách giáo khoa Kết nối tri thức, mỗi câu có lời giải, thầy theo dõi tiến bộ từng em; lớp in được đề kiểm tra trắc nghiệm + tự luận.</p>
+  <div class="grid">{''.join(f'<div class="card app"><img src="../logos/{k if "." in k else k + ".svg"}?v={VER}" alt=""><div><h3>{e(n)}</h3><p>{e(d)}</p></div><div class="aacts"><a class="btn b1" href="{u}" target="_blank" rel="noopener">▶ Mở app</a><a class="btn b6" href="{hd if hd.startswith("http") else f"../huong-dan/{hd}?v={VER}"}" target="_blank" rel="noopener">📘 Hướng dẫn</a></div></div>' for n, d, u, k, hd in APPS)}</div>
   <p class="note" style="margin-top:12px">📱 Cài app lên điện thoại để mở nhanh như app thật: <a href="../huong-dan/{INSTALL}?v={VER}" target="_blank" rel="noopener"><b>xem hướng dẫn cài lên iPhone, Android, máy tính</b></a>.</p></div></section>
 
 <section id="dang-ky"><div class="wrap"><h2 class="sh"><i>✍️</i>Đăng ký tư vấn / học thử</h2><p class="sub">Điền thông tin rồi bấm gửi: nội dung được chép sẵn, app Zalo mở ra – phụ huynh chỉ cần dán và gửi cho Thầy An.</p>
