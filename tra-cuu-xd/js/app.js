@@ -1,7 +1,7 @@
 /* PVA Tra cứu Xây dựng — giao diện. Lõi tính ở js/loi.js (window.LOI). */
 (function () {
   'use strict';
-  var VERSION = '2026.12.14.15';
+  var VERSION = '2026.12.28.1';
   var goiYCai = function () { };
   var L = window.LOI;
   var $ = function (id) { return document.getElementById(id); };
@@ -936,15 +936,25 @@
       var daCai = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
       if (daCai) { $('ndHD').querySelector('.cai-da').hidden = false; $('ndHD').querySelector('.cai-2').hidden = true; }
       var nhac = null, nut = $('nutCai');
+      // Tự mời cài đúng MỘT lần trên mỗi máy, và chỉ khi chưa cài
+      var KHOA_CAI = 'pva_tcxd_daMoiCai';
+      function daMoiCai() { try { return !!(localStorage.getItem(KHOA_CAI) || localStorage.getItem('pva_tcxd_hoancai')); } catch (e) { return true; } }
+      function ghiDaMoi() { try { localStorage.setItem(KHOA_CAI, '1'); } catch (e) { } }
+      function tuGoiYCai() {
+        if (daCai) return ghiDaMoi();                       // Android: app và Chrome dùng chung bộ nhớ
+        if (daMoiCai() || document.hidden) return;
+        if (!navigator.getInstalledRelatedApps) return goiYCai(false);
+        navigator.getInstalledRelatedApps().then(function (ds) { return ds.length > 0; }, function () { return false; })
+          .then(function (co) { if (co) ghiDaMoi(); else goiYCai(false); });
+      }
       window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); nhac = e; nut.hidden = false; });
-      window.addEventListener('appinstalled', function () { nut.hidden = true; var t = $('tamCai'); if (t) t.remove(); toast('Đã cài PVA Tra cứu XD lên máy'); });
+      window.addEventListener('appinstalled', function () { ghiDaMoi(); nut.hidden = true; var t = $('tamCai'); if (t) t.remove(); toast('Đã cài PVA Tra cứu XD lên máy'); });
       nut.onclick = function () { if (!nhac) return; nhac.prompt(); nhac.userChoice.then(function () { nhac = null; nut.hidden = true; }); };
       // Bảng gợi ý cài app (điện thoại, máy tính bảng): tự nhận iPhone / Android / trình duyệt trong Zalo, Facebook
       goiYCai = function (epHien) {
         var ua = navigator.userAgent || '';
         var dt = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(ua);
-        var hoan = 0; try { hoan = +localStorage.getItem('pva_tcxd_hoancai') || 0; } catch (e) { }
-        if (daCai || $('tamCai') || (!epHien && (!dt || Date.now() - hoan < 7 * 864e5))) return;
+        if (daCai || $('tamCai') || (!epHien && (!dt || daMoiCai()))) return;
         var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         var tA = (ua.match(/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|TikTok|musical_ly|Line\//i) || [])[0];
         var tenApp = !tA ? '' : /zalo/i.test(tA) ? 'Zalo' : /insta/i.test(tA) ? 'Instagram' : /tiktok|musical/i.test(tA) ? 'TikTok' : /line/i.test(tA) ? 'Line' : 'Facebook';
@@ -957,15 +967,15 @@
         var el = document.createElement('div');
         el.id = 'tamCai'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cài ứng dụng');
         el.innerHTML = '<div class="tc-hop"><button class="tc-dong" aria-label="Đóng">✕</button><div class="tc-dau"><img src="icon-192.png" alt="" width="52" height="52"><div><b>Cài PVA Tra cứu XD lên máy</b><span>Mở nhanh từ màn hình chính · dùng được khi mất mạng</span></div></div><div class="tc-than">' + than + '</div><button class="tc-sau">Để sau</button></div>';
-        document.body.appendChild(el);
+        document.body.appendChild(el); ghiDaMoi();
         requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('on'); }); });
-        function dong() { try { localStorage.setItem('pva_tcxd_hoancai', String(Date.now())); } catch (e) { } el.classList.remove('on'); setTimeout(function () { el.remove(); }, 250); }
+        function dong() { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 250); }
         el.querySelector('.tc-dong').onclick = dong; el.querySelector('.tc-sau').onclick = dong;
         el.addEventListener('click', function (e) { if (e.target === el) dong(); });
         var c = $('tcCai'); if (c) c.onclick = function () { nhac.prompt(); nhac.userChoice.then(function (r) { nhac = null; nut.hidden = true; if (r && r.outcome === 'accepted') el.remove(); else dong(); }); };
         var l = $('tcChep'); if (l) l.onclick = function () { chep(location.href.split('#')[0], 'đường link — dán vào ' + (ios ? 'Safari' : 'Chrome')); };
       };
-      setTimeout(function () { goiYCai(false); }, 5000);
+      setTimeout(tuGoiYCai, 5000);
     })();
     // mỗi thẻ một màu nhấn theo số ①②③④⑤ (thẻ không đánh số: theo thứ tự trong trang)
     document.querySelectorAll('.page').forEach(function (pg) {

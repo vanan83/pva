@@ -1,7 +1,7 @@
 /* PVA Bách khoa Toán học — giao diện: trang chủ, chuyên đề, lớp, trang kiến thức, công cụ, tìm kiếm, đã lưu. */
 (function () {
   'use strict';
-  const VERSION = '2026.12.14.10';
+  const VERSION = '2026.12.28.1';
   // VERSION_NOTE: bản đầu — 14 chuyên đề, mục kiến thức theo SGK Kết nối tri thức 6–12, 26 bảng tra, 14 công cụ tương tác.
   const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
   const esc = BK.esc;
@@ -474,11 +474,23 @@
   })();
 
   // ------------------------------------------------------------------ GỢI Ý CÀI APP (điện thoại, máy tính bảng)
+  // Tự hiện đúng MỘT lần trên mỗi máy, và chỉ khi chưa cài. Khóa riêng (không nằm trong S) để hai cửa sổ không ghi đè nhau.
+  const KHOA_CAI = 'bktoan.daMoiCai';
+  const daMoiCai = () => { try { return !!(S.hoanCai || localStorage.getItem(KHOA_CAI)); } catch (e) { return true; } }; // không nhớ được thì thôi, khỏi nhắc hoài
+  const ghiDaMoi = () => { try { localStorage.setItem(KHOA_CAI, '1'); } catch (e) { /* bỏ qua */ } };
+  async function tuGoiYCai() {
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return ghiDaMoi(); // Android: app và Chrome dùng chung bộ nhớ
+    if (daMoiCai() || document.hidden) return;
+    try { // Chrome Android trả lời được app đã cài hay chưa
+      if (navigator.getInstalledRelatedApps && (await navigator.getInstalledRelatedApps()).length) return ghiDaMoi();
+    } catch (e) { /* trình duyệt không hỗ trợ */ }
+    goiYCai(false);
+  }
   function goiYCai(epHien) {
     const ua = navigator.userAgent || '';
     const daCai = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     const dt = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(ua);
-    if (daCai || (!epHien && (!dt || (S.hoanCai && Date.now() - S.hoanCai < 7 * 864e5)))) return;
+    if (daCai || (!epHien && (!dt || daMoiCai()))) return;
     if ($('#tamCai')) return;
     const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const trongApp = (ua.match(/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|TikTok|musical_ly|Line\//i) || [])[0];
@@ -492,16 +504,16 @@
     const el = document.createElement('div');
     el.id = 'tamCai'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Cài ứng dụng');
     el.innerHTML = `<div class="tc-hop"><button class="tc-dong" aria-label="Đóng">✕</button><div class="tc-dau"><img src="icon-192.png" alt="" width="52" height="52"><div><b>Cài Bách khoa Toán lên máy</b><span>Mở nhanh từ màn hình chính · dùng được khi mất mạng</span></div></div><div class="tc-than">${than}</div><button class="tc-sau">Để sau</button></div>`;
-    document.body.appendChild(el);
+    document.body.appendChild(el); ghiDaMoi();
     requestAnimationFrame(() => el.classList.add('hien'));
-    const dong = () => { S.hoanCai = Date.now(); luu(); el.classList.remove('hien'); setTimeout(() => el.remove(), 250); };
+    const dong = () => { el.classList.remove('hien'); setTimeout(() => el.remove(), 250); };
     el.querySelector('.tc-dong').onclick = dong; el.querySelector('.tc-sau').onclick = dong;
     el.onclick = (e) => { if (e.target === el) dong(); };
     const c = $('#tcCai'); if (c) c.onclick = async () => { suKienCai.prompt(); const r = await suKienCai.userChoice; suKienCai = null; if (r && r.outcome === 'accepted') { el.remove(); } else dong(); };
     const l = $('#tcChep'); if (l) l.onclick = () => chep(location.href.split('#')[0], 'Đã chép link — dán vào Safari/Chrome');
   }
-  window.addEventListener('appinstalled', () => { const t = $('#tamCai'); if (t) t.remove(); });
-  setTimeout(() => goiYCai(false), 5000);
+  window.addEventListener('appinstalled', () => { ghiDaMoi(); const t = $('#tamCai'); if (t) t.remove(); });
+  setTimeout(tuGoiYCai, 5000);
 
   // lăn chuột trên ô chọn / ô số: cuộn trang, không đổi giá trị
   document.addEventListener('wheel', (e) => {
